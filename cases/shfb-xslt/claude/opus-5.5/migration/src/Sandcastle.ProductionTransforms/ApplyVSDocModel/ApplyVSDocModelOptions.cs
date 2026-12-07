@@ -15,9 +15,9 @@ public sealed class ApplyVSDocModelOptions
     public bool IncludeAllMembersTopic { get; init; }
 
     /// <summary><c>derivedTypesLimit</c>: a type with more descendents than this gets a DerivedTypes topic.
-    /// The stylesheet's default is the empty string, which converts to NaN, and every comparison with NaN is
-    /// false. So unset or non-numeric means "never" (TT-2).</summary>
-    public double DerivedTypesLimit { get; init; } = double.NaN;
+    /// Null (the default) means never (TT-2): the stylesheet's default is the empty string, which converts to
+    /// NaN, and every comparison with NaN is false.</summary>
+    public int? DerivedTypesLimit { get; init; }
 
     /// <summary>Builds options from XSLT-style string arguments, exactly as the stylesheet interprets them.
     /// Unknown names are ignored.</summary>
@@ -29,7 +29,13 @@ public sealed class ApplyVSDocModelOptions
         {
             Project = arguments.TryGetValue("project", out var p) ? p : String.Empty,
             IncludeAllMembersTopic = arguments.TryGetValue("IncludeAllMembersTopic", out var a) && a != "false",
-            DerivedTypesLimit = arguments.TryGetValue("derivedTypesLimit", out var d) ? XPath.Number(d) : double.NaN,
+            DerivedTypesLimit = arguments.TryGetValue("derivedTypesLimit", out var d) ? ToLimit(XPath.Number(d)) : null,
         };
     }
+
+    /// <summary><c>count &gt; number($derivedTypesLimit)</c> as an integer limit. A count is an integer, so
+    /// <c>count &gt; x</c> holds exactly when <c>count &gt; floor(x)</c>. NaN, from an empty or non-numeric
+    /// value, is never exceeded.</summary>
+    internal static int? ToLimit(double value) =>
+        double.IsNaN(value) ? null : (int)Math.Clamp(Math.Floor(value), int.MinValue, int.MaxValue);
 }

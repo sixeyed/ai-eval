@@ -43,3 +43,20 @@ public class ApplyVSDocModelDeadBranchTests
         }
     }
 }
+
+public class ApplyVSDocModelOptionsTests
+{
+    /// <summary>count &gt; number($derivedTypesLimit), for an integer count, as an int? limit.</summary>
+    [Theory]
+    [Rule("TT-2")]
+    [InlineData("2", 2)]
+    [InlineData("2.5", 2)]        // count > 2.5 ⇔ count > 2
+    [InlineData("-0.5", -1)]      // count > -0.5 ⇔ count >= 0 ⇔ count > -1
+    [InlineData(" 3 ", 3)]        // XPath number() trims whitespace
+    [InlineData("99999999999999", int.MaxValue)]
+    [InlineData("", null)]        // the stylesheet default: NaN, never
+    [InlineData("abc", null)]
+    [InlineData("1e3", null)]     // not XPath number syntax
+    public void DerivedTypesLimit_KeepsXPathComparisonSemantics(string arg, int? expected) =>
+        Assert.Equal(expected, ApplyVSDocModelOptions.FromXsltArguments(new Dictionary<string, string> { ["derivedTypesLimit"] = arg }).DerivedTypesLimit);
+}

@@ -1,25 +1,7 @@
+using Sandcastle.ProductionTransforms.IO;
 using System.Xml.Linq;
 
 namespace Sandcastle.ProductionTransforms.ApplyVSDocModel;
-
-/// <summary>Shares equal strings across the index. Reflection data repeats the same ids, names and
-/// groups many times; one copy of each saves most of the index's string memory.</summary>
-internal sealed class StringPool
-{
-    private readonly HashSet<string> strings = new(StringComparer.Ordinal);
-
-    public string? Get(string? s)
-    {
-        if(s == null)
-            return null;
-
-        if(strings.TryGetValue(s, out var existing))
-            return existing;
-
-        strings.Add(s);
-        return s;
-    }
-}
 
 /// <summary>
 /// A compact, immutable snapshot of a small element, which the index keeps in place of an XElement.

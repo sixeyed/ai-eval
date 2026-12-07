@@ -24,7 +24,7 @@ internal sealed class AddFilenamesTransform(XmlWriter writer, FileNameGenerator 
         using var reader = input.OpenReader();
         using var writer = OutputWriter.Create(output);
 
-        var transform = new AddFilenamesTransform(writer, new FileNameGenerator(options.NamingMethod, options.Log ?? Console.Out));
+        var transform = new AddFilenamesTransform(writer, new FileNameGenerator(options.NamingMethod, options.Log ?? TextWriter.Null));
 
         // AF-14: the stylesheet doesn't exclude its namespaces, so its literal result elements carry them
         writer.WriteStartElement("reflection");

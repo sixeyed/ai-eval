@@ -138,12 +138,9 @@ internal sealed partial class ApplyVSDocModelTransform
 
         Write(new XElement("api", new XAttribute("id", topicSubgroup + "." + typeId),
             topicdata,
-            type.Elements("apidata"), type.Elements("typedata"), type.Elements("templates"),
+            TypeDescription(type),
             MemberListElements(members, typeId),
-            new XElement("containers",
-                type.Elements("containers").Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
-                type.Elements("containers").Elements("namespace"),
-                new XElement("type", new XAttribute("api", typeId)))));
+            Containers(type.Elements("containers"), addNoAptca: false, typeApi: typeId)));
     }
 
     /// <summary>overloadTopics (OT-1 to OT-7)</summary>
@@ -160,12 +157,12 @@ internal sealed partial class ApplyVSDocModelTransform
             bool eii = member.IsEii;
             var overloadSet = eii ? EiiOverloadSet(memberSet, member) : OverloadSet(memberSet, member, firstEiiOnly: false);
 
-            // OT-4: declared members are those whose @id starts with the type's id
-            var declaredMembers = overloadSet.Where(n => n.Id != null && XPath.StartsWith(XPath.Substring(n.Id, 2), declaredPrefix)).ToList();
-
             // OT-2
             if(overloadSet.Count <= 1 || !overloadSet[0].IdOrApiEquals(member))
                 continue;
+
+            // OT-4: declared members are those whose @id starts with the type's id
+            var declaredMembers = overloadSet.Where(n => n.Id != null && XPath.StartsWith(XPath.Substring(n.Id, 2), declaredPrefix)).ToList();
 
             var signatureSet = GetSignatureSet(member, overloadSet, typeIds);
 
@@ -189,10 +186,7 @@ internal sealed partial class ApplyVSDocModelTransform
                     new XAttribute("allMembersTopicId", allMembersTopicId)),
                 member.ApidataElements,
                 new XElement("elements", signatureSet),
-                new XElement("containers",
-                    declared.Containers.Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
-                    declared.Containers.Elements("namespace"),
-                    declared.Containers.Elements("type"))));
+                Containers(declared.Containers, addNoAptca: false)));
         }
     }
 

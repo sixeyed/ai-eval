@@ -25,8 +25,9 @@ public sealed class AddFilenamesOptions
     /// stylesheet's <c>&lt;xsl:param name="namingMethod" select="'Guid'"/&gt;</c>.</summary>
     public NamingMethod NamingMethod { get; init; } = NamingMethod.Guid;
 
-    /// <summary>Receives the script's "Unique name ... generated for ..." messages (AF-11). Defaults to
-    /// standard output, where the script wrote them. Set to <see cref="TextWriter.Null"/> to silence them.</summary>
+    /// <summary>Receives the script's "Unique name ... generated for ..." messages (AF-11). The script wrote
+    /// them to standard output. The console tool passes its standard output here; the library default (null)
+    /// discards them, so a library caller's console isn't written to unasked.</summary>
     public TextWriter? Log { get; init; }
 
     /// <summary>Builds options from XSLT-style string arguments, exactly as the stylesheet interprets them.

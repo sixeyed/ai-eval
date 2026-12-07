@@ -114,10 +114,7 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
             {
                 case "containers":
                     // UAN-4: libraries (with assembly data and noAptca), then namespaces, then types
-                    result.Add(new XElement("containers",
-                        child.Elements("library").Select(l => AddLibraryAssemblyData(l, addNoAptca: true)),
-                        child.Elements("namespace"),
-                        child.Elements("type")));
+                    result.Add(Containers([child], addNoAptca: true));
                     break;
 
                 case "memberdata":
@@ -188,6 +185,23 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
         return siblings;
     }
 
+    /// <summary>
+    /// The <c>&lt;containers&gt;</c> block every topic gets: <c>containers/library</c> through
+    /// addLibraryAssemblyData, then <c>containers/namespace</c>, then either <c>containers/type</c> or, for
+    /// list topics, a new <c>&lt;type api="{typeApi}"/&gt;</c>. Each step collects across all the sources,
+    /// as the XPath does.
+    /// </summary>
+    private XElement Containers(IReadOnlyCollection<XElement> sources, bool addNoAptca, string? typeApi = null) =>
+        new("containers",
+            sources.Elements("library").Select(l => AddLibraryAssemblyData(l, addNoAptca)),
+            sources.Elements("namespace"),
+            typeApi == null ? sources.Elements("type") : new XElement("type", new XAttribute("api", typeApi)));
+
+    private XElement Containers(IEnumerable<XElement> sources, bool addNoAptca, string? typeApi = null) =>
+        Containers([.. sources], addNoAptca, typeApi);
+
+    private readonly Dictionary<string, (List<string> Versions, bool HasAptca)> assemblyData = new(StringComparer.Ordinal);
+
     /// <summary>addLibraryAssemblyData (ALD-1 to ALD-6)</summary>
     private XElement AddLibraryAssemblyData(XElement library, bool addNoAptca)
     {
@@ -200,24 +214,35 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
                 .Where(a => a.Elements("type").Any(t => (string?)t.Attribute("api") == type))
                 .Elements("argument").Elements("value").Select(v => v.Value);
 
-        string? name = (string?)library.Attribute("assembly");
-        var assemblies = index.Assemblies(name);
-        var result = new XElement("library", XmlCopy.Attributes(library).Select(a => new XAttribute(a)));
+        string name = (string?)library.Attribute("assembly") ?? String.Empty;
 
-        foreach(var assembly in assemblies)
+        // Every api repeats its library, so the per-assembly results are computed once
+        if(!assemblyData.TryGetValue(name, out var data))
         {
-            string version = FirstAttribute(assembly.Elements("assemblydata"), "version");
-            string? informational = AttributeValues(assembly, InformationalVersion).Cast<string?>().FirstOrDefault();
-            string? file = AttributeValues(assembly, FileVersion).Cast<string?>().FirstOrDefault();
+            var assemblies = index.Assemblies((string?)library.Attribute("assembly"));
+            var versions = new List<string>();
 
-            result.Add(new XElement("assemblydata", new XAttribute("version",
-                informational ?? (file != null ? version + " (" + file + ")" : version))));
+            foreach(var assembly in assemblies)
+            {
+                string version = FirstAttribute(assembly.Elements("assemblydata"), "version");
+                string? informational = AttributeValues(assembly, InformationalVersion).Cast<string?>().FirstOrDefault();
+                string? file = AttributeValues(assembly, FileVersion).Cast<string?>().FirstOrDefault();
+
+                versions.Add(informational ?? (file != null ? version + " (" + file + ")" : version));
+            }
+
+            bool hasAptca = assemblies.Any(a => a.Elements("attributes").Elements("attribute")
+                .Any(at => at.Elements("type").Any(t => (string?)t.Attribute("api") == Aptca)));
+
+            assemblyData[name] = data = (versions, hasAptca);
         }
 
-        bool hasAptca = assemblies.Any(a => a.Elements("attributes").Elements("attribute")
-            .Any(at => at.Elements("type").Any(t => (string?)t.Attribute("api") == Aptca)));
+        var result = new XElement("library", XmlCopy.Attributes(library).Select(a => new XAttribute(a)));
 
-        if(addNoAptca && !hasAptca)
+        foreach(var version in data.Versions)
+            result.Add(new XElement("assemblydata", new XAttribute("version", version)));
+
+        if(addNoAptca && !data.HasAptca)
             result.Add(new XElement("noAptca"));
 
         return result;
@@ -234,8 +259,8 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
             record.Apidata.Any(a => a.Subgroup != "enumeration") ? "AllMembers." + typeId : String.Empty;
 
         // TT-2
-        string derivedTypesTopicId = XPath.GreaterThan(type.Elements("family").Elements("descendents").Elements().Count(),
-            options.DerivedTypesLimit) ? "DerivedTypes." + typeId : String.Empty;
+        string derivedTypesTopicId = options.DerivedTypesLimit is int limit &&
+            type.Elements("family").Elements("descendents").Elements().Count() > limit ? "DerivedTypes." + typeId : String.Empty;
 
         Write(UpdateTypeApiNode(type, record, typeId, derivedTypesTopicId, allMembersTopicId));
 
@@ -252,25 +277,19 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
                 new XElement("topicdata", new XAttribute("name", name), new XAttribute("group", "list"),
                     new XAttribute("subgroup", "DerivedTypeList"), new XAttribute("typeTopicId", typeId),
                     new XAttribute("allMembersTopicId", allMembersTopicId)),
-                apidata, type.Elements("typedata"), type.Elements("templates"),
+                TypeDescription(type),
                 new XElement("elements", type.Elements("family").Elements("descendents").Elements()
                     .Select(d => new XElement("element", new XAttribute("api", (string?)d.Attribute("api") ?? String.Empty)))),
-                new XElement("containers",
-                    type.Elements("containers").Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
-                    type.Elements("containers").Elements("namespace"),
-                    type.Elements("containers").Elements("type"))));
+                Containers(type.Elements("containers"), addNoAptca: false)));
 
         // TT-12
         if(allMembersTopicId.Length != 0)
             Write(new XElement("api", new XAttribute("id", "AllMembers." + typeId),
                 new XElement("topicdata", new XAttribute("name", name), new XAttribute("group", "list"),
                     new XAttribute("subgroup", "members"), new XAttribute("typeTopicId", typeId)),
-                apidata, type.Elements("typedata"), type.Elements("templates"),
+                TypeDescription(type),
                 record.ElementsNodes.Where(n => n.Any(e => e.IsElement)).Select(n => MemberListElements(Members(n), typeId)),
-                new XElement("containers",
-                    type.Elements("containers").Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
-                    type.Elements("containers").Elements("namespace"),
-                    new XElement("type", new XAttribute("api", typeId)))));
+                Containers(type.Elements("containers"), addNoAptca: false, typeApi: typeId)));
 
         // TT-13 / AML-1: the method list includes extension methods but not operators
         AddMemberlistApi(type, record, "method", "", "Methods",
@@ -284,6 +303,11 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
 
         OverloadTopics(type, record, allMembersTopicId);
     }
+
+    /// <summary><c>copy-of apidata</c>, <c>typedata</c> and <c>templates</c>: the type description that every
+    /// list topic (derived types, all members, member lists) repeats from its type.</summary>
+    private static IEnumerable<XElement> TypeDescription(XElement type) =>
+        type.Elements("apidata").Concat(type.Elements("typedata")).Concat(type.Elements("templates"));
 
     /// <summary>UpdateTypeApiNode (TT-3 to TT-9)</summary>
     private XElement UpdateTypeApiNode(XElement type, ApiRecord record, string typeId, string derivedTypesTopicId,
@@ -330,10 +354,7 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
 
                 case "containers":
                     // TT-8
-                    result.Add(new XElement("containers",
-                        child.Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
-                        child.Elements("namespace"),
-                        child.Elements("type")));
+                    result.Add(Containers([child], addNoAptca: false));
                     break;
 
                 default:

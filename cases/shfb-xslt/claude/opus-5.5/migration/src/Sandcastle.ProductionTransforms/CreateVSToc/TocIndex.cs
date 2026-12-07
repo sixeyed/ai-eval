@@ -67,7 +67,7 @@ internal sealed class TocIndex : ReflectionWalker
 {
     private readonly List<TocApi> apis = [];
     private readonly IdLookup<TocApi> byId = new();
-    private Dictionary<string, string>? strings = new(StringComparer.Ordinal);
+    private StringPool? strings = new();
 
     public IReadOnlyList<TocApi> Apis => apis;
 
@@ -176,14 +176,6 @@ internal sealed class TocIndex : ReflectionWalker
             list.Add(Intern(v));
     }
 
-    private string Intern(string? s)
-    {
-        if(s == null)
-            return String.Empty;
-
-        if(!strings!.TryGetValue(s, out var interned))
-            strings[s] = interned = s;
-
-        return interned;
-    }
+    /// <summary>Shares the string; null becomes empty, as the string value of a missing attribute.</summary>
+    private string Intern(string? s) => strings!.Get(s) ?? String.Empty;
 }
