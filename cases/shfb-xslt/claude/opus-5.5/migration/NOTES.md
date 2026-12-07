@@ -17,9 +17,9 @@ PT_PERF_MB=300 dotnet test --filter Category=Perf               # the large-inpu
 3. **An oracle** ([`tools/XsltOracle`](tools/XsltOracle)) runs the *original, unmodified* `.xsl` files under `XslCompiledTransform` on .NET 10 to produce the expected outputs. AddFilenames' `msxsl:script` is removed in memory and replaced by an extension object that holds the same C# code ([`DdueExtensions.cs`](tools/XsltOracle/DdueExtensions.cs)). The oracle is a test tool; the library never uses XSLT.
 4. **Tests compare after C14N** (`XmlDsigC14NTransform`). AddFilenames is also checked for exact file names and an identical log. A meta-test (`RuleCoverageTests`) fails if any rule in RULES.md has no `[Rule]` test or fixture claim.
 5. **Mutation check.** Each of 22 hand-written mutants ([`../mutation/mutants.py`](../mutation/mutants.py)) breaks one rule in the port. At first 7 survived: the fixtures *claimed* those rules but couldn't *tell them apart* from the mutant. The fixtures were sharpened until all 22 were killed (see [`../LOG.md`](../LOG.md)).
-6. **Large-file differential.** On a generated 100 MB input, the port's output for all three heavy stages is byte-identical to the original stylesheets' output.
+6. **Differential tests on generated data.** `DifferentialTests` runs the whole chain through the original stylesheets (the oracle, in-process) and through the tool's `pipeline`. The generated data includes types that list 150 inherited members, and the test compares all five outputs after C14N. The hand-built fixtures pin individual rules; this checks the port on data shaped like real reflection files. A one-off run on a generated 100 MB input gave byte-identical output for all three heavy stages.
 
-Coverage: 245 tests pass on macOS and in the `mcr.microsoft.com/dotnet/sdk:10.0` Linux container.
+Coverage: 266 tests pass on macOS and in the `mcr.microsoft.com/dotnet/sdk:10.0` Linux container.
 
 **Gaps.** Each needs closing before this replaces SHFB's XSLT:
 
@@ -53,15 +53,28 @@ Measurements on the same generated 100 MB input (Release build, separate process
 
 | Stage | Port | Original XSLT on XslCompiledTransform |
 |---|---|---|
-| ApplyVSDocModel (100 MB in) | 222 MB, 9.4 s | 420 MB, 20.4 s |
+| ApplyVSDocModel (100 MB in) | 223 MB, 5.8 s | 420 MB, 20.4 s |
 | AddFilenames (174 MB in) | 92 MB, 2.8 s | 564 MB, 3.4 s |
 | CreateVSToc (185 MB in) | 193 MB, 2.6 s | 646 MB, 2.7 s |
 
-On a 300 MB input, the whole pipeline in one process peaks at 916 MB, 800 MB above baseline, and takes 47 s. The perf test fails if growth goes above 3× the input. That bound catches anyone reintroducing a DOM.
+On a 300 MB input in which every type lists 200 inherited members (the perf test's default shape), the whole pipeline in one process peaks at 621 MB, 506 MB above baseline. It takes 47 s and writes 2 GB. The perf test fails if growth goes above 3× the input, which catches anyone reintroducing a DOM. It doesn't check time.
 
-The first working version used 8× its input for the ApplyVSDocModel index (detached `XElement` copies everywhere). A heap dump found this; the fix is in commit `a1144e1`.
+Two problems were found by measuring, not by reading:
 
-**Output.** UTF-8 with BOM and indentation ([`OutputWriter`](src/Sandcastle.ProductionTransforms/IO/OutputWriter.cs)), matching `xsl:output indent="yes"` as XslTransform writes it. The tool writes to `<out>.tmp` and renames it, so a failure doesn't leave half a file.
+- **Memory.** The first working version used 8× its input for the ApplyVSDocModel index (detached `XElement` copies everywhere). A heap dump found this; the fix is in commit `a1144e1`.
+- **Time.** Each type's work grew with the square of its member count. The test data first had 6 inherited members per type, which hid this; real types list hundreds. With 400 per type, ApplyVSDocModel took 25.7 s on 26 MB. Two lookups fixed it, in commit `714527e`:
+  - `ListedElements`: `key($typeId)/elements/element[@api=…]` as a dictionary
+  - `MemberSet`: overload-set candidates indexed by `apidata/@name`
+
+  After the fix, the same input takes 4.1 s with byte-identical output.
+
+**Options and errors.**
+
+- `ApplyVSDocModelOptions.DerivedTypesLimit` is an `int?`, where null means never. `FromXsltArguments` maps `number()` to its floor, because for an integer count `count > x` holds exactly when `count > floor(x)`.
+- `AddFilenamesOptions.Log` is silent by default in the library. The tool passes standard output, as the script did.
+- When a stage fails, the tool prints the stage name, the file it was reading and the reason, and exits 1. That includes unexpected exceptions, which no longer produce a stack trace.
+
+**Output.** UTF-8 with BOM and indentation ([`OutputWriter`](src/Sandcastle.ProductionTransforms/IO/OutputWriter.cs)), matching `xsl:output indent="yes"` as XslTransform writes it. The tool writes to `<out>.tmp` and renames it. A failure deletes the temp file, so it leaves neither half a file nor a `.tmp`.
 
 ## 3. How XSLT constructs map to C#
 
@@ -119,6 +132,8 @@ The default was to keep the original behaviour. Every row below is kept unless t
 | OT-7, GSS-11 | The `allInherited`/`parentTopicId` branches and the `local-name()='element'` branch can't be reached. | Not ported; a test confirms they never appear in oracle output |
 | ENG-3 | A repeated `--arg` made `XsltArgumentList.AddParam` throw, which crashed `XslTransform.exe`. A value containing `=` is silently dropped. | Repeated names: **changed** to a clear error with exit code 1. Values with `=`: kept. |
 | AddFilenames | `/reflection/assemblies` is copied before `<apis>` whatever their order in the input. | **Changed** for streaming: an input with `<assemblies>` after `<apis>` (which MRefBuilder never writes) is rejected with an error |
+| Namespaces | `xsl:copy-of` copies every in-scope namespace node onto each copied element. An input that declares namespaces therefore gets those declarations repeated throughout the output of ApplyVSDocModel and AddFilenames. | **Not reproduced.** Those two stages reject any namespace declaration with a clear error. MRefBuilder and AddNamespaceGroups write none, and silently different output would be worse. ReflectionToManifest and CreateVSToc copy nothing and accept namespaces, which they need for AddFilenames' own output (AF-14). |
+| TT-4/5/6 | `UpdateTypeApiNode` tests `self::elements` (exact name) but `local-name()='family'` and `'containers'`. | Kept: the port matches `elements` exactly and the others by local name |
 
 ## 5. For an estate of about 200 templates
 
@@ -149,7 +164,20 @@ What this job taught, with numbers from it:
 - A first draft of mechanical templates (copy, apply, simple predicates). Templates heavy in unions and RTFs, like GetSignatureSet, need a person, plus mutants.
 - Perf gates: a generator for each input schema, and an assertion that memory grows linearly in the input.
 
-**What I'd do differently here:** write the mutation script at the same time as the first transform, not after the last. I'd also start the memory measurements at the first index design. Both problems they found (weak fixtures, the bloated index) would have been cheaper to fix earlier.
+**What I'd do differently here:**
+
+- Write the mutation script at the same time as the first transform, not after the last.
+- Start the memory measurements at the first index design.
+- Shape the generated data after real data from the start: realistic member counts, namespaces, same-count overloads.
+
+Each problem found late was cheap to fix but would have been cheaper earlier:
+
+- fixtures that claimed rules they couldn't distinguish
+- the bloated index
+- quadratic per-type work hidden by small types
+- a namespace-handling gap that only an independent review found
+
+For an estate, budget one independent review per stylesheet. Give the reviewer the XSLT and the code, not the porter's conclusions.
 
 ## 6. Layout
 

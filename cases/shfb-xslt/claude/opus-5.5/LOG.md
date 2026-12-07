@@ -88,3 +88,19 @@ Conclusions:
   - `MemberSet`: an apidata-name index, so each overload set is filtered from the same-name candidates only. The full XPath test still applies, and document order is kept.
 - ApplyVSDocModel (Release): the 400-inherited input went from 25.7 s to 4.05 s, and the 100 MB flat input from 9.4 s to 5.8 s. Outputs are byte-identical before and after, and 22/22 mutants are still killed.
 - The perf test now defaults to 200 inherited members per type.
+
+## Independent review (after the initial-delivery tag)
+
+- An independent reviewer compared the port with the XSLT line by line and ran edge inputs through the port and the oracle. It found no divergence in the overload, signature-set, TOC or file-name logic.
+- **Fixed:** the namespaced `*:elements` crash. The XSLT tests `self::elements`, and the port now matches the name exactly.
+- **Fixed:** in-scope namespace copying wasn't reproduced. ApplyVSDocModel and AddFilenames now reject namespace declarations with a clear error.
+- **Fixed:** the CLI left `.tmp` files after a failure and crashed on unexpected exceptions. It also always named the pipeline's input file, even when a later stage failed.
+- **Added:** a pass 1/pass 2 consistency check.
+- **DRY:** `Containers` and `TypeDescription` helpers, one `StringPool`, and `XmlCopy` in its own file.
+- **Perf:** an `addLibraryAssemblyData` cache, and OT-4 now runs after the OT-2 early exit. The name and api lookups had already landed in 714527e.
+- **API:** `DerivedTypesLimit` is an `int?`, and the library's `Log` defaults to silent.
+- **Tests:** an in-process differential test against the oracle on generated data. A GSS-3 mutant survived it until the generator gained same-count overloads.
+- **Declined:**
+  - Memoising updateApiNode's overload id: after the name index, the per-member cost is small.
+  - A struct-of-arrays index: memory is already well below XSLT.
+  - Writing directly to XmlWriter: big change, small gain.
