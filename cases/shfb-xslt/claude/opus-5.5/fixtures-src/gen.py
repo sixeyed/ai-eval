@@ -50,6 +50,7 @@ def basic():
                   "M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)", "M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)",
                   "M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)",
                   "P:Fx.Widget.Attached", "E:Fx.Widget.AttachedEv",
+                  "M:Fx.Widget.Grow(Fx.Widget)", "M:Fx.Widget.Grow(Fx.Widget,System.Int32)",
                   "M:Fx.Base.Run", "M:Fx.Base.Run(System.Int32)", "M:Fx.Base.Only(System.String)",
                   "M:System.Object.ToString",
                   ext_scale1, ext_scale2, ext_fit, ext_fit],
@@ -96,6 +97,10 @@ def basic():
                params=[param("a", W), param("b", I32)], returns=tref(W)),
         member("M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)", "Equality", "method", C, "N:Fx", W, subsub="operator",
                params=[param("a", W), param("b", W)], returns=tref("T:System.Boolean")),
+        # Declared extension-method overloads: no overload topic (OT-5), elements marked overload="true" (MLE-6)
+        member("M:Fx.Widget.Grow(Fx.Widget)", "Grow", "method", C, "N:Fx", W, subsub="extension", params=[param("w", W)]),
+        member("M:Fx.Widget.Grow(Fx.Widget,System.Int32)", "Grow", "method", C, "N:Fx", W, subsub="extension",
+               params=[param("w", W), param("n", I32)]),
         member("P:Fx.Widget.Attached", "Attached", "property", C, "N:Fx", W, subsub="attachedProperty", proc=False),
         member("E:Fx.Widget.AttachedEv", "AttachedEv", "event", C, "N:Fx", W, subsub="attachedEvent", proc=False),
         # Enum fields, interface, struct members
@@ -130,7 +135,7 @@ def basic():
                                       "AddFilenames": {"namingMethod": "guid"},
                                       "CreateVSToc": {"projectName": "Proj", "maxProjectNameLength": "abc"}}},
     ]
-    rules = ["AVD-1", "AVD-2", "AVD-3", "AVD-4", "UAN-1", "UAN-2", "UAN-4", "UAN-5", "UAN-6", "UAN-8",
+    rules = ["AVD-1", "AVD-2", "AVD-3", "AVD-4", "AVD-5", "UAN-1", "UAN-2", "UAN-4", "UAN-5", "UAN-6", "UAN-8",
              "ALD-1", "ALD-2", "ALD-3", "ALD-4", "ALD-5", "ALD-6",
              "TT-1", "TT-2", "TT-3", "TT-4", "TT-5", "TT-6", "TT-7", "TT-8", "TT-9", "TT-10", "TT-11", "TT-12", "TT-13",
              "AML-1", "AML-2", "AML-3", "AML-4", "AML-5",
@@ -159,11 +164,16 @@ def eii():
     impl_elems = ["M:Ei.Impl.Ei#IFoo#Do", "M:Ei.Impl.Ei#IFoo#Do(System.Int32)", "P:Ei.Impl.Ei#IFoo#Name",
                   "M:Ei.Impl.Ei#IMissing#Go", "M:Ei.Impl.Do", "M:Ei.Impl.Do(System.String)",
                   "M:Ei.Impl.Ei#IFoo#Map``1(``0)", "M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)",
-                  "M:Ei.Impl.Ei#IFoo#Legacy", "M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)",
+                  el("element", {"api": "M:Ei.Impl.Ei#IFoo#Legacy", "netfw": "2.0"}),
+                  el("element", {"api": "M:Ei.Base.Ei#IFoo#Legacy", "netfw": "1.0"}),
+                  "M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)",
                   "M:Ei.Impl.Ei#IOther#Do"]
     tmpl = el("templates", {}, el("template", {"name": "T"}))
     apis = [
-        namespace("N:Ei", "Ei", [I, IMPL, SUB, "T:Ei.IOther"]),
+        namespace("N:Ei", "Ei", [I, IMPL, SUB, "T:Ei.IOther", "T:Ei.Base"]),
+        type_api("T:Ei.Base", "Base", "class", A, "N:Ei", ["M:Ei.Base.Ei#IFoo#Legacy"], descendents=[IMPL]),
+        e("M:Ei.Base.Ei#IFoo#Legacy", "Ei.IFoo.Legacy", I, "M:Ei.IFoo.Legacy", type_id="T:Ei.Base",
+          versions=el("versions", {}, el("versions", {"name": "netfw"}))),
         type_api(I, "IFoo", "interface", A, "N:Ei", ["M:Ei.IFoo.Do", "M:Ei.IFoo.Do(System.Int32)", "P:Ei.IFoo.Name",
                                                       "M:Ei.IFoo.Map``1(``0)", "M:Ei.IFoo.Legacy"], ancestors=[]),
         type_api("T:Ei.IOther", "IOther", "interface", A, "N:Ei", ["M:Ei.IOther.Do"], ancestors=[]),
@@ -187,7 +197,8 @@ def eii():
         e("M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)", "Map", I, "M:Ei.IFoo.Map``1(``0)", templates=tmpl,
           params=[param("t", inner=el("template", {"name": "T", "index": "0"})), param("n", I32)]),
         # Dotted EII names: GetSignature swaps '.' for '#' only for private + virtual members
-        e("M:Ei.Impl.Ei#IFoo#Legacy", "Ei.IFoo.Legacy", I, "M:Ei.IFoo.Legacy"),
+        e("M:Ei.Impl.Ei#IFoo#Legacy", "Ei.IFoo.Legacy", I, "M:Ei.IFoo.Legacy",
+          versions=el("versions", {}, el("versions", {"name": "netfw"}))),
         e("M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)", "Ei.IFoo.Legacy", I, "M:Ei.IFoo.Legacy", params=[param("n", I32)]),
         # Same name as IFoo.Do but a different interface: a separate EII overload set
         e("M:Ei.Impl.Ei#IOther#Do", "Do", "T:Ei.IOther", "M:Ei.IOther.Do"),
@@ -238,6 +249,12 @@ def versions():
         ve("M:V.Base.Bare(System.Int32)"),
         ve("M:V.Svc.Bare(System.Int32)"),
         ve("M:V.Svc.Bare"),
+        # i) culture vs ordinal version comparison
+        ve("M:V.Base.Cmp(System.Int32)", netfw="1.0a"),
+        ve("M:V.Svc.Cmp(System.Int32)", netfw="1.0B"),
+        ve("M:V.Svc.Cmp", netfw="1.0"),
+        # j) api node first in document order, then an inline element with the same signature, other version
+        ve("M:V.Base.Ping(V.Svc)", netfw="1.0"),
         # h) inline extension elements with versions (dropped by removeElementsOfSameVersion)
         el("element", {"api": "M:V.Ext.Ping(V.Svc)", "netfw": "4.0", "source": "extension"},
            el("apidata", {"name": "Ping", "group": "member", "subgroup": "method", "subsubgroup": "extension"}),
@@ -253,7 +270,11 @@ def versions():
         namespace("N:V", "V", [BASE, SVC]),
         type_api(BASE, "Base", "class", A, "N:V", [
             "M:V.Base.Send(System.Int32)", "M:V.Base.Recv(System.Int32)", "M:V.Base.Tie(System.Int32)",
-            "M:V.Base.Get(System.Int32)", "M:V.Base.Plain(System.Int32)", "M:V.Base.Bare(System.Int32)"]),
+            "M:V.Base.Get(System.Int32)", "M:V.Base.Plain(System.Int32)", "M:V.Base.Bare(System.Int32)",
+            "M:V.Base.Cmp(System.Int32)", "M:V.Base.Ping(V.Svc)"]),
+        m("M:V.Base.Cmp(System.Int32)", "Cmp", BASE, [param("n", I32)]),
+        member("M:V.Base.Ping(V.Svc)", "Ping", "method", A, "N:V", BASE, subsub="extension", params=[param("s", SVC)],
+               versions=vers("netfw")),
         m("M:V.Base.Send(System.Int32)", "Send", BASE, [param("n", I32)], v=("netfw", "netcf", "netmf", "netcore")),
         m("M:V.Base.Recv(System.Int32)", "Recv", BASE, [param("n", I32)]),
         m("M:V.Base.Tie(System.Int32)", "Tie", BASE, [param("n", I32)]),
@@ -273,6 +294,8 @@ def versions():
         m("M:V.Svc.Plain", "Plain", SVC, v=()),
         m("M:V.Svc.Bare(System.Int32)", "Bare", SVC, [param("n", I32)]),
         m("M:V.Svc.Bare", "Bare", SVC),
+        m("M:V.Svc.Cmp(System.Int32)", "Cmp", SVC, [param("n", I32)]),
+        m("M:V.Svc.Cmp", "Cmp", SVC),
     ]
     write("versions", "reflection.org", reflection([assembly(A, "4.0.0.0")], apis),
           {"description": "VersionBuilder-merged reflection: signature sets across versions, latest-version selection "
@@ -315,14 +338,18 @@ def quirks():
         el("api", {"id": "M:Q.T.Z(System.Int32)"},
            el("apidata", {"name": "Z", "group": "member", "subgroup": "method"}),
            el("memberdata", {"visibility": "public"}),
-           el("proceduredata", {"virtual": "false"}), el("proceduredata", {"eii": "true"}),
+           el("proceduredata", {"virtual": "false", "eii": "false"}), el("proceduredata", {"eii": "true"}),
            el("parameters", {}, param("n", I32)),
            containers(A, "N:Q", T)),
         el("api", {"id": "M:Q.T.Odd"}, el("apidata", {"name": "Odd", "group": "member", "subgroup": "method"}),
            el("memberdata", {"visibility": "public"}, el("child", {})), odd_containers),
         member("M:Q.T.Aptca", "Aptca", "method", "Q.Aptca", "N:Q", T),
         # The signature ".X" also occurs earlier in the id "M:Q.X.X"
-        type_api("T:Q.X", "X", "class", A, "N:Q", ["M:Q.X.X", "M:Q.X.X(System.Int32)"]),
+        type_api("T:Q.Y", "Y", "class", A, "N:Q", ["M:Q.Y.X"]),
+        member("M:Q.Y.X", "X", "method", A, "N:Q", "T:Q.Y"),
+        type_api("T:Q.X", "X", "class", A, "N:Q", [el("element", {"api": "M:Q.X.X", "v": "2"}),
+                                                   el("element", {"api": "M:Q.Y.X", "v": "1"}), "M:Q.X.X(System.Int32)"],
+                 ancestors=["T:Q.Y"]),
         member("M:Q.X.X", "X", "method", A, "N:Q", "T:Q.X"),
         member("M:Q.X.X(System.Int32)", "X", "method", A, "N:Q", "T:Q.X", params=[param("n", I32)]),
         # Two apidata: matches both the member and the type template; the type template (declared last) wins

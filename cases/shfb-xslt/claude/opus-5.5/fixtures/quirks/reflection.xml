@@ -68,7 +68,10 @@
           <element api="M:Q.T.Q#IX#Go(" />
           <element api="M:Q.T.Q#IX#Go(System.Int32)" />
         </element>
-        <element api="M:Q.T.Z" />
+        <element api="Overload:Q.T.Z">
+          <element api="M:Q.T.Z" />
+          <element api="M:Q.T.Z(System.Int32)" />
+        </element>
         <element api="M:Q.T.Odd" />
         <element api="M:Q.T.Aptca" />
       </elements>
@@ -90,7 +93,10 @@
           <element api="M:Q.T.Q#IX#Go(" />
           <element api="M:Q.T.Q#IX#Go(System.Int32)" />
         </element>
-        <element api="M:Q.T.Z" />
+        <element api="Overload:Q.T.Z">
+          <element api="M:Q.T.Z" />
+          <element api="M:Q.T.Z(System.Int32)" />
+        </element>
         <element api="M:Q.T.Odd" />
         <element api="M:Q.T.Aptca" />
       </elements>
@@ -225,7 +231,7 @@
       <topicdata group="api" eiiName=".Z" />
       <apidata name="Z" group="member" subgroup="method" />
       <memberdata visibility="public" />
-      <proceduredata virtual="false" />
+      <proceduredata virtual="false" eii="false" />
       <proceduredata eii="true" />
       <parameters>
         <parameter name="n">
@@ -277,9 +283,9 @@
       </containers>
       <file name="89149f00-3474-15b4-8177-fa054cbda86b" />
     </api>
-    <api id="T:Q.X">
+    <api id="T:Q.Y">
       <topicdata group="api" />
-      <apidata name="X" group="type" subgroup="class" />
+      <apidata name="Y" group="type" subgroup="class" />
       <typedata visibility="public" serializable="false" />
       <family>
         <ancestors>
@@ -287,8 +293,63 @@
         </ancestors>
       </family>
       <elements>
+        <element api="M:Q.Y.X" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="376da120-dbbf-39b7-fd0c-7268480bd9d5" />
+    </api>
+    <api id="Methods.T:Q.Y">
+      <topicdata name="Y" group="list" subgroup="Methods" typeTopicId="T:Q.Y" />
+      <apidata name="Y" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Q.Y.X" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.Y" />
+      </containers>
+      <file name="418ab7b8-e774-3c0e-1fce-3d8519827ac0" />
+    </api>
+    <api id="M:Q.Y.X">
+      <topicdata group="api" />
+      <apidata name="X" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.Y" ref="true" />
+      </containers>
+      <file name="bcaa3cd5-4b35-d834-b77c-ba00d177a10f" />
+    </api>
+    <api id="T:Q.X">
+      <topicdata group="api" />
+      <apidata name="X" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:Q.Y" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
         <element api="Overload:Q.X.X">
-          <element api="M:Q.X.X" />
+          <element api="M:Q.Y.X" v="1" />
+          <element api="M:Q.X.X" v="2" />
           <element api="M:Q.X.X(System.Int32)" />
         </element>
       </elements>
@@ -307,7 +368,8 @@
       <typedata visibility="public" serializable="false" />
       <elements>
         <element api="Overload:Q.X.X">
-          <element api="M:Q.X.X" />
+          <element api="M:Q.Y.X" v="1" />
+          <element api="M:Q.X.X" v="2" />
           <element api="M:Q.X.X(System.Int32)" />
         </element>
       </elements>
@@ -325,7 +387,8 @@
       <topicdata name="X" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
       <apidata name="X" group="member" subgroup="method" />
       <elements>
-        <element api="M:Q.X.X" />
+        <element api="M:Q.Y.X" v="1" />
+        <element api="M:Q.X.X" v="2" />
         <element api="M:Q.X.X(System.Int32)" />
       </elements>
       <containers>

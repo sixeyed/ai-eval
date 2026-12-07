@@ -158,7 +158,7 @@
     <api id="M:Q.T.Z(System.Int32)">
       <apidata name="Z" group="member" subgroup="method"/>
       <memberdata visibility="public"/>
-      <proceduredata virtual="false"/>
+      <proceduredata virtual="false" eii="false"/>
       <proceduredata eii="true"/>
       <parameters>
         <parameter name="n">
@@ -201,8 +201,8 @@
         <type api="T:Q.T" ref="true"/>
       </containers>
     </api>
-    <api id="T:Q.X">
-      <apidata name="X" group="type" subgroup="class"/>
+    <api id="T:Q.Y">
+      <apidata name="Y" group="type" subgroup="class"/>
       <typedata visibility="public" serializable="false"/>
       <family>
         <ancestors>
@@ -210,7 +210,38 @@
         </ancestors>
       </family>
       <elements>
-        <element api="M:Q.X.X"/>
+        <element api="M:Q.Y.X"/>
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:Q"/>
+      </containers>
+    </api>
+    <api id="M:Q.Y.X">
+      <apidata name="X" group="member" subgroup="method"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:Q"/>
+        <type api="T:Q.Y" ref="true"/>
+      </containers>
+    </api>
+    <api id="T:Q.X">
+      <apidata name="X" group="type" subgroup="class"/>
+      <typedata visibility="public" serializable="false"/>
+      <family>
+        <ancestors>
+          <type api="T:Q.Y" ref="true"/>
+        </ancestors>
+      </family>
+      <elements>
+        <element api="M:Q.X.X" v="2"/>
+        <element api="M:Q.Y.X" v="1"/>
         <element api="M:Q.X.X(System.Int32)"/>
       </elements>
       <containers>

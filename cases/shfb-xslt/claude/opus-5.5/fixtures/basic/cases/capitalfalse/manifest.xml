@@ -58,6 +58,8 @@
   <topic id="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)" type="API" />
   <topic id="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" type="API" />
   <topic id="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)" type="API" />
+  <topic id="M:Fx.Widget.Grow(Fx.Widget)" type="API" />
+  <topic id="M:Fx.Widget.Grow(Fx.Widget,System.Int32)" type="API" />
   <topic id="P:Fx.Widget.Attached" type="API" />
   <topic id="E:Fx.Widget.AttachedEv" type="API" />
   <topic id="M:Fx.IShape.Area" type="API" />

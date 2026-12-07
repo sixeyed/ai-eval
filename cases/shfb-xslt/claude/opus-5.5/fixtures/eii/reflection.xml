@@ -14,8 +14,71 @@
         <element api="T:Ei.Impl" />
         <element api="T:Ei.Sub" />
         <element api="T:Ei.IOther" />
+        <element api="T:Ei.Base" />
       </elements>
       <file name="241cc32f-3a4a-8e32-4203-a13dbc866780" />
+    </api>
+    <api id="T:Ei.Base">
+      <topicdata group="api" />
+      <apidata name="Base" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+        <descendents>
+          <type api="T:Ei.Impl" ref="true" />
+        </descendents>
+      </family>
+      <elements>
+        <element api="M:Ei.Base.Ei#IFoo#Legacy" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+      </containers>
+      <file name="28002dbd-0fbc-d04c-5124-d375ee4ce6d7" />
+    </api>
+    <api id="Methods.T:Ei.Base">
+      <topicdata name="Base" group="list" subgroup="Methods" typeTopicId="T:Ei.Base" />
+      <apidata name="Base" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Ei.Base.Ei#IFoo#Legacy" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Base" />
+      </containers>
+      <file name="4d92ff87-ac3d-dee3-4828-ea0a4f13405e" />
+    </api>
+    <api id="M:Ei.Base.Ei#IFoo#Legacy">
+      <topicdata group="api" eiiName="IFoo.Ei.IFoo.Legacy" />
+      <apidata name="Ei.IFoo.Legacy" group="member" subgroup="method" />
+      <memberdata visibility="private" />
+      <proceduredata virtual="true" eii="true" />
+      <implements>
+        <member api="M:Ei.IFoo.Legacy">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw" />
+      </versions>
+      <file name="f6253636-6a2b-6e41-fc43-3031a043904f" />
     </api>
     <api id="T:Ei.IFoo">
       <topicdata group="api" />
@@ -135,6 +198,10 @@
         </descendents>
       </family>
       <elements>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Legacy">
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy" netfw="2.0" />
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
+        </element>
         <element api="Overload:Ei.Impl.Ei#IFoo#Do">
           <element api="M:Ei.Impl.Ei#IFoo#Do" />
           <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
@@ -148,10 +215,6 @@
         <element api="Overload:Ei.Impl.Ei#IFoo#Map">
           <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0)" />
           <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" />
-        </element>
-        <element api="Overload:Ei.Impl.Ei#IFoo#Legacy">
-          <element api="M:Ei.Impl.Ei#IFoo#Legacy" />
-          <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
         </element>
         <element api="M:Ei.Impl.Ei#IOther#Do" />
       </elements>
@@ -168,6 +231,10 @@
       <apidata name="Impl" group="type" subgroup="class" />
       <typedata visibility="public" serializable="false" />
       <elements>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Legacy">
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy" netfw="2.0" />
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
+        </element>
         <element api="Overload:Ei.Impl.Ei#IFoo#Do">
           <element api="M:Ei.Impl.Ei#IFoo#Do" />
           <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
@@ -180,10 +247,6 @@
         <element api="Overload:Ei.Impl.Ei#IFoo#Map">
           <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0)" />
           <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" />
-        </element>
-        <element api="Overload:Ei.Impl.Ei#IFoo#Legacy">
-          <element api="M:Ei.Impl.Ei#IFoo#Legacy" />
-          <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
         </element>
         <element api="M:Ei.Impl.Ei#IOther#Do" />
       </elements>
@@ -211,6 +274,22 @@
         <type api="T:Ei.Impl" />
       </containers>
       <file name="9093f9bd-a934-f6e1-39c1-044e1a6effaf" />
+    </api>
+    <api id="Overload:Ei.Impl.Ei#IFoo#Legacy">
+      <topicdata name="Ei.IFoo.Legacy" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Ei.IFoo.Legacy" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Ei.Impl.Ei#IFoo#Legacy" netfw="2.0" />
+        <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+      <file name="3097f8d2-d9f4-a0a6-138e-02275cee8bf0" />
     </api>
     <api id="Overload:Ei.Impl.Ei#IFoo#Do">
       <topicdata name="Do" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
@@ -259,22 +338,6 @@
         <type api="T:Ei.Impl" ref="true" />
       </containers>
       <file name="3665eee9-1ef6-330a-64e2-91e7d14f4570" />
-    </api>
-    <api id="Overload:Ei.Impl.Ei#IFoo#Legacy">
-      <topicdata name="Ei.IFoo.Legacy" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
-      <apidata name="Ei.IFoo.Legacy" group="member" subgroup="method" />
-      <elements>
-        <element api="M:Ei.Impl.Ei#IFoo#Legacy" />
-        <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
-      </elements>
-      <containers>
-        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
-          <assemblydata version="1.2.3.4" />
-        </library>
-        <namespace api="N:Ei" />
-        <type api="T:Ei.Impl" ref="true" />
-      </containers>
-      <file name="3097f8d2-d9f4-a0a6-138e-02275cee8bf0" />
     </api>
     <api id="T:Ei.Sub">
       <topicdata group="api" />
@@ -622,6 +685,9 @@
         <namespace api="N:Ei" />
         <type api="T:Ei.Impl" ref="true" />
       </containers>
+      <versions>
+        <versions name="netfw" />
+      </versions>
       <file name="94d01117-0b41-3f05-d5b4-54dff2f61a7b" />
     </api>
     <api id="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)">

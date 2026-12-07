@@ -5,4 +5,5 @@
     Unique name M_Fx_Widget_Draw_2 generated for M:Fx.Widget.Draw(Fx.Color)
     Unique name M_Fx_Widget_Draw_3 generated for M:Fx.Widget.Draw(System.String,System.Int32)
     Unique name M_Fx_Widget_op_Addition_1 generated for M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)
+    Unique name M_Fx_Widget_Grow_1 generated for M:Fx.Widget.Grow(Fx.Widget,System.Int32)
     Unique name M_Fx_Ext_Scale_1 generated for M:Fx.Ext.Scale(Fx.Widget,System.Int32)

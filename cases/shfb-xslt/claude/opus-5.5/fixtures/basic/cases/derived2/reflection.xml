@@ -206,6 +206,8 @@
           <element api="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" />
         </element>
         <element api="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)" />
+        <element api="M:Fx.Widget.Grow(Fx.Widget)" overload="true" />
+        <element api="M:Fx.Widget.Grow(Fx.Widget,System.Int32)" overload="true" />
         <element api="P:Fx.Widget.Attached" />
         <element api="E:Fx.Widget.AttachedEv" />
       </elements>
@@ -274,6 +276,8 @@
         </element>
         <element api="M:Fx.Widget.Single" />
         <element api="M:Fx.Widget.Generic``1(``0)" />
+        <element api="M:Fx.Widget.Grow(Fx.Widget)" overload="true" />
+        <element api="M:Fx.Widget.Grow(Fx.Widget,System.Int32)" overload="true" />
       </elements>
       <containers>
         <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
@@ -1139,6 +1143,49 @@
         <type api="T:Fx.Widget" ref="true" />
       </containers>
       <file name="M:Fx.Widget.op_Equality" />
+    </api>
+    <api id="M:Fx.Widget.Grow(Fx.Widget)">
+      <topicdata group="api" />
+      <apidata name="Grow" group="member" subgroup="method" subsubgroup="extension" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Grow" />
+      <proceduredata />
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+      <file name="M:Fx.Widget.Grow" />
+    </api>
+    <api id="M:Fx.Widget.Grow(Fx.Widget,System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Grow" group="member" subgroup="method" subsubgroup="extension" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Grow" />
+      <proceduredata />
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+      <file name="M:Fx.Widget.Grow_1" />
     </api>
     <api id="P:Fx.Widget.Attached">
       <topicdata group="api" />

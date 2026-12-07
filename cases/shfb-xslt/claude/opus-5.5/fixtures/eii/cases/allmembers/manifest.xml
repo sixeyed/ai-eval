@@ -1,6 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <topics>
   <topic id="N:Ei" type="API" />
+  <topic id="T:Ei.Base" type="API" />
+  <topic id="AllMembers.T:Ei.Base" type="API" />
+  <topic id="Methods.T:Ei.Base" type="API" />
+  <topic id="M:Ei.Base.Ei#IFoo#Legacy" type="API" />
   <topic id="T:Ei.IFoo" type="API" />
   <topic id="AllMembers.T:Ei.IFoo" type="API" />
   <topic id="Methods.T:Ei.IFoo" type="API" />
@@ -13,10 +17,10 @@
   <topic id="AllMembers.T:Ei.Impl" type="API" />
   <topic id="Methods.T:Ei.Impl" type="API" />
   <topic id="Properties.T:Ei.Impl" type="API" />
+  <topic id="Overload:Ei.Impl.Ei#IFoo#Legacy" type="API" />
   <topic id="Overload:Ei.Impl.Ei#IFoo#Do" type="API" />
   <topic id="Overload:Ei.Impl.Do" type="API" />
   <topic id="Overload:Ei.Impl.Ei#IFoo#Map" type="API" />
-  <topic id="Overload:Ei.Impl.Ei#IFoo#Legacy" type="API" />
   <topic id="T:Ei.Sub" type="API" />
   <topic id="AllMembers.T:Ei.Sub" type="API" />
   <topic id="Methods.T:Ei.Sub" type="API" />

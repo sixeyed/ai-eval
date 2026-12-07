@@ -1,6 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <topics>
   <topic id="N:Ei" project="_Namespaces" file="N_Ei">
+    <topic id="T:Ei.Base" project="Ei.Lib" file="T_Ei_Base">
+      <topic id="AllMembers.T:Ei.Base" project="Ei.Lib" file="AllMembers_T_Ei_Base" />
+      <topic id="Methods.T:Ei.Base" project="Ei.Lib" file="Methods_T_Ei_Base">
+        <topic id="M:Ei.Base.Ei#IFoo#Legacy" project="Ei.Lib" file="M_Ei_Base_Ei_IFoo_Legacy" />
+      </topic>
+    </topic>
     <topic id="T:Ei.IFoo" project="Ei.Lib" file="T_Ei_IFoo">
       <topic id="AllMembers.T:Ei.IFoo" project="Ei.Lib" file="AllMembers_T_Ei_IFoo" />
       <topic id="Properties.T:Ei.IFoo" project="Ei.Lib" file="Properties_T_Ei_IFoo">

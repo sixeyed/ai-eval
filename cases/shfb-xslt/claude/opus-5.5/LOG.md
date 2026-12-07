@@ -37,3 +37,13 @@ Conclusions:
 - NetFxStringHash: `""` hashes to 371857150, which matches the commonly cited x64 .NET Framework value (from memory, unverified).
 - CreateVSToc GetComponentName: the test is `>=`, so a name exactly `maxProjectNameLength` long is still rewritten. With max 12, `AAAAAAAAAAAA` becomes `AAAAA_AAAAAA`: same length, one character replaced by `_`. With max 0, everything becomes `_`. Kept.
 - CreateVSToc port: a single index pass, then the templates run against the index. Template matching checks the patterns in reverse declaration order, which is how XslCompiledTransform resolves equal-priority conflicts. An unmatched api keeps only its descendant text, for the built-in template.
+
+## Mutation check of the fixtures
+
+- ApplyVSDocModel passed all 13 fixture cases on its first run. That's suspicious, so I ran 22 hand-written mutants, each breaking one rule in the port (`mutation/mutants.py`).
+- First run: 7 survived. One was a harness slip (the filter missed the AddFilenames test, which wasn't named `*MatchesFixture`). The other 6 showed fixtures that *claimed* a rule without being able to *distinguish* it:
+  - OT-5: the extension methods were all inline, and inline elements are never "declared", so OT-4 masked OT-5. Added declared extension-method overloads (Widget.Grow).
+  - GSS-7, GSS-15, GSS-5: these rules only change the output inside a *versioned* same-signature set. Added versioned sets for an api-then-inline element pair, dotted private-virtual EII members, and the `M:Q.X.X` / `M:Q.Y.X` signature overlap.
+  - GSS-13: "9.0" vs "10.0" compares the same way under culture and ordinal rules. Added "1.0a" vs "1.0B" (culture a<B, ordinal a>B).
+  - MLE-4: my two-proceduredata member had no `eii` on the first element, so `string()` and any-match agreed. Changed the first to `eii="false"`.
+- After sharpening: 22/22 killed. Lesson: "a fixture claims rule X" isn't evidence. A mutant per rule is the cheap check that the claim holds.

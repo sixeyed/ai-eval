@@ -3,6 +3,8 @@
   <topic id="N:V" type="API" />
   <topic id="T:V.Base" type="API" />
   <topic id="Methods.T:V.Base" type="API" />
+  <topic id="M:V.Base.Cmp(System.Int32)" type="API" />
+  <topic id="M:V.Base.Ping(V.Svc)" type="API" />
   <topic id="M:V.Base.Send(System.Int32)" type="API" />
   <topic id="M:V.Base.Recv(System.Int32)" type="API" />
   <topic id="M:V.Base.Tie(System.Int32)" type="API" />
@@ -11,6 +13,7 @@
   <topic id="M:V.Base.Bare(System.Int32)" type="API" />
   <topic id="T:V.Svc" type="API" />
   <topic id="Methods.T:V.Svc" type="API" />
+  <topic id="Overload:V.Svc.Cmp" type="API" />
   <topic id="Overload:V.Svc.Send" type="API" />
   <topic id="Overload:V.Svc.Recv" type="API" />
   <topic id="Overload:V.Svc.Tie" type="API" />
@@ -29,4 +32,6 @@
   <topic id="M:V.Svc.Plain" type="API" />
   <topic id="M:V.Svc.Bare(System.Int32)" type="API" />
   <topic id="M:V.Svc.Bare" type="API" />
+  <topic id="M:V.Svc.Cmp(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Cmp" type="API" />
 </topics>

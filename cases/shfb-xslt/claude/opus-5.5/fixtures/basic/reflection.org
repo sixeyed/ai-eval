@@ -112,6 +112,8 @@
         <element api="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)"/>
         <element api="P:Fx.Widget.Attached"/>
         <element api="E:Fx.Widget.AttachedEv"/>
+        <element api="M:Fx.Widget.Grow(Fx.Widget)"/>
+        <element api="M:Fx.Widget.Grow(Fx.Widget,System.Int32)"/>
         <element api="M:Fx.Base.Run"/>
         <element api="M:Fx.Base.Run(System.Int32)"/>
         <element api="M:Fx.Base.Only(System.String)"/>
@@ -624,6 +626,43 @@
       <returns>
         <type api="T:System.Boolean" ref="true"/>
       </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:Fx"/>
+        <type api="T:Fx.Widget" ref="true"/>
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Grow(Fx.Widget)">
+      <apidata name="Grow" group="member" subgroup="method" subsubgroup="extension"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true"/>
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:Fx"/>
+        <type api="T:Fx.Widget" ref="true"/>
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Grow(Fx.Widget,System.Int32)">
+      <apidata name="Grow" group="member" subgroup="method" subsubgroup="extension"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true"/>
+        </parameter>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true"/>
+        </parameter>
+      </parameters>
       <containers>
         <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
           <assemblydata version="1.0.0.0"/>

@@ -18,7 +18,7 @@ public class AddFilenamesTests
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public void Filenames_MatchFixture(string fixture, string @case)
+    public void Filenames_MatchesFixture(string fixture, string @case)
     {
         var c = FixtureCatalog.Get(fixture, @case);
         var (output, log) = Transform(ReflectionSource.FromFile(c.InputFor(Stage.AddFilenames)),

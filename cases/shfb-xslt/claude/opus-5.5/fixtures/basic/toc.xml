@@ -66,6 +66,8 @@
           <topic id="M:Fx.Widget.Draw(System.String,System.Int32)" project="Fx.Core" file="b4bef455-97cd-72f8-d52a-9bbf7d824bf2" />
         </topic>
         <topic id="M:Fx.Widget.Generic``1(``0)" project="Fx.Core" file="c47af23b-13de-2a9d-4bd2-80d78a253a5a" />
+        <topic id="M:Fx.Widget.Grow(Fx.Widget)" project="Fx.Core" file="f0abcbb7-ed56-0dcd-46d6-3033c846e913" />
+        <topic id="M:Fx.Widget.Grow(Fx.Widget,System.Int32)" project="Fx.Core" file="bb08eb6d-eb03-226b-d335-07c0f41b540f" />
         <topic id="M:Fx.Widget.Single" project="Fx.Core" file="4b34aa7c-1a1c-9a51-a150-f965c00d8b6d" />
       </topic>
       <topic id="Events.T:Fx.Widget" project="Fx.Core" file="908f0f9a-6335-22ae-58a2-29052c1709ba">

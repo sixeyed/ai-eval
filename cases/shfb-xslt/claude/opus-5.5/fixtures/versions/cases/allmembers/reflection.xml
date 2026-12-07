@@ -37,6 +37,8 @@
       <apidata name="Base" group="type" subgroup="class" />
       <typedata visibility="public" serializable="false" />
       <elements>
+        <element api="M:V.Base.Cmp(System.Int32)" />
+        <element api="M:V.Base.Ping(V.Svc)" />
         <element api="M:V.Base.Send(System.Int32)" />
         <element api="M:V.Base.Recv(System.Int32)" />
         <element api="M:V.Base.Tie(System.Int32)" />
@@ -58,6 +60,8 @@
       <apidata name="Base" group="type" subgroup="class" />
       <typedata visibility="public" serializable="false" />
       <elements>
+        <element api="M:V.Base.Cmp(System.Int32)" />
+        <element api="M:V.Base.Ping(V.Svc)" />
         <element api="M:V.Base.Send(System.Int32)" />
         <element api="M:V.Base.Recv(System.Int32)" />
         <element api="M:V.Base.Tie(System.Int32)" />
@@ -73,6 +77,56 @@
         <type api="T:V.Base" />
       </containers>
       <file name="ab0f38d7-0044-d481-f77a-8d4e0a83d263" />
+    </api>
+    <api id="M:V.Base.Cmp(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Cmp" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="3facb7be-bc56-620d-62e6-b5ada97252a3" />
+    </api>
+    <api id="M:V.Base.Ping(V.Svc)">
+      <topicdata group="api" />
+      <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="s">
+          <type api="T:V.Svc" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="28687e25-fb74-e0a5-8171-53251dee8694" />
     </api>
     <api id="M:V.Base.Send(System.Int32)">
       <topicdata group="api" />
@@ -254,6 +308,27 @@
       <apidata name="Svc" group="type" subgroup="class" />
       <typedata visibility="public" serializable="false" />
       <elements>
+        <element api="Overload:V.Svc.Cmp">
+          <element api="M:V.Svc.Cmp" netfw="1.0" />
+          <element api="M:V.Svc.Cmp(System.Int32)" netfw="1.0B" />
+        </element>
+        <element api="M:V.Base.Ping(V.Svc)" netfw="1.0" overload="true" />
+        <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
+        <element api="M:V.Ext2.Ping(V.Svc)" netfw="3.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
         <element api="Overload:V.Svc.Send">
           <element signatureset="" api="M:V.Base.Send(System.Int32)" netfw="9.0" netcf="3.5" netmf="1.0" netcore="5.0">
             <element api="M:V.Svc.Send(System.Int32)" netfw="10.0" netmf="2.0" />
@@ -282,22 +357,6 @@
           <element api="M:V.Svc.Bare" />
           <element api="M:V.Base.Bare(System.Int32)" />
           <element api="M:V.Svc.Bare(System.Int32)" />
-        </element>
-        <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension" overload="true">
-          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
-          <parameters>
-            <parameter name="s">
-              <type api="T:V.Svc" ref="true" />
-            </parameter>
-          </parameters>
-        </element>
-        <element api="M:V.Ext2.Ping(V.Svc)" netfw="3.0" source="extension" overload="true">
-          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
-          <parameters>
-            <parameter name="s">
-              <type api="T:V.Svc" ref="true" />
-            </parameter>
-          </parameters>
         </element>
       </elements>
       <containers>
@@ -314,6 +373,27 @@
       <apidata name="Svc" group="type" subgroup="class" />
       <typedata visibility="public" serializable="false" />
       <elements>
+        <element api="Overload:V.Svc.Cmp">
+          <element api="M:V.Svc.Cmp" netfw="1.0" />
+          <element api="M:V.Svc.Cmp(System.Int32)" netfw="1.0B" />
+        </element>
+        <element api="M:V.Base.Ping(V.Svc)" netfw="1.0" overload="true" />
+        <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
+        <element api="M:V.Ext2.Ping(V.Svc)" netfw="3.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
         <element api="Overload:V.Svc.Send">
           <element signatureset="" api="M:V.Base.Send(System.Int32)" netfw="9.0" netcf="3.5" netmf="1.0" netcore="5.0">
             <element api="M:V.Svc.Send(System.Int32)" netfw="10.0" netmf="2.0" />
@@ -343,22 +423,6 @@
           <element api="M:V.Base.Bare(System.Int32)" />
           <element api="M:V.Svc.Bare(System.Int32)" />
         </element>
-        <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension" overload="true">
-          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
-          <parameters>
-            <parameter name="s">
-              <type api="T:V.Svc" ref="true" />
-            </parameter>
-          </parameters>
-        </element>
-        <element api="M:V.Ext2.Ping(V.Svc)" netfw="3.0" source="extension" overload="true">
-          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
-          <parameters>
-            <parameter name="s">
-              <type api="T:V.Svc" ref="true" />
-            </parameter>
-          </parameters>
-        </element>
       </elements>
       <containers>
         <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
@@ -368,6 +432,22 @@
         <type api="T:V.Svc" />
       </containers>
       <file name="41dd51ce-e5e2-a6eb-ea66-55b84f2b55a6" />
+    </api>
+    <api id="Overload:V.Svc.Cmp">
+      <topicdata name="Cmp" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="AllMembers.T:V.Svc" />
+      <apidata name="Cmp" group="member" subgroup="method" />
+      <elements>
+        <element api="M:V.Svc.Cmp" netfw="1.0" />
+        <element api="M:V.Svc.Cmp(System.Int32)" netfw="1.0B" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="89789309-832c-27eb-ef46-2b6e274c3fc8" />
     </api>
     <api id="Overload:V.Svc.Send">
       <topicdata name="Send" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="AllMembers.T:V.Svc" />
@@ -746,6 +826,51 @@
         </versions>
       </versions>
       <file name="c5f7179d-f270-3c36-b1ba-d15575a60867" />
+    </api>
+    <api id="M:V.Svc.Cmp(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Cmp" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Cmp" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="e07ad2fe-e029-55cb-5c8a-c60361c6faad" />
+    </api>
+    <api id="M:V.Svc.Cmp">
+      <topicdata group="api" />
+      <apidata name="Cmp" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Cmp" />
+      <proceduredata />
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="8b17aaeb-c42d-2221-65a2-3f0dff279a51" />
     </api>
   </apis>
 </reflection>

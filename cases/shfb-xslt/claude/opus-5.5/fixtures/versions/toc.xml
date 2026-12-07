@@ -4,7 +4,9 @@
     <topic id="T:V.Base" project="V.Lib" file="4d683d4c-815d-78d2-0e6a-0a136021c3ff">
       <topic id="Methods.T:V.Base" project="V.Lib" file="ab0f38d7-0044-d481-f77a-8d4e0a83d263">
         <topic id="M:V.Base.Bare(System.Int32)" project="V.Lib" file="eccb4061-ed51-d54e-d8b1-806a76fa20ad" />
+        <topic id="M:V.Base.Cmp(System.Int32)" project="V.Lib" file="3facb7be-bc56-620d-62e6-b5ada97252a3" />
         <topic id="M:V.Base.Get(System.Int32)" project="V.Lib" file="e41fc236-8cd0-ad4d-319a-aa0abb3f14de" />
+        <topic id="M:V.Base.Ping(V.Svc)" project="V.Lib" file="28687e25-fb74-e0a5-8171-53251dee8694" />
         <topic id="M:V.Base.Plain(System.Int32)" project="V.Lib" file="428c7a7f-e1f8-8939-f77a-ad0374cfa940" />
         <topic id="M:V.Base.Recv(System.Int32)" project="V.Lib" file="78ab0fac-e3db-cfb5-a19a-f42b53670825" />
         <topic id="M:V.Base.Send(System.Int32)" project="V.Lib" file="0f87f853-b93f-1ddc-b226-8e93a48e50e4" />
@@ -16,6 +18,10 @@
         <topic id="Overload:V.Svc.Bare" project="V.Lib" file="7d253481-6d3b-8ac9-e4c8-ff3981f56a26">
           <topic id="M:V.Svc.Bare" project="V.Lib" file="c5f7179d-f270-3c36-b1ba-d15575a60867" />
           <topic id="M:V.Svc.Bare(System.Int32)" project="V.Lib" file="e6079857-827d-86e0-a11e-8629f42a9b5f" />
+        </topic>
+        <topic id="Overload:V.Svc.Cmp" project="V.Lib" file="89789309-832c-27eb-ef46-2b6e274c3fc8">
+          <topic id="M:V.Svc.Cmp" project="V.Lib" file="8b17aaeb-c42d-2221-65a2-3f0dff279a51" />
+          <topic id="M:V.Svc.Cmp(System.Int32)" project="V.Lib" file="e07ad2fe-e029-55cb-5c8a-c60361c6faad" />
         </topic>
         <topic id="Overload:V.Svc.Get" project="V.Lib" file="72a10e6a-87cb-f940-5aeb-75632d38a945">
           <topic id="M:V.Svc.Get" project="V.Lib" file="78bf0c24-9127-7a70-9800-62436fbe5f4a" />

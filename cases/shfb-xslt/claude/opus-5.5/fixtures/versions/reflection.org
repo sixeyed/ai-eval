@@ -28,6 +28,8 @@
         <element api="M:V.Base.Get(System.Int32)"/>
         <element api="M:V.Base.Plain(System.Int32)"/>
         <element api="M:V.Base.Bare(System.Int32)"/>
+        <element api="M:V.Base.Cmp(System.Int32)"/>
+        <element api="M:V.Base.Ping(V.Svc)"/>
       </elements>
       <containers>
         <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
@@ -35,6 +37,50 @@
         </library>
         <namespace api="N:V"/>
       </containers>
+    </api>
+    <api id="M:V.Base.Cmp(System.Int32)">
+      <apidata name="Cmp" group="member" subgroup="method"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true"/>
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:V"/>
+        <type api="T:V.Base" ref="true"/>
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v"/>
+        </versions>
+      </versions>
+    </api>
+    <api id="M:V.Base.Ping(V.Svc)">
+      <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <parameters>
+        <parameter name="s">
+          <type api="T:V.Svc" ref="true"/>
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:V"/>
+        <type api="T:V.Base" ref="true"/>
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v"/>
+        </versions>
+      </versions>
     </api>
     <api id="M:V.Base.Send(System.Int32)">
       <apidata name="Send" group="member" subgroup="method"/>
@@ -203,6 +249,10 @@
         <element api="M:V.Base.Bare(System.Int32)"/>
         <element api="M:V.Svc.Bare(System.Int32)"/>
         <element api="M:V.Svc.Bare"/>
+        <element api="M:V.Base.Cmp(System.Int32)" netfw="1.0a"/>
+        <element api="M:V.Svc.Cmp(System.Int32)" netfw="1.0B"/>
+        <element api="M:V.Svc.Cmp" netfw="1.0"/>
+        <element api="M:V.Base.Ping(V.Svc)" netfw="1.0"/>
         <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension">
           <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension"/>
           <parameters>
@@ -453,6 +503,45 @@
     </api>
     <api id="M:V.Svc.Bare">
       <apidata name="Bare" group="member" subgroup="method"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:V"/>
+        <type api="T:V.Svc" ref="true"/>
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v"/>
+        </versions>
+      </versions>
+    </api>
+    <api id="M:V.Svc.Cmp(System.Int32)">
+      <apidata name="Cmp" group="member" subgroup="method"/>
+      <memberdata visibility="public"/>
+      <proceduredata/>
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true"/>
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0"/>
+        </library>
+        <namespace api="N:V"/>
+        <type api="T:V.Svc" ref="true"/>
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v"/>
+        </versions>
+      </versions>
+    </api>
+    <api id="M:V.Svc.Cmp">
+      <apidata name="Cmp" group="member" subgroup="method"/>
       <memberdata visibility="public"/>
       <proceduredata/>
       <containers>

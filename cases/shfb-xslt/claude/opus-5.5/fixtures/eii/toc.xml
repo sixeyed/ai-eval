@@ -2,6 +2,11 @@
 <topics>
   <topic id="R:EiProj" project="" file="26ba4f4e-73c4-0bd8-533d-9237b6e4a626">
     <topic id="N:Ei" project="_Namespaces" file="241cc32f-3a4a-8e32-4203-a13dbc866780">
+      <topic id="T:Ei.Base" project="Ei.Lib" file="28002dbd-0fbc-d04c-5124-d375ee4ce6d7">
+        <topic id="Methods.T:Ei.Base" project="Ei.Lib" file="4d92ff87-ac3d-dee3-4828-ea0a4f13405e">
+          <topic id="M:Ei.Base.Ei#IFoo#Legacy" project="Ei.Lib" file="f6253636-6a2b-6e41-fc43-3031a043904f" />
+        </topic>
+      </topic>
       <topic id="T:Ei.IFoo" project="Ei.Lib" file="7f36d279-52e4-5a6e-c688-1cbdfdd40489">
         <topic id="Properties.T:Ei.IFoo" project="Ei.Lib" file="23c91183-4142-3590-1087-5cbaac32e903">
           <topic id="P:Ei.IFoo.Name" project="Ei.Lib" file="22a74d1b-74c1-2d4e-cdef-2cd65991f6bf" />
