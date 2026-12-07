@@ -71,3 +71,10 @@ Conclusions:
 
   All three outputs are byte-identical to the XSLT's.
 - Full pipeline in one process on 300 MB: peak 916 MB (+800 MB over baseline), 47 s.
+
+## Linux
+
+- `docker run mcr.microsoft.com/dotnet/sdk:10.0` on a clean copy (no bin/obj) with SDK 10.0.404: build has 0 warnings, and all 245 tests pass.
+- With `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`, every test failed, because the en-US initializer threw. The env var overrides `InvariantGlobalization=false` in runtimeconfig (I'd assumed the opposite and checked). Changes:
+  - The tests now fail with a message explaining the need for ICU.
+  - The tool warns on stderr and continues. It still matches XslCompiledTransform on that machine, but not NLS-based .NET Framework ordering.

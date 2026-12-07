@@ -25,6 +25,12 @@ public static class Program
             return 1;
         }
 
+        // xsl:sort and ms:string-compare use the current culture. In globalization-invariant mode they compare
+        // ordinally ('B' before 'a'), so the order can differ from .NET Framework on Windows.
+        if(String.Compare("a", "B", StringComparison.CurrentCulture) > 0)
+            stderr.WriteLine("Warning: culture data isn't available (globalization-invariant mode), so names are sorted " +
+                "by ordinal comparison. The order of some list and overload topics can differ from SHFB on .NET Framework.");
+
         try
         {
             if(!File.Exists(commandLine.Input))
