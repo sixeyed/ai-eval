@@ -3,6 +3,9 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Sandcastle.ProductionTransforms.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Sandcastle.ProductionTransforms\Sandcastle.ProductionTransforms.csproj" />
   </ItemGroup>
 </Project>
