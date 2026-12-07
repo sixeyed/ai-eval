@@ -28,4 +28,16 @@ public static class Transforms
         ArgumentNullException.ThrowIfNull(options);
         global::Sandcastle.ProductionTransforms.AddFilenames.AddFilenamesTransform.Run(input, output, options);
     }
+
+    /// <summary>CreateVSToc.xsl: reflection data to the intermediate table of contents.</summary>
+    /// <param name="input">The reflection data (normally reflection.xml).</param>
+    /// <param name="output">Receives toc.xml. Left open.</param>
+    /// <param name="options">The project name and maximum component name length.</param>
+    public static void CreateVSToc(ReflectionSource input, Stream output, CreateVSTocOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(options);
+        global::Sandcastle.ProductionTransforms.CreateVSToc.CreateVSTocTransform.Run(input, output, options);
+    }
 }
