@@ -66,8 +66,8 @@ internal sealed class TocApi
 internal sealed class TocIndex : ReflectionWalker
 {
     private readonly List<TocApi> apis = [];
-    private readonly Dictionary<string, List<TocApi>> byId = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, string> strings = new(StringComparer.Ordinal);
+    private readonly IdLookup<TocApi> byId = new();
+    private Dictionary<string, string>? strings = new(StringComparer.Ordinal);
 
     public IReadOnlyList<TocApi> Apis => apis;
 
@@ -78,6 +78,7 @@ internal sealed class TocIndex : ReflectionWalker
         using(var reader = input.OpenReader())
             index.Walk(reader);
 
+        index.strings = null;   // only needed while building
         return index;
     }
 
@@ -88,13 +89,12 @@ internal sealed class TocIndex : ReflectionWalker
         var found = new List<TocApi>();
 
         foreach(var id in ids.Distinct(StringComparer.Ordinal))
-            if(byId.TryGetValue(id, out var list))
-                found.AddRange(list);
+            found.AddRange(byId.Get(id));
 
         return found.Distinct().OrderBy(a => a.Ordinal);
     }
 
-    public IEnumerable<TocApi> Key(string id) => byId.TryGetValue(id, out var list) ? list : [];
+    public IEnumerable<TocApi> Key(string id) => byId.Get(id);
 
     protected override void OnApi(XElement api)
     {
@@ -146,16 +146,16 @@ internal sealed class TocIndex : ReflectionWalker
         var record = new TocApi
         {
             Ordinal = apis.Count,
-            Id = idAttr ?? String.Empty,
+            Id = Intern(idAttr),
             HasId = idAttr != null,
             ApiGroups = [.. apiGroups],
             TopicGroups = [.. topicGroups],
             Subgroups = [.. subgroups],
-            Name = firstNamedApidata ?? String.Empty,
-            EiiNameOrName = firstEiiOrName ?? String.Empty,
+            Name = Intern(firstNamedApidata),
+            EiiNameOrName = Intern(firstEiiOrName),
             File = file ?? String.Empty,
             Assembly = Intern(assembly),
-            TypeTopicId = typeTopicId ?? String.Empty,
+            TypeTopicId = Intern(typeTopicId),
             AllMembersTopicIds = [.. allMembers],
             Elements = [.. elements],
         };
@@ -167,12 +167,7 @@ internal sealed class TocIndex : ReflectionWalker
         apis.Add(record);
 
         if(record.HasId)
-        {
-            if(!byId.TryGetValue(record.Id, out var list))
-                byId[record.Id] = list = new List<TocApi>(1);
-
-            list.Add(record);
-        }
+            byId.Add(record.Id, record);
     }
 
     private void AddIfPresent(List<string> list, XElement e, string attribute)
@@ -186,7 +181,7 @@ internal sealed class TocIndex : ReflectionWalker
         if(s == null)
             return String.Empty;
 
-        if(!strings.TryGetValue(s, out var interned))
+        if(!strings!.TryGetValue(s, out var interned))
             strings[s] = interned = s;
 
         return interned;

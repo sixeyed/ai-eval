@@ -47,3 +47,27 @@ Conclusions:
   - GSS-13: "9.0" vs "10.0" compares the same way under culture and ordinal rules. Added "1.0a" vs "1.0B" (culture a<B, ordinal a>B).
   - MLE-4: my two-proceduredata member had no `eii` on the first element, so `string()` and any-match agreed. Changed the first to `eii="false"`.
 - After sharpening: 22/22 killed. Lesson: "a fixture claims rule X" isn't evidence. A mutant per rule is the cheap check that the claim holds.
+
+## Memory and speed (synthetic large input)
+
+- The generator is `LargeReflectionGenerator` in the perf test: namespaces of 40 types, each with ctors, 3-way overloads, properties, fields and 6 inherited Object members.
+- First measurement of the full pipeline: 100 MB input gave a 838 MB peak. The heap dump (dotnet-gcdump) showed ApplyVSDocModel's index keeping detached XElement copies of apidata, containers and every `<element>`, with no string sharing.
+- Fixes:
+  - CompactElement snapshots (attribute pairs, rebuilt on demand)
+  - a string pool
+  - shared `containers` elements
+  - a shared empty MemberValues for plain `<element api>` entries
+  - IdLookup (no List per id)
+  - interning TOC ids
+- `GetTotalMemory` deltas overstated retention by about 2x compared with the gcdump. Working set and max RSS are the numbers to quote.
+- Speed: the profile showed per-candidate HashSet builds in the overload-set test, the sibling list rebuilt per member, and a redundant sort in `Key`. Fixing these took ApplyVSDocModel from 19 s to 9.4 s on 100 MB.
+- Same 100 MB input, Release, separate processes, max RSS (macOS arm64):
+
+  | Stage | Port | Original XSLT on XslCompiledTransform |
+  |---|---|---|
+  | ApplyVSDocModel (100 MB in) | 222 MB, 9.4 s | 420 MB, 20.4 s |
+  | AddFilenames (174 MB in) | 92 MB, 2.8 s | 564 MB, 3.4 s |
+  | CreateVSToc (185 MB in) | 193 MB, 2.6 s | 646 MB, 2.7 s |
+
+  All three outputs are byte-identical to the XSLT's.
+- Full pipeline in one process on 300 MB: peak 916 MB (+800 MB over baseline), 47 s.

@@ -142,7 +142,7 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
             return null;
 
         // UAN-10: no containing type means no siblings, so the set is empty
-        var siblingApiInfo = Members(index.Key(typeId).SelectMany(t => t.ElementsNodes.SelectMany(n => n)));
+        var siblingApiInfo = SiblingApiInfo(typeId);
 
         if(current.IsEii)
         {
@@ -162,6 +162,22 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
         }
 
         return null;
+    }
+
+    private string[]? siblingsTypeId;
+    private List<Node> siblings = [];
+
+    /// <summary><c>$siblingApiInfo</c>: the members listed by the containing types. The members of a type are
+    /// usually next to each other in the file, so the last result is kept and reused.</summary>
+    private List<Node> SiblingApiInfo(string[] typeId)
+    {
+        if(siblingsTypeId == null || !siblingsTypeId.AsSpan().SequenceEqual(typeId))
+        {
+            siblings = Members(index.Key(typeId).SelectMany(t => t.ElementsNodes.SelectMany(n => n)));
+            siblingsTypeId = typeId;
+        }
+
+        return siblings;
     }
 
     /// <summary>addLibraryAssemblyData (ALD-1 to ALD-6)</summary>

@@ -23,28 +23,35 @@ internal sealed partial class ApplyVSDocModelTransform
         return [.. keyed.Concat(inline).OrderBy(n => n.Order)];
     }
 
-    /// <summary>The shared overload-set test on <c>apidata</c>:
+    /// <summary>The shared overload-set test on <c>apidata</c>, built once per context node:
     /// <c>apidata[@name=$apidataName and @subgroup=$subgroup and (@subsubgroup=$subsubgroup or (not(@subsubgroup) and normalize-space($subsubgroup)=''))]</c></summary>
-    private static bool SameNameAndGroup(Node candidate, Node current)
+    private static Func<Node, bool> SameNameAndGroupAs(Node current)
     {
         var names = current.Names.ToHashSet(StringComparer.Ordinal);
         var subgroups = current.Subgroups.ToHashSet(StringComparer.Ordinal);
         var subsubgroups = current.Subsubgroups.ToHashSet(StringComparer.Ordinal);
         bool noSubsubgroup = XPath.NormalizeSpace(current.Subsubgroups.FirstOrDefault()).Length == 0;
 
-        return candidate.Apidata.Any(a => a.Name != null && names.Contains(a.Name) && a.Subgroup != null &&
+        return candidate => candidate.Apidata.Any(a => a.Name != null && names.Contains(a.Name) && a.Subgroup != null &&
             subgroups.Contains(a.Subgroup) &&
             ((a.Subsubgroup != null && subsubgroups.Contains(a.Subsubgroup)) || (a.Subsubgroup == null && noSubsubgroup)));
     }
 
     /// <summary>The EII overload set (UAN-7, MLE-2, OT): EII members of the same interface, name and group.</summary>
-    private static List<Node> EiiOverloadSet(IEnumerable<Node> members, Node current) =>
-        [.. members.Where(n => n.IsEii && n.ImplementsTypes.Intersect(current.ImplementsTypes).Any() && SameNameAndGroup(n, current))];
+    private static List<Node> EiiOverloadSet(IEnumerable<Node> members, Node current)
+    {
+        var same = SameNameAndGroupAs(current);
+        var interfaces = current.ImplementsTypes;
+        return [.. members.Where(n => n.IsEii && n.ImplementsTypes.Any(t => Array.IndexOf(interfaces, t) >= 0) && same(n))];
+    }
 
     /// <summary>The non-EII overload set. memberListElements tests only the first <c>proceduredata/@eii</c>
     /// (<c>not(string(proceduredata/@eii)='true')</c>, MLE-4). The other templates test any of them.</summary>
-    private static List<Node> OverloadSet(IEnumerable<Node> members, Node current, bool firstEiiOnly) =>
-        [.. members.Where(n => !(firstEiiOnly ? n.FirstEiiIsTrue : n.IsEii) && SameNameAndGroup(n, current))];
+    private static List<Node> OverloadSet(IEnumerable<Node> members, Node current, bool firstEiiOnly)
+    {
+        var same = SameNameAndGroupAs(current);
+        return [.. members.Where(n => !(firstEiiOnly ? n.FirstEiiIsTrue : n.IsEii) && same(n))];
+    }
 
     /// <summary>memberListElements (MLE-1 to MLE-8)</summary>
     private XElement MemberListElements(IReadOnlyList<Node> members, string typeId)
