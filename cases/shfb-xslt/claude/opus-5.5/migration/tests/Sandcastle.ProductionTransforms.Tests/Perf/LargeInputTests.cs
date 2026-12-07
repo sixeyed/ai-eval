@@ -177,6 +177,11 @@ internal static class LargeReflectionGenerator
                         members.Add(($"M:{prefix}.Base{b}(System.String)", "Base" + b, "method", ["System.String"]));
                     }
 
+                // Same parameter count, first parameter types in reverse name order: GSS-3 sorts these by the
+                // referenced type's name, not by document order
+                members.Add(($"M:{prefix}.Pick({nsName}.C3)", "Pick", "method", [$"{nsName}.C3"]));
+                members.Add(($"M:{prefix}.Pick({nsName}.C1)", "Pick", "method", [$"{nsName}.C1"]));
+
                 for(int m = 0; m < 12; m++)
                 {
                     members.Add(($"M:{prefix}.Do{m}", "Do" + m, "method", []));

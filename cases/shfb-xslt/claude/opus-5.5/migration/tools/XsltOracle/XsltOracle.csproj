@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Throwaway oracle: runs the ORIGINAL stylesheets with XslCompiledTransform to produce expected
-       fixture output. Not referenced by the library, the console tool or the tests. -->
+       fixture output, and in-process for the differential test. Never referenced by the library or the console tool. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
   </PropertyGroup>

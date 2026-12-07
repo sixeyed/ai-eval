@@ -14,5 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Sandcastle.ProductionTransforms\Sandcastle.ProductionTransforms.csproj" />
     <ProjectReference Include="..\..\src\ProductionTransform\ProductionTransform.csproj" />
+    <!-- Test-only: runs the original stylesheets for the differential test. Never referenced by src/. -->
+    <ProjectReference Include="..\..\tools\XsltOracle\XsltOracle.csproj" />
   </ItemGroup>
 </Project>
