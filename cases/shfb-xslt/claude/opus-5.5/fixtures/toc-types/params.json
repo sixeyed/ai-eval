@@ -1,0 +1,14 @@
+{
+  "description": "No root or namespaces: only types that also have topicdata group='api', sorted by id.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-7",
+    "TOC-14"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    }
+  ]
+}

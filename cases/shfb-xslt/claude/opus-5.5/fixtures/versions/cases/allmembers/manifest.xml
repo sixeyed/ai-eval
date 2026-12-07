@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="N:V" type="API" />
+  <topic id="T:V.Base" type="API" />
+  <topic id="AllMembers.T:V.Base" type="API" />
+  <topic id="Methods.T:V.Base" type="API" />
+  <topic id="M:V.Base.Send(System.Int32)" type="API" />
+  <topic id="M:V.Base.Recv(System.Int32)" type="API" />
+  <topic id="M:V.Base.Tie(System.Int32)" type="API" />
+  <topic id="M:V.Base.Get(System.Int32)" type="API" />
+  <topic id="M:V.Base.Plain(System.Int32)" type="API" />
+  <topic id="M:V.Base.Bare(System.Int32)" type="API" />
+  <topic id="T:V.Svc" type="API" />
+  <topic id="AllMembers.T:V.Svc" type="API" />
+  <topic id="Methods.T:V.Svc" type="API" />
+  <topic id="Overload:V.Svc.Send" type="API" />
+  <topic id="Overload:V.Svc.Recv" type="API" />
+  <topic id="Overload:V.Svc.Tie" type="API" />
+  <topic id="Overload:V.Svc.Get" type="API" />
+  <topic id="Overload:V.Svc.Plain" type="API" />
+  <topic id="Overload:V.Svc.Bare" type="API" />
+  <topic id="M:V.Svc.Send(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Send(System.String)" type="API" />
+  <topic id="M:V.Svc.Recv(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Recv" type="API" />
+  <topic id="M:V.Svc.Tie(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Tie" type="API" />
+  <topic id="M:V.Svc.Get(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Get" type="API" />
+  <topic id="M:V.Svc.Plain(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Plain" type="API" />
+  <topic id="M:V.Svc.Bare(System.Int32)" type="API" />
+  <topic id="M:V.Svc.Bare" type="API" />
+</topics>

@@ -1,0 +1,18 @@
+{
+  "description": "Only members: each one gets a leaf topic with the project name, sorted by id.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-8",
+    "TOC-23"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {
+        "CreateVSToc": {
+          "projectName": "Proj"
+        }
+      }
+    }
+  ]
+}

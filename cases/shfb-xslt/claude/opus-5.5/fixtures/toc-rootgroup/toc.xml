@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="N:G1" project="X_NamespaceGroup" file="f_N_G1">
+    <topic id="N:A" project="X_Namespaces" file="f_N_A" />
+    <topic id="N:b" project="X_Namespaces" file="f_N_b">
+      <topic id="T:b.A" project="X_Lib" file="f_T_b.A" />
+      <topic id="T:b.Z" project="X_Lib" file="f_T_b.Z" />
+    </topic>
+  </topic>
+  <topic id="N:Zed" project="X_Namespaces" file="f_N_Zed" />
+</topics>

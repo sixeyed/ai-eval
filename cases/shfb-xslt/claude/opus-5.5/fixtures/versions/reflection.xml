@@ -1,0 +1,725 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:ddue="urn:ddue-extensions">
+  <assemblies>
+    <assembly name="V.Lib">
+      <assemblydata version="4.0.0.0" culture="" key="0024" hash="SHA1" />
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="N:V">
+      <topicdata group="api" />
+      <apidata name="V" group="namespace" />
+      <elements>
+        <element api="T:V.Base" />
+        <element api="T:V.Svc" />
+      </elements>
+      <file name="300a0dbb-9164-9e62-b6f4-f1bfd4b6e00d" />
+    </api>
+    <api id="T:V.Base">
+      <topicdata group="api" />
+      <apidata name="Base" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="M:V.Base.Send(System.Int32)" />
+        <element api="M:V.Base.Recv(System.Int32)" />
+        <element api="M:V.Base.Tie(System.Int32)" />
+        <element api="M:V.Base.Get(System.Int32)" />
+        <element api="M:V.Base.Plain(System.Int32)" />
+        <element api="M:V.Base.Bare(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+      </containers>
+      <file name="4d683d4c-815d-78d2-0e6a-0a136021c3ff" />
+    </api>
+    <api id="Methods.T:V.Base">
+      <topicdata name="Base" group="list" subgroup="Methods" typeTopicId="T:V.Base" />
+      <apidata name="Base" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:V.Base.Send(System.Int32)" />
+        <element api="M:V.Base.Recv(System.Int32)" />
+        <element api="M:V.Base.Tie(System.Int32)" />
+        <element api="M:V.Base.Get(System.Int32)" />
+        <element api="M:V.Base.Plain(System.Int32)" />
+        <element api="M:V.Base.Bare(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" />
+      </containers>
+      <file name="ab0f38d7-0044-d481-f77a-8d4e0a83d263" />
+    </api>
+    <api id="M:V.Base.Send(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Send" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+        <versions name="netcf">
+          <version name="netcf-v" />
+        </versions>
+        <versions name="netmf">
+          <version name="netmf-v" />
+        </versions>
+        <versions name="netcore">
+          <version name="netcore-v" />
+        </versions>
+      </versions>
+      <file name="0f87f853-b93f-1ddc-b226-8e93a48e50e4" />
+    </api>
+    <api id="M:V.Base.Recv(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Recv" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="78ab0fac-e3db-cfb5-a19a-f42b53670825" />
+    </api>
+    <api id="M:V.Base.Tie(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Tie" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="24653c5b-8db2-1b0e-251a-681dfb1f9d3a" />
+    </api>
+    <api id="M:V.Base.Get(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Get" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="e41fc236-8cd0-ad4d-319a-aa0abb3f14de" />
+    </api>
+    <api id="M:V.Base.Plain(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Plain" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <file name="428c7a7f-e1f8-8939-f77a-ad0374cfa940" />
+    </api>
+    <api id="M:V.Base.Bare(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Bare" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Base" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="eccb4061-ed51-d54e-d8b1-806a76fa20ad" />
+    </api>
+    <api id="T:V.Svc">
+      <topicdata group="api" />
+      <apidata name="Svc" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:V.Base" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="Overload:V.Svc.Send">
+          <element signatureset="" api="M:V.Base.Send(System.Int32)" netfw="9.0" netcf="3.5" netmf="1.0" netcore="5.0">
+            <element api="M:V.Svc.Send(System.Int32)" netfw="10.0" netmf="2.0" />
+          </element>
+          <element api="M:V.Svc.Send(System.String)" netfw="10.0" />
+        </element>
+        <element api="Overload:V.Svc.Recv">
+          <element api="M:V.Svc.Recv" netfw="4.0" />
+          <element api="M:V.Base.Recv(System.Int32)" netfw="4.0" />
+          <element api="M:V.Svc.Recv(System.Int32)" netfw="4.0" />
+        </element>
+        <element api="Overload:V.Svc.Tie">
+          <element api="M:V.Svc.Tie" netfw="4.0" />
+          <element api="M:V.Base.Tie(System.Int32)" netcf="3.5" netfw="4.0" />
+        </element>
+        <element api="Overload:V.Svc.Get">
+          <element api="M:V.Svc.Get" netfw="4.0" />
+          <element api="M:V.Base.Get(System.Int32)" netfw="2.0" />
+          <element api="M:V.Svc.Get(System.Int32)" netfw="4.0" />
+        </element>
+        <element api="Overload:V.Svc.Plain">
+          <element api="M:V.Svc.Plain" a="3" />
+          <element api="M:V.Base.Plain(System.Int32)" a="1" />
+        </element>
+        <element api="Overload:V.Svc.Bare">
+          <element api="M:V.Svc.Bare" />
+          <element api="M:V.Base.Bare(System.Int32)" />
+          <element api="M:V.Svc.Bare(System.Int32)" />
+        </element>
+        <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
+        <element api="M:V.Ext2.Ping(V.Svc)" netfw="3.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+      </containers>
+      <file name="ad62897c-79dd-40ad-44cc-aa331a32df22" />
+    </api>
+    <api id="Methods.T:V.Svc">
+      <topicdata name="Svc" group="list" subgroup="Methods" typeTopicId="T:V.Svc" />
+      <apidata name="Svc" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:V.Svc.Send">
+          <element signatureset="" api="M:V.Base.Send(System.Int32)" netfw="9.0" netcf="3.5" netmf="1.0" netcore="5.0">
+            <element api="M:V.Svc.Send(System.Int32)" netfw="10.0" netmf="2.0" />
+          </element>
+          <element api="M:V.Svc.Send(System.String)" netfw="10.0" />
+        </element>
+        <element api="Overload:V.Svc.Recv">
+          <element api="M:V.Svc.Recv" netfw="4.0" />
+          <element api="M:V.Base.Recv(System.Int32)" netfw="4.0" />
+          <element api="M:V.Svc.Recv(System.Int32)" netfw="4.0" />
+        </element>
+        <element api="Overload:V.Svc.Tie">
+          <element api="M:V.Svc.Tie" netfw="4.0" />
+          <element api="M:V.Base.Tie(System.Int32)" netcf="3.5" netfw="4.0" />
+        </element>
+        <element api="Overload:V.Svc.Get">
+          <element api="M:V.Svc.Get" netfw="4.0" />
+          <element api="M:V.Base.Get(System.Int32)" netfw="2.0" />
+          <element api="M:V.Svc.Get(System.Int32)" netfw="4.0" />
+        </element>
+        <element api="Overload:V.Svc.Plain">
+          <element api="M:V.Svc.Plain" a="3" />
+          <element api="M:V.Base.Plain(System.Int32)" a="1" />
+        </element>
+        <element api="Overload:V.Svc.Bare">
+          <element api="M:V.Svc.Bare" />
+          <element api="M:V.Base.Bare(System.Int32)" />
+          <element api="M:V.Svc.Bare(System.Int32)" />
+        </element>
+        <element api="M:V.Ext.Ping(V.Svc)" netfw="4.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
+        <element api="M:V.Ext2.Ping(V.Svc)" netfw="3.0" source="extension" overload="true">
+          <apidata name="Ping" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="s">
+              <type api="T:V.Svc" ref="true" />
+            </parameter>
+          </parameters>
+        </element>
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" />
+      </containers>
+      <file name="41dd51ce-e5e2-a6eb-ea66-55b84f2b55a6" />
+    </api>
+    <api id="Overload:V.Svc.Send">
+      <topicdata name="Send" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Send" group="member" subgroup="method" />
+      <elements>
+        <element signatureset="" api="M:V.Base.Send(System.Int32)" netfw="9.0" netcf="3.5" netmf="1.0" netcore="5.0">
+          <element api="M:V.Svc.Send(System.Int32)" netfw="10.0" netmf="2.0" />
+        </element>
+        <element api="M:V.Svc.Send(System.String)" netfw="10.0" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="c0b1c0dc-8430-f83e-32a8-2d1f73a45692" />
+    </api>
+    <api id="Overload:V.Svc.Recv">
+      <topicdata name="Recv" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Recv" group="member" subgroup="method" />
+      <elements>
+        <element api="M:V.Svc.Recv" netfw="4.0" />
+        <element api="M:V.Base.Recv(System.Int32)" netfw="4.0" />
+        <element api="M:V.Svc.Recv(System.Int32)" netfw="4.0" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="01608800-6114-a5a2-1fe2-6c967bac3928" />
+    </api>
+    <api id="Overload:V.Svc.Tie">
+      <topicdata name="Tie" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Tie" group="member" subgroup="method" />
+      <elements>
+        <element api="M:V.Svc.Tie" netfw="4.0" />
+        <element api="M:V.Base.Tie(System.Int32)" netcf="3.5" netfw="4.0" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="56f10222-e7fa-66f2-2242-e11b426489c0" />
+    </api>
+    <api id="Overload:V.Svc.Get">
+      <topicdata name="Get" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Get" group="member" subgroup="method" />
+      <elements>
+        <element api="M:V.Svc.Get" netfw="4.0" />
+        <element api="M:V.Base.Get(System.Int32)" netfw="2.0" />
+        <element api="M:V.Svc.Get(System.Int32)" netfw="4.0" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="72a10e6a-87cb-f940-5aeb-75632d38a945" />
+    </api>
+    <api id="Overload:V.Svc.Plain">
+      <topicdata name="Plain" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Plain" group="member" subgroup="method" />
+      <elements>
+        <element api="M:V.Svc.Plain" a="3" />
+        <element api="M:V.Base.Plain(System.Int32)" a="1" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="b9e4ab76-c049-302c-a18c-19092edad899" />
+    </api>
+    <api id="Overload:V.Svc.Bare">
+      <topicdata name="Bare" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Bare" group="member" subgroup="method" />
+      <elements>
+        <element api="M:V.Svc.Bare" />
+        <element api="M:V.Base.Bare(System.Int32)" />
+        <element api="M:V.Svc.Bare(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="7d253481-6d3b-8ac9-e4c8-ff3981f56a26" />
+    </api>
+    <api id="M:V.Svc.Send(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Send" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Send" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+        <versions name="netcf">
+          <version name="netcf-v" />
+        </versions>
+        <versions name="netmf">
+          <version name="netmf-v" />
+        </versions>
+        <versions name="netcore">
+          <version name="netcore-v" />
+        </versions>
+      </versions>
+      <file name="3c16c912-cf08-0e43-f73e-46815038a16f" />
+    </api>
+    <api id="M:V.Svc.Send(System.String)">
+      <topicdata group="api" />
+      <apidata name="Send" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Send" />
+      <proceduredata />
+      <parameters>
+        <parameter name="s">
+          <type api="T:System.String" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="ea084dd1-ff21-a330-2910-9255b488300b" />
+    </api>
+    <api id="M:V.Svc.Recv(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Recv" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Recv" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="cc230a42-c4d6-e769-3d05-a073fda50287" />
+    </api>
+    <api id="M:V.Svc.Recv">
+      <topicdata group="api" />
+      <apidata name="Recv" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Recv" />
+      <proceduredata />
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="0acfcf37-5d49-0430-3e76-9ee885a1fccd" />
+    </api>
+    <api id="M:V.Svc.Tie(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Tie" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Tie" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="59e19c9e-0e71-f58a-b293-c22e644cc552" />
+    </api>
+    <api id="M:V.Svc.Tie">
+      <topicdata group="api" />
+      <apidata name="Tie" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Tie" />
+      <proceduredata />
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="033ba076-2354-3d17-3009-eab5ffa40876" />
+    </api>
+    <api id="M:V.Svc.Get(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Get" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Get" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.Int32" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="3326433b-7f2d-1260-9cbd-b9087adbe773" />
+    </api>
+    <api id="M:V.Svc.Get">
+      <topicdata group="api" />
+      <apidata name="Get" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Get" />
+      <proceduredata />
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="78bf0c24-9127-7a70-9800-62436fbe5f4a" />
+    </api>
+    <api id="M:V.Svc.Plain(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Plain" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Plain" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="b636f766-83b4-75ed-feee-0bb9b3d408ce" />
+    </api>
+    <api id="M:V.Svc.Plain">
+      <topicdata group="api" />
+      <apidata name="Plain" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Plain" />
+      <proceduredata />
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <file name="d0f032c2-b064-5b4c-46d6-1ac5fee4d7c2" />
+    </api>
+    <api id="M:V.Svc.Bare(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Bare" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Bare" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="e6079857-827d-86e0-a11e-8629f42a9b5f" />
+    </api>
+    <api id="M:V.Svc.Bare">
+      <topicdata group="api" />
+      <apidata name="Bare" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:V.Svc.Bare" />
+      <proceduredata />
+      <containers>
+        <library assembly="V.Lib" module="V.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="4.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:V" />
+        <type api="T:V.Svc" ref="true" />
+      </containers>
+      <versions>
+        <versions name="netfw">
+          <version name="netfw-v" />
+        </versions>
+      </versions>
+      <file name="c5f7179d-f270-3c36-b1ba-d15575a60867" />
+    </api>
+  </apis>
+</reflection>

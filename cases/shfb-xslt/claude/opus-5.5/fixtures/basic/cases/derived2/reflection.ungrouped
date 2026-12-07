@@ -1,0 +1,1322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection>
+  <assemblies>
+    <assembly name="Fx.Core">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1" />
+      <attributes>
+        <attribute>
+          <type api="T:System.Reflection.AssemblyFileVersionAttribute" ref="true" />
+          <argument>
+            <type api="T:System.String" ref="true" />
+            <value>1.0.5.0</value>
+          </argument>
+        </attribute>
+      </attributes>
+    </assembly>
+    <assembly name="Fx.Extra">
+      <assemblydata version="2.0.0.0" culture="" key="0024" hash="SHA1" />
+      <attributes>
+        <attribute>
+          <type api="T:System.Reflection.AssemblyFileVersionAttribute" ref="true" />
+          <argument>
+            <type api="T:System.String" ref="true" />
+            <value>2.0.1.0</value>
+          </argument>
+        </attribute>
+        <attribute>
+          <type api="T:System.Reflection.AssemblyInformationalVersionAttribute" ref="true" />
+          <argument>
+            <type api="T:System.String" ref="true" />
+            <value>2.0-beta</value>
+          </argument>
+        </attribute>
+        <attribute>
+          <type api="T:System.Security.AllowPartiallyTrustedCallersAttribute" ref="true" />
+        </attribute>
+      </attributes>
+    </assembly>
+    <assembly name="Fx.Plain">
+      <assemblydata version="3.0.0.0" culture="" key="0024" hash="SHA1" />
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="N:Fx">
+      <topicdata group="api" />
+      <apidata name="Fx" group="namespace" />
+      <elements>
+        <element api="T:Fx.Widget" />
+        <element api="T:Fx.Base" />
+        <element api="T:Fx.Color" />
+        <element api="T:Fx.IShape" />
+        <element api="T:Fx.Point" />
+        <element api="T:Fx.Handler" />
+        <element api="T:Fx.Derived" />
+        <element api="T:Fx.Ext" />
+      </elements>
+    </api>
+    <api id="N:Fx.Empty">
+      <topicdata group="api" />
+      <apidata name="Fx.Empty" group="namespace" />
+      <elements />
+    </api>
+    <api id="T:Fx.Base">
+      <topicdata group="api" />
+      <apidata name="Base" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+        <descendents>
+          <type api="T:Fx.Derived" ref="true" />
+          <type api="T:Fx.Widget" ref="true" />
+        </descendents>
+      </family>
+      <elements>
+        <element api="M:Fx.Base.#ctor" />
+        <element api="Overload:Fx.Base.Run">
+          <element api="M:Fx.Base.Run" />
+          <element api="M:Fx.Base.Run(System.Int32)" />
+        </element>
+        <element api="M:Fx.Base.Only(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="Methods.T:Fx.Base">
+      <topicdata name="Base" group="list" subgroup="Methods" typeTopicId="T:Fx.Base" />
+      <apidata name="Base" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Fx.Base.Run">
+          <element api="M:Fx.Base.Run" />
+          <element api="M:Fx.Base.Run(System.Int32)" />
+        </element>
+        <element api="M:Fx.Base.Only(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Base" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Base.Run">
+      <topicdata name="Run" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Run" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Fx.Base.Run" />
+        <element api="M:Fx.Base.Run(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Base" ref="true" />
+      </containers>
+    </api>
+    <api id="T:Fx.Widget">
+      <topicdata group="api" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:Fx.Base" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="M:Fx.Ext.Scale(Fx.Widget)" source="extension" overload="true">
+          <apidata name="Scale" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" source="extension" overload="true">
+          <apidata name="Scale" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+            <parameter name="n">
+              <type api="T:System.Int32" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="M:Fx.Ext.Fit(Fx.Widget)" source="extension" overload="true">
+          <apidata name="Fit" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="M:Fx.Ext.Fit(Fx.Widget)" source="extension" overload="true">
+          <apidata name="Fit" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="Overload:Fx.Widget.Run">
+          <element api="M:Fx.Base.Run" />
+          <element api="M:Fx.Base.Run(System.Int32)" />
+        </element>
+        <element api="M:Fx.Base.Only(System.String)" />
+        <element api="Overload:Fx.Widget.#ctor">
+          <element api="M:Fx.Widget.#ctor" />
+          <element api="M:Fx.Widget.#ctor(System.Int32)" />
+        </element>
+        <element api="P:Fx.Widget.Size" />
+        <element api="Overload:Fx.Widget.Item">
+          <element api="P:Fx.Widget.Item(System.Int32)" />
+          <element api="P:Fx.Widget.Item(System.String)" />
+        </element>
+        <element api="Overload:Fx.Widget.Draw">
+          <element api="M:Fx.Widget.Draw" />
+          <element api="M:Fx.Widget.Draw(Fx.Color)" />
+          <element api="M:Fx.Widget.Draw(Fx.Point)" />
+          <element api="M:Fx.Widget.Draw(System.String,System.Int32)" />
+        </element>
+        <element api="M:Fx.Widget.Single" />
+        <element api="M:Fx.Widget.Generic``1(``0)" />
+        <element api="E:Fx.Widget.Changed" />
+        <element api="F:Fx.Widget.count" />
+        <element api="F:Fx.Widget.limit" />
+        <element api="Overload:Fx.Widget.op_Addition">
+          <element api="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)" />
+          <element api="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" />
+        </element>
+        <element api="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)" />
+        <element api="P:Fx.Widget.Attached" />
+        <element api="E:Fx.Widget.AttachedEv" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="Methods.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="Methods" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Fx.Ext.Scale(Fx.Widget)" source="extension" overload="true">
+          <apidata name="Scale" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" source="extension" overload="true">
+          <apidata name="Scale" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+            <parameter name="n">
+              <type api="T:System.Int32" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="M:Fx.Ext.Fit(Fx.Widget)" source="extension" overload="true">
+          <apidata name="Fit" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="M:Fx.Ext.Fit(Fx.Widget)" source="extension" overload="true">
+          <apidata name="Fit" group="member" subgroup="method" subsubgroup="extension" />
+          <parameters>
+            <parameter name="w">
+              <type api="T:Fx.Widget" ref="true" />
+            </parameter>
+          </parameters>
+          <memberdata visibility="public" static="true" />
+        </element>
+        <element api="Overload:Fx.Widget.Run">
+          <element api="M:Fx.Base.Run" />
+          <element api="M:Fx.Base.Run(System.Int32)" />
+        </element>
+        <element api="M:Fx.Base.Only(System.String)" />
+        <element api="Overload:Fx.Widget.Draw">
+          <element api="M:Fx.Widget.Draw" />
+          <element api="M:Fx.Widget.Draw(Fx.Color)" />
+          <element api="M:Fx.Widget.Draw(Fx.Point)" />
+          <element api="M:Fx.Widget.Draw(System.String,System.Int32)" />
+        </element>
+        <element api="M:Fx.Widget.Single" />
+        <element api="M:Fx.Widget.Generic``1(``0)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="Operators.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="Operators" subsubgroup="Operators" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Fx.Widget.op_Addition">
+          <element api="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)" />
+          <element api="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" />
+        </element>
+        <element api="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="Properties.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="Properties" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="P:Fx.Widget.Size" />
+        <element api="Overload:Fx.Widget.Item">
+          <element api="P:Fx.Widget.Item(System.Int32)" />
+          <element api="P:Fx.Widget.Item(System.String)" />
+        </element>
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="Events.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="Events" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="E:Fx.Widget.Changed" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="Fields.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="Fields" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="F:Fx.Widget.count" />
+        <element api="F:Fx.Widget.limit" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="AttachedProperties.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="AttachedProperties" subsubgroup="AttachedProperties" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="P:Fx.Widget.Attached" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="AttachedEvents.T:Fx.Widget">
+      <topicdata name="Widget" group="list" subgroup="AttachedEvents" subsubgroup="AttachedEvents" typeTopicId="T:Fx.Widget" />
+      <apidata name="Widget" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="E:Fx.Widget.AttachedEv" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Widget.#ctor">
+      <topicdata name=".ctor" group="list" subgroup="overload" memberSubgroup="constructor" pseudo="true" allMembersTopicId="" />
+      <apidata name=".ctor" group="member" subgroup="constructor" />
+      <elements>
+        <element api="M:Fx.Widget.#ctor" />
+        <element api="M:Fx.Widget.#ctor(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Widget.Item">
+      <topicdata name="Item" group="list" subgroup="overload" memberSubgroup="property" pseudo="true" allMembersTopicId="" />
+      <apidata name="Item" group="member" subgroup="property" />
+      <elements>
+        <element api="P:Fx.Widget.Item(System.Int32)" />
+        <element api="P:Fx.Widget.Item(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Widget.Draw">
+      <topicdata name="Draw" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Draw" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Fx.Widget.Draw" />
+        <element api="M:Fx.Widget.Draw(Fx.Color)" />
+        <element api="M:Fx.Widget.Draw(Fx.Point)" />
+        <element api="M:Fx.Widget.Draw(System.String,System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Widget.op_Addition">
+      <topicdata name="Addition" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Addition" group="member" subgroup="method" subsubgroup="operator" />
+      <elements>
+        <element api="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)" />
+        <element api="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="T:Fx.Color">
+      <topicdata group="api" />
+      <apidata name="Color" group="type" subgroup="enumeration" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Enum" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="F:Fx.Color.Red" />
+        <element api="F:Fx.Color.Green" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="T:Fx.IShape">
+      <topicdata group="api" />
+      <apidata name="IShape" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Fx.IShape.Area" />
+        <element api="P:Fx.IShape.Name" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Extra" module="Fx.Extra" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="2.0-beta" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="Methods.T:Fx.IShape">
+      <topicdata name="IShape" group="list" subgroup="Methods" typeTopicId="T:Fx.IShape" />
+      <apidata name="IShape" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Fx.IShape.Area" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Extra" module="Fx.Extra" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="2.0-beta" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.IShape" />
+      </containers>
+    </api>
+    <api id="Properties.T:Fx.IShape">
+      <topicdata name="IShape" group="list" subgroup="Properties" typeTopicId="T:Fx.IShape" />
+      <apidata name="IShape" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="P:Fx.IShape.Name" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Extra" module="Fx.Extra" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="2.0-beta" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.IShape" />
+      </containers>
+    </api>
+    <api id="T:Fx.Point">
+      <topicdata group="api" />
+      <apidata name="Point" group="type" subgroup="structure" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.ValueType" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="F:Fx.Point.X" />
+        <element api="M:Fx.Point.#ctor(System.Int32,System.Int32)" />
+        <element api="M:Fx.Point.Equals(System.Object)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="Methods.T:Fx.Point">
+      <topicdata name="Point" group="list" subgroup="Methods" typeTopicId="T:Fx.Point" />
+      <apidata name="Point" group="type" subgroup="structure" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Fx.Point.Equals(System.Object)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Point" />
+      </containers>
+    </api>
+    <api id="Fields.T:Fx.Point">
+      <topicdata name="Point" group="list" subgroup="Fields" typeTopicId="T:Fx.Point" />
+      <apidata name="Point" group="type" subgroup="structure" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="F:Fx.Point.X" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Point" />
+      </containers>
+    </api>
+    <api id="T:Fx.Handler">
+      <topicdata group="api" />
+      <apidata name="Handler" group="type" subgroup="delegate" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.MulticastDelegate" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="T:Fx.Derived">
+      <topicdata group="api" />
+      <apidata name="Derived" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:Fx.Base" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="Overload:Fx.Derived.Run">
+          <element api="M:Fx.Base.Run" />
+          <element api="M:Fx.Base.Run(System.Int32)" />
+          <element api="M:Fx.Derived.Run(System.String)" />
+        </element>
+        <element api="M:Fx.Base.Only(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="Methods.T:Fx.Derived">
+      <topicdata name="Derived" group="list" subgroup="Methods" typeTopicId="T:Fx.Derived" />
+      <apidata name="Derived" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Fx.Derived.Run">
+          <element api="M:Fx.Base.Run" />
+          <element api="M:Fx.Base.Run(System.Int32)" />
+          <element api="M:Fx.Derived.Run(System.String)" />
+        </element>
+        <element api="M:Fx.Base.Only(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Derived" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Derived.Run">
+      <topicdata name="Run" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Run" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Fx.Base.Run" />
+        <element api="M:Fx.Base.Run(System.Int32)" />
+        <element api="M:Fx.Derived.Run(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Derived" ref="true" />
+      </containers>
+    </api>
+    <api id="T:Fx.Ext">
+      <topicdata group="api" />
+      <apidata name="Ext" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="Overload:Fx.Ext.Scale">
+          <element api="M:Fx.Ext.Scale(Fx.Widget)" />
+          <element api="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" />
+        </element>
+        <element api="M:Fx.Ext.Fit(Fx.Widget)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+      </containers>
+    </api>
+    <api id="Methods.T:Fx.Ext">
+      <topicdata name="Ext" group="list" subgroup="Methods" typeTopicId="T:Fx.Ext" />
+      <apidata name="Ext" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Fx.Ext.Scale">
+          <element api="M:Fx.Ext.Scale(Fx.Widget)" />
+          <element api="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" />
+        </element>
+        <element api="M:Fx.Ext.Fit(Fx.Widget)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Ext" />
+      </containers>
+    </api>
+    <api id="Overload:Fx.Ext.Scale">
+      <topicdata name="Scale" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Scale" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Fx.Ext.Scale(Fx.Widget)" />
+        <element api="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Ext" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Base.#ctor">
+      <topicdata group="api" />
+      <apidata name=".ctor" group="member" subgroup="constructor" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Base" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Base.Run">
+      <topicdata group="api" />
+      <apidata name="Run" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Base.Run" />
+      <proceduredata virtual="true" />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Base" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Base.Run(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Run" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Base.Run" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Base" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Base.Only(System.String)">
+      <topicdata group="api" />
+      <apidata name="Only" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="s">
+          <type api="T:System.String" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Base" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.#ctor">
+      <topicdata group="api" />
+      <apidata name=".ctor" group="member" subgroup="constructor" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.#ctor" />
+      <proceduredata />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.#ctor(System.Int32)">
+      <topicdata group="api" />
+      <apidata name=".ctor" group="member" subgroup="constructor" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.#ctor" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Fx.Widget.Size">
+      <topicdata group="api" />
+      <apidata name="Size" group="member" subgroup="property" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <returns>
+        <type api="T:System.Int32" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Fx.Widget.Item(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Item" group="member" subgroup="property" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Item" />
+      <proceduredata />
+      <parameters>
+        <parameter name="i">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Fx.Widget.Item(System.String)">
+      <topicdata group="api" />
+      <apidata name="Item" group="member" subgroup="property" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Item" />
+      <proceduredata />
+      <parameters>
+        <parameter name="k">
+          <type api="T:System.String" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Draw">
+      <topicdata group="api" />
+      <apidata name="Draw" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Draw" />
+      <proceduredata />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Draw(Fx.Point)">
+      <topicdata group="api" />
+      <apidata name="Draw" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Draw" />
+      <proceduredata />
+      <parameters>
+        <parameter name="p">
+          <type api="T:Fx.Point" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Draw(Fx.Color)">
+      <topicdata group="api" />
+      <apidata name="Draw" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Draw" />
+      <proceduredata />
+      <parameters>
+        <parameter name="c">
+          <type api="T:Fx.Color" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Draw(System.String,System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Draw" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.Draw" />
+      <proceduredata />
+      <parameters>
+        <parameter name="s">
+          <type api="T:System.String" ref="true" />
+        </parameter>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Single">
+      <topicdata group="api" />
+      <apidata name="Single" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <returns>
+        <type api="T:System.Int32" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.Generic``1(``0)">
+      <topicdata group="api" />
+      <apidata name="Generic" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <templates>
+        <template name="T" />
+      </templates>
+      <parameters>
+        <parameter name="t">
+          <template name="T" index="0" api="M:Fx.Widget.Generic``1(``0)" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="E:Fx.Widget.Changed">
+      <topicdata group="api" />
+      <apidata name="Changed" group="member" subgroup="event" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="F:Fx.Widget.count">
+      <topicdata group="api" />
+      <apidata name="count" group="member" subgroup="field" />
+      <memberdata visibility="family" />
+      <returns>
+        <type api="T:System.Int32" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="F:Fx.Widget.limit">
+      <topicdata group="api" />
+      <apidata name="limit" group="member" subgroup="field" />
+      <memberdata visibility="public" />
+      <returns>
+        <type api="T:System.Int32" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)">
+      <topicdata group="api" />
+      <apidata name="Addition" group="member" subgroup="method" subsubgroup="operator" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.op_Addition" />
+      <proceduredata />
+      <parameters>
+        <parameter name="a">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+        <parameter name="b">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:Fx.Widget" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Addition" group="member" subgroup="method" subsubgroup="operator" />
+      <memberdata visibility="public" overload="Overload:Fx.Widget.op_Addition" />
+      <proceduredata />
+      <parameters>
+        <parameter name="a">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+        <parameter name="b">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:Fx.Widget" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)">
+      <topicdata group="api" />
+      <apidata name="Equality" group="member" subgroup="method" subsubgroup="operator" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="a">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+        <parameter name="b">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.Boolean" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Fx.Widget.Attached">
+      <topicdata group="api" />
+      <apidata name="Attached" group="member" subgroup="property" subsubgroup="attachedProperty" />
+      <memberdata visibility="public" />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="E:Fx.Widget.AttachedEv">
+      <topicdata group="api" />
+      <apidata name="AttachedEv" group="member" subgroup="event" subsubgroup="attachedEvent" />
+      <memberdata visibility="public" />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Widget" ref="true" />
+      </containers>
+    </api>
+    <api id="F:Fx.Color.Red">
+      <topicdata group="api" notopic="" />
+      <apidata name="Red" group="member" subgroup="field" />
+      <memberdata visibility="public" />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Color" ref="true" />
+      </containers>
+    </api>
+    <api id="F:Fx.Color.Green">
+      <topicdata group="api" notopic="" />
+      <apidata name="Green" group="member" subgroup="field" />
+      <memberdata visibility="public" />
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Color" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.IShape.Area">
+      <topicdata group="api" />
+      <apidata name="Area" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="true" />
+      <returns>
+        <type api="T:System.Double" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Extra" module="Fx.Extra" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="2.0-beta" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.IShape" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Fx.IShape.Name">
+      <topicdata group="api" />
+      <apidata name="Name" group="member" subgroup="property" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Extra" module="Fx.Extra" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="2.0-beta" />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.IShape" ref="true" />
+      </containers>
+    </api>
+    <api id="F:Fx.Point.X">
+      <topicdata group="api" />
+      <apidata name="X" group="member" subgroup="field" />
+      <memberdata visibility="public" />
+      <returns>
+        <type api="T:System.Int32" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Point" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Point.#ctor(System.Int32,System.Int32)">
+      <topicdata group="api" />
+      <apidata name=".ctor" group="member" subgroup="constructor" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="x">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+        <parameter name="y">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Point" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Point.Equals(System.Object)">
+      <topicdata group="api" />
+      <apidata name="Equals" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="true" />
+      <parameters>
+        <parameter name="o">
+          <type api="T:System.Object" ref="true" />
+        </parameter>
+      </parameters>
+      <returns>
+        <type api="T:System.Boolean" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Point" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Derived.Run(System.String)">
+      <topicdata group="api" />
+      <apidata name="Run" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Derived.Run" />
+      <proceduredata />
+      <parameters>
+        <parameter name="s">
+          <type api="T:System.String" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Plain" module="Fx.Plain" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="3.0.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Derived" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Ext.Scale(Fx.Widget)">
+      <topicdata group="api" />
+      <apidata name="Scale" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Ext.Scale" />
+      <proceduredata />
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Ext" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Ext.Scale(Fx.Widget,System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Scale" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Fx.Ext.Scale" />
+      <proceduredata />
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Ext" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Fx.Ext.Fit(Fx.Widget)">
+      <topicdata group="api" />
+      <apidata name="Fit" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="w">
+          <type api="T:Fx.Widget" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Fx.Core" module="Fx.Core" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.5.0)" />
+          <noAptca />
+        </library>
+        <namespace api="N:Fx" />
+        <type api="T:Fx.Ext" ref="true" />
+      </containers>
+    </api>
+    <api id="R:P">
+      <topicdata group="root" />
+      <elements>
+        <element api="N:Fx" />
+        <element api="N:Fx.Empty" />
+      </elements>
+    </api>
+  </apis>
+</reflection>

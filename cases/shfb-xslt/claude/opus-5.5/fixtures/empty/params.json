@@ -1,0 +1,22 @@
+{
+  "description": "No assemblies and no apis.",
+  "start": "ApplyVSDocModel",
+  "rules": [
+    "RTM-1",
+    "TOC-8"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    },
+    {
+      "name": "project",
+      "args": {
+        "ApplyVSDocModel": {
+          "project": "Empty"
+        }
+      }
+    }
+  ]
+}

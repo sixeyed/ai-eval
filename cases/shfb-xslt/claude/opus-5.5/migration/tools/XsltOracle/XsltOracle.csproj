@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Throwaway oracle: runs the ORIGINAL stylesheets with XslCompiledTransform to produce expected
+       fixture output. Not referenced by the library, the console tool or the tests. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\Sandcastle.ProductionTransforms\AddFilenames\NetFxStringHash.cs" Link="NetFxStringHash.cs" />
+  </ItemGroup>
+</Project>

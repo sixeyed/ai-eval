@@ -1,0 +1,79 @@
+{
+  "description": "No root: namespaces sorted by name (culture-sensitive), types by id, full member list tree, component name shortening, built-in template fallback, template conflict, duplicate ids.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-1",
+    "TOC-2",
+    "TOC-6",
+    "TOC-12",
+    "TOC-13",
+    "TOC-14",
+    "TOC-15",
+    "TOC-16",
+    "TOC-17",
+    "TOC-18",
+    "TOC-19",
+    "TOC-20",
+    "TOC-21",
+    "TOC-22",
+    "TOC-24",
+    "TOC-25",
+    "TOC-26",
+    "ENG-5"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    },
+    {
+      "name": "proj",
+      "args": {
+        "CreateVSToc": {
+          "projectName": "Proj"
+        }
+      }
+    },
+    {
+      "name": "max10",
+      "args": {
+        "CreateVSToc": {
+          "maxProjectNameLength": "10"
+        }
+      }
+    },
+    {
+      "name": "max11",
+      "args": {
+        "CreateVSToc": {
+          "maxProjectNameLength": "11",
+          "projectName": "P"
+        }
+      }
+    },
+    {
+      "name": "maxabc",
+      "args": {
+        "CreateVSToc": {
+          "maxProjectNameLength": "abc"
+        }
+      }
+    },
+    {
+      "name": "max0",
+      "args": {
+        "CreateVSToc": {
+          "maxProjectNameLength": "0"
+        }
+      }
+    },
+    {
+      "name": "max12",
+      "args": {
+        "CreateVSToc": {
+          "maxProjectNameLength": " 12 "
+        }
+      }
+    }
+  ]
+}

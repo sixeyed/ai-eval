@@ -1,0 +1,13 @@
+{
+  "description": "Types exist but none has topicdata group='api': the TOC is empty even though members exist.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-7"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    }
+  ]
+}

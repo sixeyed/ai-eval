@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="N:Ei" project="_Namespaces" file="N_Ei">
+    <topic id="T:Ei.IFoo" project="Ei.Lib" file="T_Ei_IFoo">
+      <topic id="AllMembers.T:Ei.IFoo" project="Ei.Lib" file="AllMembers_T_Ei_IFoo" />
+      <topic id="Properties.T:Ei.IFoo" project="Ei.Lib" file="Properties_T_Ei_IFoo">
+        <topic id="P:Ei.IFoo.Name" project="Ei.Lib" file="P_Ei_IFoo_Name" />
+      </topic>
+      <topic id="Methods.T:Ei.IFoo" project="Ei.Lib" file="Methods_T_Ei_IFoo">
+        <topic id="Overload:Ei.IFoo.Do" project="Ei.Lib" file="Overload_Ei_IFoo_Do">
+          <topic id="M:Ei.IFoo.Do" project="Ei.Lib" file="M_Ei_IFoo_Do" />
+          <topic id="M:Ei.IFoo.Do(System.Int32)" project="Ei.Lib" file="M_Ei_IFoo_Do_1" />
+        </topic>
+        <topic id="M:Ei.IFoo.Legacy" project="Ei.Lib" file="M_Ei_IFoo_Legacy" />
+        <topic id="M:Ei.IFoo.Map``1(``0)" project="Ei.Lib" file="M_Ei_IFoo_Map__1" />
+      </topic>
+    </topic>
+    <topic id="T:Ei.Impl" project="Ei.Lib" file="T_Ei_Impl">
+      <topic id="AllMembers.T:Ei.Impl" project="Ei.Lib" file="AllMembers_T_Ei_Impl" />
+      <topic id="Properties.T:Ei.Impl" project="Ei.Lib" file="Properties_T_Ei_Impl">
+        <topic id="P:Ei.Impl.Ei#IFoo#Name" project="Ei.Lib" file="P_Ei_Impl_Ei_IFoo_Name" />
+      </topic>
+      <topic id="Methods.T:Ei.Impl" project="Ei.Lib" file="Methods_T_Ei_Impl">
+        <topic id="M:Ei.Impl.Ei#IMissing#Go" project="Ei.Lib" file="M_Ei_Impl_Ei_IMissing_Go" />
+        <topic id="Overload:Ei.Impl.Ei#IFoo#Do" project="Ei.Lib" file="Overload_Ei_Impl_Ei_IFoo_Do">
+          <topic id="M:Ei.Impl.Ei#IFoo#Do" project="Ei.Lib" file="M_Ei_Impl_Ei_IFoo_Do" />
+          <topic id="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" project="Ei.Lib" file="M_Ei_Impl_Ei_IFoo_Do_1" />
+        </topic>
+        <topic id="Overload:Ei.Impl.Do" project="Ei.Lib" file="Overload_Ei_Impl_Do">
+          <topic id="M:Ei.Impl.Do" project="Ei.Lib" file="M_Ei_Impl_Do" />
+          <topic id="M:Ei.Impl.Do(System.String)" project="Ei.Lib" file="M_Ei_Impl_Do_1" />
+        </topic>
+        <topic id="Overload:Ei.Impl.Ei#IFoo#Legacy" project="Ei.Lib" file="Overload_Ei_Impl_Ei_IFoo_Legacy">
+          <topic id="M:Ei.Impl.Ei#IFoo#Legacy" project="Ei.Lib" file="M_Ei_Impl_Ei_IFoo_Legacy" />
+          <topic id="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" project="Ei.Lib" file="M_Ei_Impl_Ei_IFoo_Legacy_1" />
+        </topic>
+        <topic id="M:Ei.Impl.Ei#IOther#Do" project="Ei.Lib" file="M_Ei_Impl_Ei_IOther_Do" />
+        <topic id="Overload:Ei.Impl.Ei#IFoo#Map" project="Ei.Lib" file="Overload_Ei_Impl_Ei_IFoo_Map">
+          <topic id="M:Ei.Impl.Ei#IFoo#Map``1(``0)" project="Ei.Lib" file="M_Ei_Impl_Ei_IFoo_Map__1" />
+          <topic id="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" project="Ei.Lib" file="M_Ei_Impl_Ei_IFoo_Map__1_1" />
+        </topic>
+      </topic>
+    </topic>
+    <topic id="T:Ei.IOther" project="Ei.Lib" file="T_Ei_IOther">
+      <topic id="AllMembers.T:Ei.IOther" project="Ei.Lib" file="AllMembers_T_Ei_IOther" />
+      <topic id="Methods.T:Ei.IOther" project="Ei.Lib" file="Methods_T_Ei_IOther">
+        <topic id="M:Ei.IOther.Do" project="Ei.Lib" file="M_Ei_IOther_Do" />
+      </topic>
+    </topic>
+    <topic id="T:Ei.Sub" project="Ei.Lib" file="T_Ei_Sub">
+      <topic id="AllMembers.T:Ei.Sub" project="Ei.Lib" file="AllMembers_T_Ei_Sub" />
+      <topic id="Methods.T:Ei.Sub" project="Ei.Lib" file="Methods_T_Ei_Sub">
+        <topic id="M:Ei.Sub.Extra" project="Ei.Lib" file="M_Ei_Sub_Extra" />
+      </topic>
+    </topic>
+  </topic>
+</topics>

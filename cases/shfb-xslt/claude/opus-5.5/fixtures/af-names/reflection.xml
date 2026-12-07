@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection version="2" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:ddue="urn:ddue-extensions">
+  <assemblies>
+    <assembly name="A">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1" />
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="T:A.B" extra="0">
+      <apidata name="n0" group="member" />
+      <topicdata group="api" />
+      <attributes>
+        <attribute>
+          <type api="T:Q.Attr" ref="true" />
+          <argument>
+            <value>text value</value>
+          </argument>
+        </attribute>
+      </attributes>
+      <file name="2e31147f-6d6e-16ff-a32c-24d2afa9e90b" />
+    </api>
+    <api id="T:A.B" extra="1">
+      <apidata name="n1" group="member" />
+      <topicdata group="api" />
+      <file name="2e31147f-6d6e-16ff-a32c-24d2afa9e90b" />
+    </api>
+    <api id="M:A.B.C(System.Int32)" extra="2">
+      <apidata name="n2" group="member" />
+      <topicdata group="api" />
+      <file name="a19c218e-3bb2-d725-71c5-d731731e8933" />
+    </api>
+    <api id="M:A.B.C(System.String)" extra="3">
+      <apidata name="n3" group="member" />
+      <topicdata group="api" />
+      <file name="c604b211-3ddd-b1e2-a74f-dc99132003f7" />
+    </api>
+    <api id="M:A.B.C_1" extra="4">
+      <apidata name="n4" group="member" />
+      <topicdata group="api" />
+      <file name="11279a7c-00c1-111c-ba74-a0a573e6f5e7" />
+    </api>
+    <api id="M:A.B.C" extra="5">
+      <apidata name="n5" group="member" />
+      <topicdata group="api" />
+      <file name="78763605-b5f3-c5e2-d451-247b45c0b477" />
+    </api>
+    <api id="Overload:A.B.C" extra="6">
+      <apidata name="n6" group="member" />
+      <topicdata group="api" />
+      <file name="8a267369-369c-596a-a29f-976258552dfb" />
+    </api>
+    <api id="Overload:A.B.C" extra="7">
+      <apidata name="n7" group="member" />
+      <topicdata group="api" />
+      <file name="8a267369-369c-596a-a29f-976258552dfb" />
+    </api>
+    <api id="M:A.B.Op``1(``0)" extra="8">
+      <apidata name="n8" group="member" />
+      <topicdata group="api" />
+      <file name="d1585b3d-5d45-9360-87ce-4865a3c98918" />
+    </api>
+    <api id="M:A.B.X#Y" extra="9">
+      <apidata name="n9" group="member" />
+      <topicdata group="api" />
+      <file name="7f389e95-68d3-8b16-9a48-059b995ee45f" />
+    </api>
+    <api id="T:A.B`1" extra="10">
+      <apidata name="n10" group="member" />
+      <topicdata group="api" />
+      <file name="7230896b-7af2-0849-2412-053ff7a3c59a" />
+    </api>
+    <api id="T:A.b" extra="11">
+      <apidata name="n11" group="member" />
+      <topicdata group="api" />
+      <file name="9275259a-4413-b38d-ed56-dd60242d9d30" />
+    </api>
+    <api id="T:A.Ünïcode" extra="12">
+      <apidata name="n12" group="member" />
+      <topicdata group="api" />
+      <file name="4046cefb-8e9f-521a-68bf-c467bbdf6bb6" />
+    </api>
+    <api id="M:A.B.Broken(" extra="13">
+      <apidata name="n13" group="member" />
+      <topicdata group="api" />
+      <file name="3d84b664-4d18-7998-cd9a-d3f9fd266c7a" />
+    </api>
+    <api id="P:A.B.Item(System.Int32)" extra="14">
+      <apidata name="n14" group="member" />
+      <topicdata group="api" />
+      <file name="7e60071e-ba43-3569-129f-2b286d810569" />
+    </api>
+    <api id="P:A.B.Item(System.String)" extra="15">
+      <apidata name="n15" group="member" />
+      <topicdata group="api" notopic="yes" />
+      <file name="b928e4c5-47e1-b177-1887-5c2b316f52ad" />
+    </api>
+    <api id="E:A.B.With Space&lt;T&gt;*?|" extra="16">
+      <apidata name="n16" group="member" />
+      <topicdata group="api" />
+      <file name="92e1ffd2-37a6-cc49-187a-b75ccedbed6c" />
+    </api>
+    <api id="T:Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Type" extra="17">
+      <apidata name="n17" group="member" />
+      <topicdata group="api" />
+      <file name="ddbd7212-7f0c-273b-f3bc-639a357ce52b" />
+    </api>
+    <api id="N:A" extra="18">
+      <apidata name="n18" group="member" />
+      <topicdata group="api" />
+      <file name="578cfc38-1ad9-251f-f578-b3506bbb3b5c" />
+    </api>
+    <api id="N:A" extra="19">
+      <apidata name="n19" group="member" />
+      <topicdata group="api" />
+      <file name="578cfc38-1ad9-251f-f578-b3506bbb3b5c" />
+    </api>
+    <api id="R:Project" extra="20">
+      <apidata name="n20" group="member" />
+      <topicdata group="api" />
+      <file name="d4648875-d41a-783b-d5f4-638df39ee413" />
+    </api>
+    <api id="Overload:A.B.Item" extra="21">
+      <apidata name="n21" group="member" />
+      <topicdata group="api" />
+      <file name="8bbb868d-9d81-d8dd-907b-dcadc8d4bb76" />
+    </api>
+  </apis>
+</reflection>

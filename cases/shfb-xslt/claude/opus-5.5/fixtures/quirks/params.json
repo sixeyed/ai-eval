@@ -1,0 +1,40 @@
+{
+  "description": "Odd but well-formed input: existing topicdata, nameless members, ids ending in '(', repeated signatures in ids, two proceduredata, two apidata, reordered containers, missing/duplicate assemblies, enum with descendents, orphan member, root attributes and extra children.",
+  "start": "ApplyVSDocModel",
+  "rules": [
+    "AVD-1",
+    "AVD-4",
+    "UAN-4",
+    "UAN-9",
+    "UAN-10",
+    "MLE-4",
+    "MLE-8",
+    "GSS-5",
+    "GSS-17",
+    "GSS-18",
+    "TT-1",
+    "TT-5",
+    "TT-7",
+    "ALD-2",
+    "ALD-6",
+    "ENG-4",
+    "AF-1",
+    "AF-2"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    },
+    {
+      "name": "allmembers",
+      "args": {
+        "ApplyVSDocModel": {
+          "IncludeAllMembersTopic": "true",
+          "derivedTypesLimit": "0",
+          "project": " P "
+        }
+      }
+    }
+  ]
+}

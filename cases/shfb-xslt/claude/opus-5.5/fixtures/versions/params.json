@@ -1,0 +1,29 @@
+{
+  "description": "VersionBuilder-merged reflection: signature sets across versions, latest-version selection (string compare), ties, 4 version groups, collapsing same-version sets, missing <versions>.",
+  "start": "ApplyVSDocModel",
+  "rules": [
+    "GSS-7",
+    "GSS-8",
+    "GSS-9",
+    "GSS-10",
+    "GSS-11",
+    "GSS-12",
+    "GSS-13",
+    "GSS-6",
+    "UAN-8"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    },
+    {
+      "name": "allmembers",
+      "args": {
+        "ApplyVSDocModel": {
+          "IncludeAllMembersTopic": "yes"
+        }
+      }
+    }
+  ]
+}

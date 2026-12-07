@@ -1,0 +1,660 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection>
+  <assemblies>
+    <assembly name="Ei.Lib">
+      <assemblydata version="1.2.3.4" culture="" key="0024" hash="SHA1" />
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="N:Ei">
+      <topicdata group="api" />
+      <apidata name="Ei" group="namespace" />
+      <elements>
+        <element api="T:Ei.IFoo" />
+        <element api="T:Ei.Impl" />
+        <element api="T:Ei.Sub" />
+        <element api="T:Ei.IOther" />
+      </elements>
+    </api>
+    <api id="T:Ei.IFoo">
+      <topicdata group="api" />
+      <apidata name="IFoo" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Ei.IFoo.Do">
+          <element api="M:Ei.IFoo.Do" />
+          <element api="M:Ei.IFoo.Do(System.Int32)" />
+        </element>
+        <element api="P:Ei.IFoo.Name" />
+        <element api="M:Ei.IFoo.Map``1(``0)" />
+        <element api="M:Ei.IFoo.Legacy" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+      </containers>
+    </api>
+    <api id="Methods.T:Ei.IFoo">
+      <topicdata name="IFoo" group="list" subgroup="Methods" typeTopicId="T:Ei.IFoo" />
+      <apidata name="IFoo" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Ei.IFoo.Do">
+          <element api="M:Ei.IFoo.Do" />
+          <element api="M:Ei.IFoo.Do(System.Int32)" />
+        </element>
+        <element api="M:Ei.IFoo.Map``1(``0)" />
+        <element api="M:Ei.IFoo.Legacy" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" />
+      </containers>
+    </api>
+    <api id="Properties.T:Ei.IFoo">
+      <topicdata name="IFoo" group="list" subgroup="Properties" typeTopicId="T:Ei.IFoo" />
+      <apidata name="IFoo" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="P:Ei.IFoo.Name" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" />
+      </containers>
+    </api>
+    <api id="Overload:Ei.IFoo.Do">
+      <topicdata name="Do" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Ei.IFoo.Do" />
+        <element api="M:Ei.IFoo.Do(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" ref="true" />
+      </containers>
+    </api>
+    <api id="T:Ei.IOther">
+      <topicdata group="api" />
+      <apidata name="IOther" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Ei.IOther.Do" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+      </containers>
+    </api>
+    <api id="Methods.T:Ei.IOther">
+      <topicdata name="IOther" group="list" subgroup="Methods" typeTopicId="T:Ei.IOther" />
+      <apidata name="IOther" group="type" subgroup="interface" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="M:Ei.IOther.Do" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IOther" />
+      </containers>
+    </api>
+    <api id="T:Ei.Impl">
+      <topicdata group="api" />
+      <apidata name="Impl" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+        <descendents>
+          <type api="T:Ei.Sub" ref="true" />
+        </descendents>
+      </family>
+      <elements>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Do">
+          <element api="M:Ei.Impl.Ei#IFoo#Do" />
+          <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
+        </element>
+        <element api="P:Ei.Impl.Ei#IFoo#Name" />
+        <element api="M:Ei.Impl.Ei#IMissing#Go" />
+        <element api="Overload:Ei.Impl.Do">
+          <element api="M:Ei.Impl.Do" />
+          <element api="M:Ei.Impl.Do(System.String)" />
+        </element>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Map">
+          <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0)" />
+          <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" />
+        </element>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Legacy">
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy" />
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
+        </element>
+        <element api="M:Ei.Impl.Ei#IOther#Do" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+      </containers>
+    </api>
+    <api id="Methods.T:Ei.Impl">
+      <topicdata name="Impl" group="list" subgroup="Methods" typeTopicId="T:Ei.Impl" />
+      <apidata name="Impl" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Do">
+          <element api="M:Ei.Impl.Ei#IFoo#Do" />
+          <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
+        </element>
+        <element api="M:Ei.Impl.Ei#IMissing#Go" />
+        <element api="Overload:Ei.Impl.Do">
+          <element api="M:Ei.Impl.Do" />
+          <element api="M:Ei.Impl.Do(System.String)" />
+        </element>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Map">
+          <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0)" />
+          <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" />
+        </element>
+        <element api="Overload:Ei.Impl.Ei#IFoo#Legacy">
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy" />
+          <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
+        </element>
+        <element api="M:Ei.Impl.Ei#IOther#Do" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" />
+      </containers>
+    </api>
+    <api id="Properties.T:Ei.Impl">
+      <topicdata name="Impl" group="list" subgroup="Properties" typeTopicId="T:Ei.Impl" />
+      <apidata name="Impl" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="P:Ei.Impl.Ei#IFoo#Name" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" />
+      </containers>
+    </api>
+    <api id="Overload:Ei.Impl.Ei#IFoo#Do">
+      <topicdata name="Do" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Ei.Impl.Ei#IFoo#Do" />
+        <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="Overload:Ei.Impl.Do">
+      <topicdata name="Do" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Ei.Impl.Do" />
+        <element api="M:Ei.Impl.Do(System.String)" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="Overload:Ei.Impl.Ei#IFoo#Map">
+      <topicdata name="Map" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Map" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0)" />
+        <element api="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="Overload:Ei.Impl.Ei#IFoo#Legacy">
+      <topicdata name="Ei.IFoo.Legacy" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="" />
+      <apidata name="Ei.IFoo.Legacy" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Ei.Impl.Ei#IFoo#Legacy" />
+        <element api="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="T:Ei.Sub">
+      <topicdata group="api" />
+      <apidata name="Sub" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:Ei.Impl" ref="true" />
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <elements>
+        <element api="Overload:Ei.Sub.Ei#IFoo#Do">
+          <element api="M:Ei.Impl.Ei#IFoo#Do" />
+          <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
+        </element>
+        <element api="M:Ei.Sub.Extra" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+      </containers>
+    </api>
+    <api id="Methods.T:Ei.Sub">
+      <topicdata name="Sub" group="list" subgroup="Methods" typeTopicId="T:Ei.Sub" />
+      <apidata name="Sub" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Ei.Sub.Ei#IFoo#Do">
+          <element api="M:Ei.Impl.Ei#IFoo#Do" />
+          <element api="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" />
+        </element>
+        <element api="M:Ei.Sub.Extra" />
+      </elements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Sub" />
+      </containers>
+    </api>
+    <api id="M:Ei.IFoo.Do">
+      <topicdata group="api" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Ei.IFoo.Do" />
+      <proceduredata virtual="true" />
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.IFoo.Do(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Ei.IFoo.Do" />
+      <proceduredata virtual="true" />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Ei.IFoo.Name">
+      <topicdata group="api" />
+      <apidata name="Name" group="member" subgroup="property" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="true" />
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.IFoo.Map``1(``0)">
+      <topicdata group="api" />
+      <apidata name="Map" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="true" />
+      <templates>
+        <template name="T" />
+      </templates>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.IFoo.Legacy">
+      <topicdata group="api" />
+      <apidata name="Legacy" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="true" />
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IFoo" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.IOther.Do">
+      <topicdata group="api" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="true" />
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.IOther" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IFoo#Do">
+      <topicdata group="api" eiiName="IFoo.Do" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Ei.Impl.Ei#IFoo#Do" />
+      <proceduredata virtual="true" eii="true" />
+      <implements>
+        <member api="M:Ei.IFoo.Do">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IFoo#Do(System.Int32)">
+      <topicdata group="api" eiiName="IFoo.Do" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Ei.Impl.Ei#IFoo#Do" />
+      <proceduredata virtual="true" eii="true" />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <implements>
+        <member api="M:Ei.IFoo.Do(System.Int32)">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="P:Ei.Impl.Ei#IFoo#Name">
+      <topicdata group="api" eiiName="IFoo.Name" />
+      <apidata name="Name" group="member" subgroup="property" />
+      <memberdata visibility="private" />
+      <proceduredata virtual="true" eii="true" />
+      <returns>
+        <type api="T:System.String" ref="true" />
+      </returns>
+      <implements>
+        <member api="P:Ei.IFoo.Name">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IMissing#Go">
+      <topicdata group="api" eiiName=".Go" />
+      <apidata name="Go" group="member" subgroup="method" />
+      <memberdata visibility="private" />
+      <proceduredata virtual="true" eii="true" />
+      <implements>
+        <member api="M:Ei.IMissing.Go">
+          <type api="T:Ei.IMissing" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Do">
+      <topicdata group="api" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Ei.Impl.Do" />
+      <proceduredata />
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Do(System.String)">
+      <topicdata group="api" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Ei.Impl.Do" />
+      <proceduredata />
+      <parameters>
+        <parameter name="s">
+          <type api="T:System.String" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IFoo#Map``1(``0)">
+      <topicdata group="api" eiiName="IFoo.Map" />
+      <apidata name="Map" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Ei.Impl.Ei#IFoo#Map" />
+      <proceduredata virtual="true" eii="true" />
+      <templates>
+        <template name="T" />
+      </templates>
+      <parameters>
+        <parameter name="t">
+          <template name="T" index="0" />
+        </parameter>
+      </parameters>
+      <implements>
+        <member api="M:Ei.IFoo.Map``1(``0)">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)">
+      <topicdata group="api" eiiName="IFoo.Map" />
+      <apidata name="Map" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Ei.Impl.Ei#IFoo#Map" />
+      <proceduredata virtual="true" eii="true" />
+      <templates>
+        <template name="T" />
+      </templates>
+      <parameters>
+        <parameter name="t">
+          <template name="T" index="0" />
+        </parameter>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <implements>
+        <member api="M:Ei.IFoo.Map``1(``0)">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IFoo#Legacy">
+      <topicdata group="api" eiiName="IFoo.Ei.IFoo.Legacy" />
+      <apidata name="Ei.IFoo.Legacy" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Ei.Impl.Ei#IFoo#Legacy" />
+      <proceduredata virtual="true" eii="true" />
+      <implements>
+        <member api="M:Ei.IFoo.Legacy">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)">
+      <topicdata group="api" eiiName="IFoo.Ei.IFoo.Legacy" />
+      <apidata name="Ei.IFoo.Legacy" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Ei.Impl.Ei#IFoo#Legacy" />
+      <proceduredata virtual="true" eii="true" />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <implements>
+        <member api="M:Ei.IFoo.Legacy">
+          <type api="T:Ei.IFoo" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Impl.Ei#IOther#Do">
+      <topicdata group="api" eiiName="IOther.Do" />
+      <apidata name="Do" group="member" subgroup="method" />
+      <memberdata visibility="private" />
+      <proceduredata virtual="true" eii="true" />
+      <implements>
+        <member api="M:Ei.IOther.Do">
+          <type api="T:Ei.IOther" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Impl" ref="true" />
+      </containers>
+    </api>
+    <api id="M:Ei.Sub.Extra">
+      <topicdata group="api" />
+      <apidata name="Extra" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Ei.Lib" module="Ei.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.2.3.4" />
+          <noAptca />
+        </library>
+        <namespace api="N:Ei" />
+        <type api="T:Ei.Sub" ref="true" />
+      </containers>
+    </api>
+    <api id="R:EiProj">
+      <topicdata group="root" />
+      <elements>
+        <element api="N:Ei" />
+      </elements>
+    </api>
+  </apis>
+</reflection>

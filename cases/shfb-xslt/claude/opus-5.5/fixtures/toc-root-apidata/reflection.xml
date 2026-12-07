@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<reflection>
+  <assemblies>
+    <assembly name="A">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1"/>
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="R:Other">
+      <topicdata group="root"/>
+      <elements>
+        <element api="N:A"/>
+      </elements>
+      <file name="f_R_Other"/>
+    </api>
+    <api id="R:Proj">
+      <topicdata group="api"/>
+      <apidata name="Proj" group="root"/>
+      <elements>
+        <element api="N:b"/>
+        <element api="N:A"/>
+        <element api="N:Grp"/>
+        <element api="N:Gone"/>
+      </elements>
+      <file name="f_R_Proj"/>
+    </api>
+    <api id="N:Grp">
+      <topicdata group="api"/>
+      <apidata name="Grp" group="namespaceGroup"/>
+      <elements>
+        <element api="N:b"/>
+      </elements>
+      <file name="f_N_Grp"/>
+    </api>
+    <api id="N:b">
+      <topicdata group="api"/>
+      <apidata name="b" group="namespace"/>
+      <elements>
+        <element api="T:b.Z"/>
+        <element api="T:b.A"/>
+      </elements>
+      <file name="f_N_b"/>
+    </api>
+    <api id="N:A">
+      <topicdata group="api"/>
+      <apidata name="A" group="namespace"/>
+      <elements/>
+      <file name="f_N_A"/>
+    </api>
+    <api id="T:b.A">
+      <topicdata group="api"/>
+      <apidata name="A" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_b.A"/>
+    </api>
+    <api id="T:b.Z">
+      <topicdata group="api"/>
+      <apidata name="Z" group="type" subgroup="enumeration"/>
+      <elements/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_b.Z"/>
+    </api>
+  </apis>
+</reflection>

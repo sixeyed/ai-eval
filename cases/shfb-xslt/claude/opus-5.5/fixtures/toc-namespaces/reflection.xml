@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<reflection>
+  <assemblies>
+    <assembly name="A">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1"/>
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="AttachedEvents.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="AttachedEvents" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="E:Zeta.Widget.AE"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_AttachedEvents.T_Zeta.Widget"/>
+    </api>
+    <api id="Fields.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="Fields" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="F:Zeta.Widget.f"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Fields.T_Zeta.Widget"/>
+    </api>
+    <api id="N:Zeta">
+      <topicdata group="api"/>
+      <apidata name="Zeta" group="namespace"/>
+      <elements>
+        <element api="T:Zeta.Widget"/>
+        <element api="T:Zeta.Color"/>
+        <element api="T:Zeta.Del"/>
+        <element api="T:Zeta.S"/>
+        <element api="T:Zeta.I"/>
+        <element api="T:Zeta.NoTopic"/>
+        <element api="T:Missing"/>
+        <element api="T:Zeta.Dup"/>
+        <element api="T:Zeta.Both"/>
+        <element api="T:Zeta.A"/>
+      </elements>
+      <file name="f_N_Zeta"/>
+    </api>
+    <api id="N:alpha">
+      <topicdata group="api"/>
+      <apidata name="alpha" group="namespace"/>
+      <elements/>
+      <file name="f_N_alpha"/>
+    </api>
+    <api id="N:Alpha">
+      <topicdata group="api"/>
+      <apidata name="Alpha" group="namespace"/>
+      <elements/>
+      <file name="f_N_Alpha"/>
+    </api>
+    <api id="N:_Under">
+      <topicdata group="api"/>
+      <apidata name="_Under" group="namespace"/>
+      <elements/>
+      <file name="f_N__Under"/>
+    </api>
+    <api id="N:a.b">
+      <topicdata group="api"/>
+      <apidata name="a.b" group="namespace"/>
+      <elements/>
+      <file name="f_N_a.b"/>
+    </api>
+    <api id="N:a_b">
+      <topicdata group="api"/>
+      <apidata name="a_b" group="namespace"/>
+      <elements/>
+      <file name="f_N_a_b"/>
+    </api>
+    <api id="N:Ab">
+      <topicdata group="api"/>
+      <apidata name="Ab" group="namespace"/>
+      <elements/>
+      <file name="f_N_Ab"/>
+    </api>
+    <api id="N:aB">
+      <topicdata group="api"/>
+      <apidata name="aB" group="namespace"/>
+      <elements/>
+      <file name="f_N_aB"/>
+    </api>
+    <api id="N:Ärger">
+      <topicdata group="api"/>
+      <apidata name="Ärger" group="namespace"/>
+      <elements/>
+      <file name="f_N_Ärger"/>
+    </api>
+    <api id="N:a-b">
+      <topicdata group="api"/>
+      <apidata name="a-b" group="namespace"/>
+      <elements/>
+      <file name="f_N_a-b"/>
+    </api>
+    <api id="N:a b">
+      <topicdata group="api"/>
+      <apidata name="a b" group="namespace"/>
+      <elements/>
+      <file name="f_N_a b"/>
+    </api>
+    <api id="N:co-op">
+      <topicdata group="api"/>
+      <apidata name="co-op" group="namespace"/>
+      <elements/>
+      <file name="f_N_co-op"/>
+    </api>
+    <api id="N:coop">
+      <topicdata group="api"/>
+      <apidata name="coop" group="namespace"/>
+      <elements/>
+      <file name="f_N_coop"/>
+    </api>
+    <api id="T:Zeta.Widget">
+      <topicdata group="api" allMembersTopicId="AllMembers.T:Zeta.Widget"/>
+      <apidata name="Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="M:Zeta.Widget.Run"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.Widget"/>
+    </api>
+    <api id="AllMembers.T:Zeta.Widget">
+      <topicdata name="Widget" group="list" subgroup="members" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="Overload:Zeta.Widget.#ctor"/>
+        <element api="M:Zeta.Widget.Run"/>
+        <element api="M:Base.Inherited"/>
+        <element api="M:Zeta.Widget.#cctor"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_AllMembers.T_Zeta.Widget"/>
+    </api>
+    <api id="Overload:Zeta.Widget.#ctor">
+      <topicdata name=".ctor" group="list" subgroup="overload"/>
+      <apidata name=".ctor" group="member" subgroup="constructor"/>
+      <elements>
+        <element api="M:Zeta.Widget.#ctor"/>
+        <element api="M:Zeta.Widget.#ctor(System.Int32)"/>
+        <element api="M:Other.Base.#ctor"/>
+      </elements>
+      <containers>
+        <library assembly="Fx.Other">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Overload_Zeta.Widget.#ctor"/>
+    </api>
+    <api id="M:Zeta.Widget.#ctor">
+      <topicdata group="api"/>
+      <apidata name=".ctor" group="member" subgroup="constructor"/>
+      <containers>
+        <library assembly="Fx.Ctor">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.#ctor"/>
+    </api>
+    <api id="M:Zeta.Widget.#ctor(System.Int32)">
+      <topicdata group="api"/>
+      <apidata name=".ctor" group="member" subgroup="constructor"/>
+      <containers>
+        <library assembly="Fx.Ctor">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.#ctor(System.Int32)"/>
+    </api>
+    <api id="M:Zeta.Widget.#cctor">
+      <topicdata group="api"/>
+      <apidata name=".cctor" group="member" subgroup="constructor"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.#cctor"/>
+    </api>
+    <api id="M:Other.Base.#ctor">
+      <topicdata group="api"/>
+      <apidata name=".ctor" group="member" subgroup="constructor"/>
+      <containers>
+        <library assembly="Fx.Other">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Other.Base.#ctor"/>
+    </api>
+    <api id="Properties.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="Properties" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="P:Zeta.Widget.Size"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Properties.T_Zeta.Widget"/>
+    </api>
+    <api id="Methods.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="Methods" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="M:Zeta.Widget.zed"/>
+        <element api="M:Zeta.Widget.Alpha"/>
+        <element api="M:Zeta.Widget.Zeta#IFoo#Bar"/>
+        <element api="M:Zeta.Widget.beta"/>
+        <element api="Overload:Zeta.Widget.Run"/>
+        <element api="M:Base.Inherited"/>
+        <element api="M:Zeta.Widget.Missing"/>
+        <element api="M:Zeta.Widget._x"/>
+        <element api="M:Zeta.Widget.Ärger"/>
+        <element api="M:Zeta.Widget.alpha"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Methods.T_Zeta.Widget"/>
+    </api>
+    <api id="Events.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="Events" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="E:Zeta.Widget.Changed"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Events.T_Zeta.Widget"/>
+    </api>
+    <api id="Operators.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="Operators" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="M:Zeta.Widget.op_Addition(Zeta.Widget,Zeta.Widget)"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Operators.T_Zeta.Widget"/>
+    </api>
+    <api id="AttachedProperties.T:Zeta.Widget">
+      <topicdata name="T:Zeta.Widget" group="list" subgroup="AttachedProperties" typeTopicId="T:Zeta.Widget"/>
+      <apidata name="Zeta.Widget" group="type" subgroup="class"/>
+      <elements>
+        <element api="P:Zeta.Widget.AP"/>
+      </elements>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_AttachedProperties.T_Zeta.Widget"/>
+    </api>
+    <api id="Overload:Zeta.Widget.Run">
+      <topicdata name="Run" group="list" subgroup="overload"/>
+      <apidata name="Run" group="member" subgroup="method"/>
+      <elements>
+        <element api="M:Zeta.Widget.Run"/>
+        <element api="M:Zeta.Widget.Run(System.Int32)"/>
+        <element api="M:Base.Run"/>
+      </elements>
+      <containers>
+        <library assembly="Fx.Other">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Overload_Zeta.Widget.Run"/>
+    </api>
+    <api id="M:Zeta.Widget.zed">
+      <topicdata group="api"/>
+      <apidata name="zed" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.zed"/>
+    </api>
+    <api id="M:Zeta.Widget.Alpha">
+      <topicdata group="api"/>
+      <apidata name="Alpha" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.Alpha"/>
+    </api>
+    <api id="M:Zeta.Widget.beta">
+      <topicdata group="api"/>
+      <apidata name="beta" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.beta"/>
+    </api>
+    <api id="M:Zeta.Widget.Run">
+      <topicdata group="api"/>
+      <apidata name="Run" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.Run"/>
+    </api>
+    <api id="M:Zeta.Widget.Run(System.Int32)">
+      <topicdata group="api"/>
+      <apidata name="Run(System.Int32)" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.Run(System.Int32)"/>
+    </api>
+    <api id="M:Zeta.Widget._x">
+      <topicdata group="api"/>
+      <apidata name="_x" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget._x"/>
+    </api>
+    <api id="M:Zeta.Widget.Ärger">
+      <topicdata group="api"/>
+      <apidata name="Ärger" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.Ärger"/>
+    </api>
+    <api id="M:Zeta.Widget.alpha">
+      <topicdata group="api"/>
+      <apidata name="alpha" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.alpha"/>
+    </api>
+    <api id="M:Zeta.Widget.Zeta#IFoo#Bar">
+      <topicdata group="api" eiiName="IFoo.Bar"/>
+      <apidata name="Bar" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.Zeta#IFoo#Bar"/>
+    </api>
+    <api id="M:Base.Inherited">
+      <topicdata group="api"/>
+      <apidata name="Inherited" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Base">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Base.Inherited"/>
+    </api>
+    <api id="M:Base.Run">
+      <topicdata group="api"/>
+      <apidata name="Run" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Base">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Base.Run"/>
+    </api>
+    <api id="P:Zeta.Widget.Size">
+      <topicdata group="api"/>
+      <apidata name="Size" group="member" subgroup="property"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_P_Zeta.Widget.Size"/>
+    </api>
+    <api id="E:Zeta.Widget.Changed">
+      <topicdata group="api"/>
+      <apidata name="Changed" group="member" subgroup="event"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_E_Zeta.Widget.Changed"/>
+    </api>
+    <api id="M:Zeta.Widget.op_Addition(Zeta.Widget,Zeta.Widget)">
+      <topicdata group="api"/>
+      <apidata name="Addition" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.Widget.op_Addition(Zeta.Widget,Zeta.Widget)"/>
+    </api>
+    <api id="F:Zeta.Widget.f">
+      <topicdata group="api"/>
+      <apidata name="f" group="member" subgroup="field"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_F_Zeta.Widget.f"/>
+    </api>
+    <api id="P:Zeta.Widget.AP">
+      <topicdata group="api"/>
+      <apidata name="AP" group="member" subgroup="property"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_P_Zeta.Widget.AP"/>
+    </api>
+    <api id="E:Zeta.Widget.AE">
+      <topicdata group="api"/>
+      <apidata name="AE" group="member" subgroup="event"/>
+      <containers>
+        <library assembly="Zeta.Very.Long.Assembly.Name.For.Shortening">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_E_Zeta.Widget.AE"/>
+    </api>
+    <api id="T:Zeta.Color">
+      <topicdata group="api"/>
+      <apidata name="Color" group="type" subgroup="enumeration"/>
+      <elements>
+        <element api="F:Zeta.Color.Red"/>
+      </elements>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.Color"/>
+    </api>
+    <api id="F:Zeta.Color.Red">
+      <topicdata group="api" notopic=""/>
+      <apidata name="Red" group="member" subgroup="field"/>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_F_Zeta.Color.Red"/>
+    </api>
+    <api id="T:Zeta.Del">
+      <topicdata group="api"/>
+      <apidata name="Del" group="type" subgroup="delegate"/>
+      <elements/>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.Del"/>
+    </api>
+    <api id="T:Zeta.S">
+      <topicdata group="api"/>
+      <apidata name="S" group="type" subgroup="structure"/>
+      <elements>
+        <element api="M:Zeta.S.#ctor(System.Int32)"/>
+        <element api="M:Other.S.#ctor"/>
+        <element api="F:Zeta.S.x"/>
+      </elements>
+      <containers>
+        <library assembly="First.Lib">
+          <assemblydata version="1"/>
+        </library>
+        <library assembly="Second.Lib"/>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.S"/>
+    </api>
+    <api id="M:Zeta.S.#ctor(System.Int32)">
+      <topicdata group="api"/>
+      <apidata name=".ctor" group="member" subgroup="constructor"/>
+      <containers>
+        <library assembly="First.Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.S.#ctor(System.Int32)"/>
+    </api>
+    <api id="M:Other.S.#ctor">
+      <topicdata group="api"/>
+      <apidata name=".ctor" group="member" subgroup="constructor"/>
+      <containers>
+        <library assembly="First.Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Other.S.#ctor"/>
+    </api>
+    <api id="F:Zeta.S.x">
+      <topicdata group="api"/>
+      <apidata name="x" group="member" subgroup="field"/>
+      <containers>
+        <library assembly="First.Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_F_Zeta.S.x"/>
+    </api>
+    <api id="Fields.T:Zeta.S">
+      <topicdata name="T:Zeta.S" group="list" subgroup="Fields" typeTopicId="T:Zeta.S"/>
+      <apidata name="Zeta.S" group="type" subgroup="class"/>
+      <elements>
+        <element api="F:Zeta.S.x"/>
+      </elements>
+      <containers>
+        <library assembly="First.Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Fields.T_Zeta.S"/>
+    </api>
+    <api id="T:Zeta.I">
+      <topicdata group="api"/>
+      <apidata name="I" group="type" subgroup="interface"/>
+      <elements>
+        <element api="M:Zeta.I.Go"/>
+      </elements>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.I"/>
+    </api>
+    <api id="Methods.T:Zeta.I">
+      <topicdata name="T:Zeta.I" group="list" subgroup="Methods" typeTopicId="T:Zeta.I"/>
+      <apidata name="Zeta.I" group="type" subgroup="class"/>
+      <elements>
+        <element api="M:Zeta.I.Go"/>
+      </elements>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_Methods.T_Zeta.I"/>
+    </api>
+    <api id="M:Zeta.I.Go">
+      <topicdata group="api"/>
+      <apidata name="Go" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_Zeta.I.Go"/>
+    </api>
+    <api id="T:Zeta.NoTopic">
+      <apidata name="NoTopic" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <attributes>
+        <attribute>
+          <argument>
+            <value>builtin text</value>
+          </argument>
+        </attribute>
+      </attributes>
+      <file name="f_T_Zeta.NoTopic"/>
+    </api>
+    <api id="T:Zeta.Dup">
+      <topicdata group="api"/>
+      <apidata name="Dup" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Dup.One">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.Dup"/>
+    </api>
+    <api id="T:Zeta.Dup">
+      <topicdata group="api"/>
+      <apidata name="Dup" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Dup.Two">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.Dup"/>
+    </api>
+    <api id="T:Zeta.Both">
+      <topicdata group="api"/>
+      <apidata name="Both" group="namespace"/>
+      <apidata name="Both" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Short">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.Both"/>
+    </api>
+    <api id="T:Zeta.A">
+      <topicdata group="api"/>
+      <apidata name="A" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="AAAAAAAAAAAA">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_Zeta.A"/>
+    </api>
+  </apis>
+</reflection>

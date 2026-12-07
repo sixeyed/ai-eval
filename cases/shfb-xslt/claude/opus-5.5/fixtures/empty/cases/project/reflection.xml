@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:ddue="urn:ddue-extensions">
+  <assemblies />
+  <apis>
+    <api id="R:Empty">
+      <topicdata group="root" />
+      <elements />
+      <file name="83ef073e-865a-e442-b86d-4652f2030055" />
+    </api>
+  </apis>
+</reflection>

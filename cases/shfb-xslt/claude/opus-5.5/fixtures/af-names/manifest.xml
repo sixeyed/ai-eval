@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="T:A.B" type="API" />
+  <topic id="T:A.B" type="API" />
+  <topic id="M:A.B.C(System.Int32)" type="API" />
+  <topic id="M:A.B.C(System.String)" type="API" />
+  <topic id="M:A.B.C_1" type="API" />
+  <topic id="M:A.B.C" type="API" />
+  <topic id="Overload:A.B.C" type="API" />
+  <topic id="Overload:A.B.C" type="API" />
+  <topic id="M:A.B.Op``1(``0)" type="API" />
+  <topic id="M:A.B.X#Y" type="API" />
+  <topic id="T:A.B`1" type="API" />
+  <topic id="T:A.b" type="API" />
+  <topic id="T:A.Ünïcode" type="API" />
+  <topic id="M:A.B.Broken(" type="API" />
+  <topic id="P:A.B.Item(System.Int32)" type="API" />
+  <topic id="E:A.B.With Space&lt;T&gt;*?|" type="API" />
+  <topic id="T:Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Type" type="API" />
+  <topic id="N:A" type="API" />
+  <topic id="N:A" type="API" />
+  <topic id="R:Project" type="API" />
+  <topic id="Overload:A.B.Item" type="API" />
+</topics>

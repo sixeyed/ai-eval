@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="N:Fx" project="_Namespaces" file="d9dd6fbb-9b71-2540-799f-f570372f1f6a">
+    <topic id="T:Fx.Base" project="Fx.Core" file="8a3e5850-7d1b-a12f-b10e-963d58c08f20">
+      <topic id="M:Fx.Base.#ctor" project="Fx.Core" file="1d9d1a76-bed8-7b94-1095-650fc914b302" />
+      <topic id="Methods.T:Fx.Base" project="Fx.Core" file="2effb452-4869-b81b-2578-85f772216b08">
+        <topic id="M:Fx.Base.Only(System.String)" project="Fx.Core" file="1936c467-440a-5ed4-3c07-5f50d3deddbc" />
+        <topic id="Overload:Fx.Base.Run" project="Fx.Core" file="6a627557-8d6f-17a5-121e-265af057ea13">
+          <topic id="M:Fx.Base.Run" project="Fx.Core" file="addd5cd8-4b8a-da42-14c8-167993f83e7c" />
+          <topic id="M:Fx.Base.Run(System.Int32)" project="Fx.Core" file="daea8b6a-0f1f-4f17-a3c3-dd8a1aaaf0eb" />
+        </topic>
+      </topic>
+    </topic>
+    <topic id="T:Fx.Color" project="Fx.Core" file="9dc7731e-7c4d-3e86-a6df-78b20bbb1f8e" />
+    <topic id="T:Fx.Derived" project="Fx.Plain" file="1e0f75d6-c23b-abf4-00b3-4b9c36ed87df">
+      <topic id="Methods.T:Fx.Derived" project="Fx.Plain" file="5562a45e-af34-0fac-245a-3145828ddfb6">
+        <topic id="Overload:Fx.Derived.Run" project="Fx.Plain" file="79258fbf-e22e-0c0a-b3c8-3f19750aae60">
+          <topic id="M:Fx.Derived.Run(System.String)" project="Fx.Plain" file="b30b5b1a-759f-b1ef-89b2-64d4466d5f6a" />
+        </topic>
+      </topic>
+    </topic>
+    <topic id="T:Fx.Ext" project="Fx.Core" file="4e72d522-5f3d-6a81-a508-897ddaef5f1c">
+      <topic id="Methods.T:Fx.Ext" project="Fx.Core" file="b03b9ef5-7a28-0268-261a-b52364c806f9">
+        <topic id="M:Fx.Ext.Fit(Fx.Widget)" project="Fx.Core" file="f2e70267-5af8-a36a-ed84-f227df76ec7c" />
+        <topic id="Overload:Fx.Ext.Scale" project="Fx.Core" file="aa4b55aa-1d47-2868-8560-1bd2bfbd9058">
+          <topic id="M:Fx.Ext.Scale(Fx.Widget)" project="Fx.Core" file="d276b447-fd04-8db6-b788-e81523cd3e2d" />
+          <topic id="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" project="Fx.Core" file="7e6eb6d6-4094-b6d8-baa8-e29ee225ed09" />
+        </topic>
+      </topic>
+    </topic>
+    <topic id="T:Fx.Handler" project="Fx.Core" file="b5c76396-f4cd-3101-0dd8-690bcf0fe46c" />
+    <topic id="T:Fx.IShape" project="Fx.Extra" file="41e8cd46-9aa8-8af2-414d-97f1caae5d42">
+      <topic id="Properties.T:Fx.IShape" project="Fx.Extra" file="fd82a143-6074-7268-111c-1c14d10903f2">
+        <topic id="P:Fx.IShape.Name" project="Fx.Extra" file="b20294de-19cb-6793-3604-94a703beb535" />
+      </topic>
+      <topic id="Methods.T:Fx.IShape" project="Fx.Extra" file="a47ad751-3402-4fd1-9762-90a7093624f3">
+        <topic id="M:Fx.IShape.Area" project="Fx.Extra" file="dd81086d-29e7-ebce-8038-aee1eecb8b30" />
+      </topic>
+    </topic>
+    <topic id="T:Fx.Point" project="Fx.Plain" file="0fef34fc-939e-080f-77a8-5d45a01c3057">
+      <topic id="M:Fx.Point.#ctor(System.Int32,System.Int32)" project="Fx.Plain" file="dd44e74b-1f13-7904-3cee-22e812fcb06a" />
+      <topic id="Methods.T:Fx.Point" project="Fx.Plain" file="8103522d-42ad-7896-8189-d90f8dd08222">
+        <topic id="M:Fx.Point.Equals(System.Object)" project="Fx.Plain" file="72aad01d-e3c5-36ce-7956-64f5370b7d16" />
+      </topic>
+      <topic id="Fields.T:Fx.Point" project="Fx.Plain" file="f5005e8c-0c79-0efd-3f17-161d76453cb8">
+        <topic id="F:Fx.Point.X" project="Fx.Plain" file="82dd1723-64ed-a4c3-1ffe-553377779974" />
+      </topic>
+    </topic>
+    <topic id="T:Fx.Widget" project="Fx.Core" file="6b6ff45d-beb6-d354-4e9f-2c8f4c8dc638">
+      <topic id="Overload:Fx.Widget.#ctor" project="Fx.Core" file="f122dbb4-d6de-63b7-8fe2-41d4bb23bbad">
+        <topic id="M:Fx.Widget.#ctor" project="Fx.Core" file="778ccd1e-7406-4085-92d9-4e7fd599c207" />
+        <topic id="M:Fx.Widget.#ctor(System.Int32)" project="Fx.Core" file="06e66ad6-44d4-1fd9-4b7b-1c1ed3bcbfeb" />
+      </topic>
+      <topic id="Properties.T:Fx.Widget" project="Fx.Core" file="e030e45c-d07d-9c66-aa9d-3a1be472dde5">
+        <topic id="Overload:Fx.Widget.Item" project="Fx.Core" file="22b0ec95-86d0-510d-ff74-fb20d2ce8541">
+          <topic id="P:Fx.Widget.Item(System.Int32)" project="Fx.Core" file="5afc564d-9520-40b2-5a0d-b131805c48dd" />
+          <topic id="P:Fx.Widget.Item(System.String)" project="Fx.Core" file="e54cdb4d-d83d-fc5f-25df-599c1abacbaf" />
+        </topic>
+        <topic id="P:Fx.Widget.Size" project="Fx.Core" file="86ae9c88-6c4c-3d1e-30b8-82c9ba78c851" />
+      </topic>
+      <topic id="Methods.T:Fx.Widget" project="Fx.Core" file="f2f39fb9-0cc8-e63a-0a3f-8bdeffac623f">
+        <topic id="Overload:Fx.Widget.Draw" project="Fx.Core" file="7d56111c-ea0e-2747-e7f5-89ad70f15e68">
+          <topic id="M:Fx.Widget.Draw" project="Fx.Core" file="c0eee8c6-4ec5-ddc9-1588-dff0bc4414a3" />
+          <topic id="M:Fx.Widget.Draw(Fx.Color)" project="Fx.Core" file="5b7685f2-8da3-f861-cf41-0ce1659ad06f" />
+          <topic id="M:Fx.Widget.Draw(Fx.Point)" project="Fx.Core" file="e19425be-d7d7-d8ee-e104-691adae9d65f" />
+          <topic id="M:Fx.Widget.Draw(System.String,System.Int32)" project="Fx.Core" file="b4bef455-97cd-72f8-d52a-9bbf7d824bf2" />
+        </topic>
+        <topic id="M:Fx.Widget.Generic``1(``0)" project="Fx.Core" file="c47af23b-13de-2a9d-4bd2-80d78a253a5a" />
+        <topic id="M:Fx.Widget.Single" project="Fx.Core" file="4b34aa7c-1a1c-9a51-a150-f965c00d8b6d" />
+      </topic>
+      <topic id="Events.T:Fx.Widget" project="Fx.Core" file="908f0f9a-6335-22ae-58a2-29052c1709ba">
+        <topic id="E:Fx.Widget.Changed" project="Fx.Core" file="8b335edd-45c7-3c8b-fc0b-ecb0ed390d7b" />
+      </topic>
+      <topic id="Operators.T:Fx.Widget" project="Fx.Core" file="1c162b9e-e8c8-170f-7635-7b48598b1616">
+        <topic id="Overload:Fx.Widget.op_Addition" project="Fx.Core" file="e85bb8ae-f749-5883-2aa0-62597020e3ec">
+          <topic id="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)" project="Fx.Core" file="8a1ce0c0-4481-2999-57c8-f4b90b524782" />
+          <topic id="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" project="Fx.Core" file="496f33c1-f59f-1184-6739-d364edb6804d" />
+        </topic>
+        <topic id="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)" project="Fx.Core" file="8e8cafe6-027b-f2e7-debb-c493ab3f5637" />
+      </topic>
+      <topic id="Fields.T:Fx.Widget" project="Fx.Core" file="41b81cc8-0a21-0e43-7867-aac5a64506cc">
+        <topic id="F:Fx.Widget.count" project="Fx.Core" file="746f43d4-2e98-0239-466d-49fcf964f95f" />
+        <topic id="F:Fx.Widget.limit" project="Fx.Core" file="9f5b49ec-4f0a-a4d4-d1cd-eb4e2e336443" />
+      </topic>
+      <topic id="AttachedProperties.T:Fx.Widget" project="Fx.Core" file="fa5178d5-16b3-628d-a9c6-fb42cc5244ea">
+        <topic id="P:Fx.Widget.Attached" project="Fx.Core" file="d944f872-b8e0-27cb-6fb1-b11e286291fd" />
+      </topic>
+      <topic id="AttachedEvents.T:Fx.Widget" project="Fx.Core" file="ab5ff7f2-706d-6abb-fc04-9a15160a36d0">
+        <topic id="E:Fx.Widget.AttachedEv" project="Fx.Core" file="f056ed61-3773-09ea-96da-77b357c843cb" />
+      </topic>
+    </topic>
+  </topic>
+  <topic id="N:Fx.Empty" project="_Namespaces" file="55d8366c-9a79-975e-8933-03121651897b" />
+</topics>

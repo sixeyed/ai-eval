@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection version="2" xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:ddue="urn:ddue-extensions">
+  <assemblies>
+    <assembly name="A">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1" />
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="T:A.B" extra="0">
+      <apidata name="n0" group="member" />
+      <topicdata group="api" />
+      <attributes>
+        <attribute>
+          <type api="T:Q.Attr" ref="true" />
+          <argument>
+            <value>text value</value>
+          </argument>
+        </attribute>
+      </attributes>
+      <file name="T_A_B" />
+    </api>
+    <api id="T:A.B" extra="1">
+      <apidata name="n1" group="member" />
+      <topicdata group="api" />
+      <file name="T_A_B_1" />
+    </api>
+    <api id="M:A.B.C(System.Int32)" extra="2">
+      <apidata name="n2" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_C" />
+    </api>
+    <api id="M:A.B.C(System.String)" extra="3">
+      <apidata name="n3" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_C_1" />
+    </api>
+    <api id="M:A.B.C_1" extra="4">
+      <apidata name="n4" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_C_1_1" />
+    </api>
+    <api id="M:A.B.C" extra="5">
+      <apidata name="n5" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_C_2" />
+    </api>
+    <api id="Overload:A.B.C" extra="6">
+      <apidata name="n6" group="member" />
+      <topicdata group="api" />
+      <file name="Overload_A_B_C" />
+    </api>
+    <api id="Overload:A.B.C" extra="7">
+      <apidata name="n7" group="member" />
+      <topicdata group="api" />
+      <file name="Overload_A_B_C" />
+    </api>
+    <api id="M:A.B.Op``1(``0)" extra="8">
+      <apidata name="n8" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_Op__1" />
+    </api>
+    <api id="M:A.B.X#Y" extra="9">
+      <apidata name="n9" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_X_Y" />
+    </api>
+    <api id="T:A.B`1" extra="10">
+      <apidata name="n10" group="member" />
+      <topicdata group="api" />
+      <file name="T_A_B_1_1" />
+    </api>
+    <api id="T:A.b" extra="11">
+      <apidata name="n11" group="member" />
+      <topicdata group="api" />
+      <file name="T_A_b" />
+    </api>
+    <api id="T:A.Ünïcode" extra="12">
+      <apidata name="n12" group="member" />
+      <topicdata group="api" />
+      <file name="T_A_Ünïcode" />
+    </api>
+    <api id="M:A.B.Broken(" extra="13">
+      <apidata name="n13" group="member" />
+      <topicdata group="api" />
+      <file name="M_A_B_Broken" />
+    </api>
+    <api id="P:A.B.Item(System.Int32)" extra="14">
+      <apidata name="n14" group="member" />
+      <topicdata group="api" />
+      <file name="P_A_B_Item" />
+    </api>
+    <api id="P:A.B.Item(System.String)" extra="15">
+      <apidata name="n15" group="member" />
+      <topicdata group="api" notopic="yes" />
+      <file name="P_A_B_Item_1" />
+    </api>
+    <api id="E:A.B.With Space&lt;T&gt;*?|" extra="16">
+      <apidata name="n16" group="member" />
+      <topicdata group="api" />
+      <file name="E_A_B_With_Space_T____" />
+    </api>
+    <api id="T:Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Type" extra="17">
+      <apidata name="n17" group="member" />
+      <topicdata group="api" />
+      <file name="T_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Very_Long_Namespace_Type" />
+    </api>
+    <api id="N:A" extra="18">
+      <apidata name="n18" group="member" />
+      <topicdata group="api" />
+      <file name="N_A" />
+    </api>
+    <api id="N:A" extra="19">
+      <apidata name="n19" group="member" />
+      <topicdata group="api" />
+      <file name="N_A_1" />
+    </api>
+    <api id="R:Project" extra="20">
+      <apidata name="n20" group="member" />
+      <topicdata group="api" />
+      <file name="R_Project" />
+    </api>
+    <api id="Overload:A.B.Item" extra="21">
+      <apidata name="n21" group="member" />
+      <topicdata group="api" />
+      <file name="Overload_A_B_Item" />
+    </api>
+  </apis>
+</reflection>

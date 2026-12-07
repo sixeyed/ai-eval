@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="R:P" project="Proj" file="R:P">
+    <topic id="N:Fx" project="Proj_Namespaces" file="N:Fx">
+      <topic id="T:Fx.Base" project="Proj_Fx.Core" file="T:Fx.Base">
+        <topic id="M:Fx.Base.#ctor" project="Proj_Fx.Core" file="M:Fx.Base.#ctor" />
+        <topic id="Methods.T:Fx.Base" project="Proj_Fx.Core" file="Methods.T:Fx.Base">
+          <topic id="M:Fx.Base.Only(System.String)" project="Proj_Fx.Core" file="M:Fx.Base.Only" />
+          <topic id="Overload:Fx.Base.Run" project="Proj_Fx.Core" file="Overload:Fx.Base.Run">
+            <topic id="M:Fx.Base.Run" project="Proj_Fx.Core" file="M:Fx.Base.Run" />
+            <topic id="M:Fx.Base.Run(System.Int32)" project="Proj_Fx.Core" file="M:Fx.Base.Run_1" />
+          </topic>
+        </topic>
+      </topic>
+      <topic id="T:Fx.Color" project="Proj_Fx.Core" file="T:Fx.Color" />
+      <topic id="T:Fx.Derived" project="Proj_Fx.Plain" file="T:Fx.Derived">
+        <topic id="Methods.T:Fx.Derived" project="Proj_Fx.Plain" file="Methods.T:Fx.Derived">
+          <topic id="Overload:Fx.Derived.Run" project="Proj_Fx.Plain" file="Overload:Fx.Derived.Run">
+            <topic id="M:Fx.Derived.Run(System.String)" project="Proj_Fx.Plain" file="M:Fx.Derived.Run" />
+          </topic>
+        </topic>
+      </topic>
+      <topic id="T:Fx.Ext" project="Proj_Fx.Core" file="T:Fx.Ext">
+        <topic id="Methods.T:Fx.Ext" project="Proj_Fx.Core" file="Methods.T:Fx.Ext">
+          <topic id="M:Fx.Ext.Fit(Fx.Widget)" project="Proj_Fx.Core" file="M:Fx.Ext.Fit" />
+          <topic id="Overload:Fx.Ext.Scale" project="Proj_Fx.Core" file="Overload:Fx.Ext.Scale">
+            <topic id="M:Fx.Ext.Scale(Fx.Widget)" project="Proj_Fx.Core" file="M:Fx.Ext.Scale" />
+            <topic id="M:Fx.Ext.Scale(Fx.Widget,System.Int32)" project="Proj_Fx.Core" file="M:Fx.Ext.Scale_1" />
+          </topic>
+        </topic>
+      </topic>
+      <topic id="T:Fx.Handler" project="Proj_Fx.Core" file="T:Fx.Handler" />
+      <topic id="T:Fx.IShape" project="Proj_Fx.Extra" file="T:Fx.IShape">
+        <topic id="Properties.T:Fx.IShape" project="Proj_Fx.Extra" file="Properties.T:Fx.IShape">
+          <topic id="P:Fx.IShape.Name" project="Proj_Fx.Extra" file="P:Fx.IShape.Name" />
+        </topic>
+        <topic id="Methods.T:Fx.IShape" project="Proj_Fx.Extra" file="Methods.T:Fx.IShape">
+          <topic id="M:Fx.IShape.Area" project="Proj_Fx.Extra" file="M:Fx.IShape.Area" />
+        </topic>
+      </topic>
+      <topic id="T:Fx.Point" project="Proj_Fx.Plain" file="T:Fx.Point">
+        <topic id="M:Fx.Point.#ctor(System.Int32,System.Int32)" project="Proj_Fx.Plain" file="M:Fx.Point.#ctor" />
+        <topic id="Methods.T:Fx.Point" project="Proj_Fx.Plain" file="Methods.T:Fx.Point">
+          <topic id="M:Fx.Point.Equals(System.Object)" project="Proj_Fx.Plain" file="M:Fx.Point.Equals" />
+        </topic>
+        <topic id="Fields.T:Fx.Point" project="Proj_Fx.Plain" file="Fields.T:Fx.Point">
+          <topic id="F:Fx.Point.X" project="Proj_Fx.Plain" file="F:Fx.Point.X" />
+        </topic>
+      </topic>
+      <topic id="T:Fx.Widget" project="Proj_Fx.Core" file="T:Fx.Widget">
+        <topic id="Overload:Fx.Widget.#ctor" project="Proj_Fx.Core" file="Overload:Fx.Widget.#ctor">
+          <topic id="M:Fx.Widget.#ctor" project="Proj_Fx.Core" file="M:Fx.Widget.#ctor" />
+          <topic id="M:Fx.Widget.#ctor(System.Int32)" project="Proj_Fx.Core" file="M:Fx.Widget.#ctor_1" />
+        </topic>
+        <topic id="Properties.T:Fx.Widget" project="Proj_Fx.Core" file="Properties.T:Fx.Widget">
+          <topic id="Overload:Fx.Widget.Item" project="Proj_Fx.Core" file="Overload:Fx.Widget.Item">
+            <topic id="P:Fx.Widget.Item(System.Int32)" project="Proj_Fx.Core" file="P:Fx.Widget.Item" />
+            <topic id="P:Fx.Widget.Item(System.String)" project="Proj_Fx.Core" file="P:Fx.Widget.Item_1" />
+          </topic>
+          <topic id="P:Fx.Widget.Size" project="Proj_Fx.Core" file="P:Fx.Widget.Size" />
+        </topic>
+        <topic id="Methods.T:Fx.Widget" project="Proj_Fx.Core" file="Methods.T:Fx.Widget">
+          <topic id="Overload:Fx.Widget.Draw" project="Proj_Fx.Core" file="Overload:Fx.Widget.Draw">
+            <topic id="M:Fx.Widget.Draw" project="Proj_Fx.Core" file="M:Fx.Widget.Draw" />
+            <topic id="M:Fx.Widget.Draw(Fx.Color)" project="Proj_Fx.Core" file="M:Fx.Widget.Draw_2" />
+            <topic id="M:Fx.Widget.Draw(Fx.Point)" project="Proj_Fx.Core" file="M:Fx.Widget.Draw_1" />
+            <topic id="M:Fx.Widget.Draw(System.String,System.Int32)" project="Proj_Fx.Core" file="M:Fx.Widget.Draw_3" />
+          </topic>
+          <topic id="M:Fx.Widget.Generic``1(``0)" project="Proj_Fx.Core" file="M:Fx.Widget.Generic``1" />
+          <topic id="M:Fx.Widget.Single" project="Proj_Fx.Core" file="M:Fx.Widget.Single" />
+        </topic>
+        <topic id="Events.T:Fx.Widget" project="Proj_Fx.Core" file="Events.T:Fx.Widget">
+          <topic id="E:Fx.Widget.Changed" project="Proj_Fx.Core" file="E:Fx.Widget.Changed" />
+        </topic>
+        <topic id="Operators.T:Fx.Widget" project="Proj_Fx.Core" file="Operators.T:Fx.Widget">
+          <topic id="Overload:Fx.Widget.op_Addition" project="Proj_Fx.Core" file="Overload:Fx.Widget.op_Addition">
+            <topic id="M:Fx.Widget.op_Addition(Fx.Widget,Fx.Widget)" project="Proj_Fx.Core" file="M:Fx.Widget.op_Addition" />
+            <topic id="M:Fx.Widget.op_Addition(Fx.Widget,System.Int32)" project="Proj_Fx.Core" file="M:Fx.Widget.op_Addition_1" />
+          </topic>
+          <topic id="M:Fx.Widget.op_Equality(Fx.Widget,Fx.Widget)" project="Proj_Fx.Core" file="M:Fx.Widget.op_Equality" />
+        </topic>
+        <topic id="Fields.T:Fx.Widget" project="Proj_Fx.Core" file="Fields.T:Fx.Widget">
+          <topic id="F:Fx.Widget.count" project="Proj_Fx.Core" file="F:Fx.Widget.count" />
+          <topic id="F:Fx.Widget.limit" project="Proj_Fx.Core" file="F:Fx.Widget.limit" />
+        </topic>
+        <topic id="AttachedProperties.T:Fx.Widget" project="Proj_Fx.Core" file="AttachedProperties.T:Fx.Widget">
+          <topic id="P:Fx.Widget.Attached" project="Proj_Fx.Core" file="P:Fx.Widget.Attached" />
+        </topic>
+        <topic id="AttachedEvents.T:Fx.Widget" project="Proj_Fx.Core" file="AttachedEvents.T:Fx.Widget">
+          <topic id="E:Fx.Widget.AttachedEv" project="Proj_Fx.Core" file="E:Fx.Widget.AttachedEv" />
+        </topic>
+      </topic>
+    </topic>
+    <topic id="N:Fx.Empty" project="Proj_Namespaces" file="N:Fx.Empty" />
+  </topic>
+</topics>

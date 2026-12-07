@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="R:EiProj" project="" file="26ba4f4e-73c4-0bd8-533d-9237b6e4a626">
+    <topic id="N:Ei" project="_Namespaces" file="241cc32f-3a4a-8e32-4203-a13dbc866780">
+      <topic id="T:Ei.IFoo" project="Ei.Lib" file="7f36d279-52e4-5a6e-c688-1cbdfdd40489">
+        <topic id="Properties.T:Ei.IFoo" project="Ei.Lib" file="23c91183-4142-3590-1087-5cbaac32e903">
+          <topic id="P:Ei.IFoo.Name" project="Ei.Lib" file="22a74d1b-74c1-2d4e-cdef-2cd65991f6bf" />
+        </topic>
+        <topic id="Methods.T:Ei.IFoo" project="Ei.Lib" file="f01d5b35-aaca-2ab6-7365-fb724dc89fec">
+          <topic id="Overload:Ei.IFoo.Do" project="Ei.Lib" file="fcfd8bf3-0615-0811-ab11-ff5a77497835">
+            <topic id="M:Ei.IFoo.Do" project="Ei.Lib" file="826a27d5-b054-3813-4a0d-5e1b30844be3" />
+            <topic id="M:Ei.IFoo.Do(System.Int32)" project="Ei.Lib" file="9558b618-7932-ae4c-35ee-51efa9145931" />
+          </topic>
+          <topic id="M:Ei.IFoo.Legacy" project="Ei.Lib" file="fbc989e7-0494-829b-72e7-49f7760f47c6" />
+          <topic id="M:Ei.IFoo.Map``1(``0)" project="Ei.Lib" file="faedc334-aff6-5312-1049-ad21760e9b55" />
+        </topic>
+      </topic>
+      <topic id="T:Ei.Impl" project="Ei.Lib" file="6d8ecbfa-d05b-10f3-555d-08dd0b45f7d5">
+        <topic id="Properties.T:Ei.Impl" project="Ei.Lib" file="9093f9bd-a934-f6e1-39c1-044e1a6effaf">
+          <topic id="P:Ei.Impl.Ei#IFoo#Name" project="Ei.Lib" file="6b03289d-79f3-73e8-ed39-58c9b8fa8420" />
+        </topic>
+        <topic id="Methods.T:Ei.Impl" project="Ei.Lib" file="da41b9d2-4bee-4e38-e345-d07cc65e8b5a">
+          <topic id="M:Ei.Impl.Ei#IMissing#Go" project="Ei.Lib" file="50f3d1b4-b9fe-9006-8152-8d230a8efc50" />
+          <topic id="Overload:Ei.Impl.Ei#IFoo#Do" project="Ei.Lib" file="26edd45d-2f7b-d185-b677-38d2a8921863">
+            <topic id="M:Ei.Impl.Ei#IFoo#Do" project="Ei.Lib" file="a1b563e8-5933-2d94-e648-cb236603056a" />
+            <topic id="M:Ei.Impl.Ei#IFoo#Do(System.Int32)" project="Ei.Lib" file="b22b7120-57af-e3e1-1bdb-dd9b05088db8" />
+          </topic>
+          <topic id="Overload:Ei.Impl.Do" project="Ei.Lib" file="2a5fd3fe-d61b-9623-0d59-fb4f35bb89a7">
+            <topic id="M:Ei.Impl.Do" project="Ei.Lib" file="37db2678-dbe2-1849-bbb1-006f9eacf854" />
+            <topic id="M:Ei.Impl.Do(System.String)" project="Ei.Lib" file="20af8354-6b69-4820-6313-90c8d4db493b" />
+          </topic>
+          <topic id="Overload:Ei.Impl.Ei#IFoo#Legacy" project="Ei.Lib" file="3097f8d2-d9f4-a0a6-138e-02275cee8bf0">
+            <topic id="M:Ei.Impl.Ei#IFoo#Legacy" project="Ei.Lib" file="94d01117-0b41-3f05-d5b4-54dff2f61a7b" />
+            <topic id="M:Ei.Impl.Ei#IFoo#Legacy(System.Int32)" project="Ei.Lib" file="ab617770-5898-c80c-81e4-ecd103647429" />
+          </topic>
+          <topic id="M:Ei.Impl.Ei#IOther#Do" project="Ei.Lib" file="505c4de9-f964-cfc8-8735-3ad9f5d96f52" />
+          <topic id="Overload:Ei.Impl.Ei#IFoo#Map" project="Ei.Lib" file="3665eee9-1ef6-330a-64e2-91e7d14f4570">
+            <topic id="M:Ei.Impl.Ei#IFoo#Map``1(``0)" project="Ei.Lib" file="4770b3ba-b06b-acf5-9ad6-008cc78b791f" />
+            <topic id="M:Ei.Impl.Ei#IFoo#Map``1(``0,System.Int32)" project="Ei.Lib" file="08f8a64c-d990-0862-c344-693da2c42a1d" />
+          </topic>
+        </topic>
+      </topic>
+      <topic id="T:Ei.IOther" project="Ei.Lib" file="5be376a1-fe5c-6717-0985-1767699569d9">
+        <topic id="Methods.T:Ei.IOther" project="Ei.Lib" file="1ea54095-1d02-ede9-c1b2-fb6418e5cbb0">
+          <topic id="M:Ei.IOther.Do" project="Ei.Lib" file="ef048f39-2786-de49-40a4-b59af76afe23" />
+        </topic>
+      </topic>
+      <topic id="T:Ei.Sub" project="Ei.Lib" file="a282799a-039b-e740-5c82-c5b6428d5ccf">
+        <topic id="Methods.T:Ei.Sub" project="Ei.Lib" file="da9f30ad-05ec-d53e-e30f-63c525c7ae5e">
+          <topic id="M:Ei.Sub.Extra" project="Ei.Lib" file="859549d6-dbd9-481c-67f5-39931c6d5a1a" />
+        </topic>
+      </topic>
+    </topic>
+  </topic>
+</topics>

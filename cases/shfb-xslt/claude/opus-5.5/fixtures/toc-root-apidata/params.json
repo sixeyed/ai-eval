@@ -1,0 +1,19 @@
+{
+  "description": "apidata/@group='root' wins over topicdata root; namespaces sorted by name; namespace group topic.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-3",
+    "TOC-9",
+    "TOC-11"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {
+        "CreateVSToc": {
+          "projectName": "Proj"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<reflection>
+  <assemblies>
+    <assembly name="A">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1"/>
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="T:b.Z">
+      <topicdata group="api"/>
+      <apidata name="Z" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_b.Z"/>
+    </api>
+    <api id="T:b.A">
+      <topicdata group="api"/>
+      <apidata name="A" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_b.A"/>
+    </api>
+    <api id="T:b.NoTopic">
+      <topicdata group="list"/>
+      <apidata name="NoTopic" group="type" subgroup="class"/>
+      <elements/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_T_b.NoTopic"/>
+    </api>
+    <api id="M:b.A.Go">
+      <topicdata group="api"/>
+      <apidata name="Go" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_b.A.Go"/>
+    </api>
+  </apis>
+</reflection>

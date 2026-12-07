@@ -1,0 +1,58 @@
+{
+  "description": "AddFilenames naming methods and de-duplication: repeated ids, suffix collisions, Overload: duplicates, invalid filename characters, case-only differences, non-ASCII, long ids.",
+  "start": "AddFilenames",
+  "rules": [
+    "AF-1",
+    "AF-2",
+    "AF-3",
+    "AF-4",
+    "AF-5",
+    "AF-6",
+    "AF-7",
+    "AF-8",
+    "AF-9",
+    "AF-10",
+    "AF-11",
+    "AF-13",
+    "RTM-2",
+    "RTM-3"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    },
+    {
+      "name": "membername",
+      "args": {
+        "AddFilenames": {
+          "namingMethod": "MemberName"
+        }
+      }
+    },
+    {
+      "name": "hashed",
+      "args": {
+        "AddFilenames": {
+          "namingMethod": "HashedMemberName"
+        }
+      }
+    },
+    {
+      "name": "lowerguid",
+      "args": {
+        "AddFilenames": {
+          "namingMethod": "guid"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "args": {
+        "AddFilenames": {
+          "namingMethod": ""
+        }
+      }
+    }
+  ]
+}

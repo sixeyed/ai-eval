@@ -1,0 +1,568 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<reflection xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:ddue="urn:ddue-extensions">
+  <assemblies>
+    <assembly name="Q.Lib">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1" />
+      <attributes>
+        <attribute>
+          <type api="T:System.Reflection.AssemblyFileVersionAttribute" ref="true" />
+          <argument>
+            <type api="T:System.String" ref="true" />
+            <value>1.0.0.1</value>
+          </argument>
+        </attribute>
+      </attributes>
+    </assembly>
+    <assembly name="Q.Lib">
+      <assemblydata version="1.5.0.0" culture="" key="0024" hash="SHA1" />
+    </assembly>
+    <assembly name="Q.Aptca">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1" />
+      <attributes>
+        <attribute>
+          <type api="T:System.Security.AllowPartiallyTrustedCallersAttribute" ref="true" />
+        </attribute>
+      </attributes>
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="N:Q">
+      <topicdata group="api" />
+      <topicdata group="preexisting" />
+      <apidata name="Q" group="namespace" />
+      <elements>
+        <element api="T:Q.T" />
+        <element api="T:Q.X" />
+        <element api="T:Q.Dual" />
+        <element api="T:Q.Odd" />
+        <element api="T:Q.E" />
+        <element api="T:Q.NoKids" />
+      </elements>
+      <file name="c28a2cc7-d3b3-97be-5d0e-a081ab9a4c4f" />
+    </api>
+    <api id="G:Q.Unknown">
+      <topicdata group="api" />
+      <apidata name="Unknown" group="weird" />
+      <memberdata visibility="public" />
+      <attributes>
+        <attribute>
+          <type api="T:Q.Attr" ref="true" />
+          <argument>
+            <value>text value</value>
+          </argument>
+        </attribute>
+      </attributes>
+      <file name="7d93f447-b346-fd99-e0c4-d643ef7ce7d7" />
+    </api>
+    <api id="T:Q.T">
+      <topicdata group="api" allMembersTopicId="AllMembers.T:Q.T" />
+      <apidata name="T" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="5c5dd25c-5ed2-4eaa-d2da-fd69f276f9b4" />
+    </api>
+    <api id="AllMembers.T:Q.T">
+      <topicdata name="T" group="list" subgroup="members" typeTopicId="T:Q.T" />
+      <apidata name="T" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Q.T.Q#IX#Go(">
+          <element api="M:Q.T.Q#IX#Go(" />
+          <element api="M:Q.T.Q#IX#Go(System.Int32)" />
+        </element>
+        <element api="M:Q.T.Z" />
+        <element api="M:Q.T.Odd" />
+        <element api="M:Q.T.Aptca" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" />
+      </containers>
+      <file name="a7af868a-f706-1d24-0ee1-9db4620efdf6" />
+    </api>
+    <api id="Methods.T:Q.T">
+      <topicdata name="T" group="list" subgroup="Methods" typeTopicId="T:Q.T" />
+      <apidata name="T" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Q.T.Q#IX#Go(">
+          <element api="M:Q.T.Q#IX#Go(" />
+          <element api="M:Q.T.Q#IX#Go(System.Int32)" />
+        </element>
+        <element api="M:Q.T.Z" />
+        <element api="M:Q.T.Odd" />
+        <element api="M:Q.T.Aptca" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" />
+      </containers>
+      <file name="9d6e3863-6d70-16fe-33ab-75b702e6e198" />
+    </api>
+    <api id="Overload:Q.T.Q#IX#Go(">
+      <topicdata name="Go" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="AllMembers.T:Q.T" />
+      <apidata name="Go" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Q.T.Q#IX#Go(" />
+        <element api="M:Q.T.Q#IX#Go(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="0cc737fb-2d08-b2ed-ffdb-be987e5656c5" />
+    </api>
+    <api id="M:Q.T.Nameless">
+      <topicdata group="api" />
+      <apidata group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="eb5ff0d5-4c2f-8d34-b83a-19e9b07ac4e2" />
+    </api>
+    <api id="M:Q.T.Nameless(System.Int32)">
+      <topicdata group="api" />
+      <apidata group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="26f291fc-716b-bb9c-9b00-9d52ecffb730" />
+    </api>
+    <api id="M:Q.T.Q#IX#Go(">
+      <topicdata group="api" eiiName=".Go" />
+      <apidata name="Go" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Q.T.Q#IX#Go(" />
+      <proceduredata virtual="true" eii="true" />
+      <implements>
+        <member api="M:Q.IX.Go">
+          <type api="T:Q.IX" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="23b90501-c81a-8caa-99a1-1f033e8436c4" />
+    </api>
+    <api id="M:Q.T.Q#IX#Go(System.Int32)">
+      <topicdata group="api" eiiName=".Go" />
+      <apidata name="Go" group="member" subgroup="method" />
+      <memberdata visibility="private" overload="Overload:Q.T.Q#IX#Go" />
+      <proceduredata virtual="true" eii="true" />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <implements>
+        <member api="M:Q.IX.Go">
+          <type api="T:Q.IX" ref="true" />
+        </member>
+      </implements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="063c2cc4-8763-e342-0708-e27b806a4b79" />
+    </api>
+    <api id="M:Q.T.Z">
+      <topicdata group="api" />
+      <apidata name="Z" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="e8403f55-c427-97b3-79f2-026b8e9bbc84" />
+    </api>
+    <api id="M:Q.T.Z(System.Int32)">
+      <topicdata group="api" eiiName=".Z" />
+      <apidata name="Z" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata virtual="false" />
+      <proceduredata eii="true" />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="99d107b8-ee3c-af23-e89e-3f9c347c261d" />
+    </api>
+    <api id="M:Q.T.Odd">
+      <topicdata group="api" />
+      <apidata name="Odd" group="member" subgroup="method" />
+      <memberdata visibility="public">
+        <child />
+      </memberdata>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <library assembly="Q.Missing" module="Q.Missing">
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="55b585f9-9822-9ee2-603b-d5eb38c1d763" />
+    </api>
+    <api id="M:Q.T.Aptca">
+      <topicdata group="api" />
+      <apidata name="Aptca" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Aptca" module="Q.Aptca" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.T" ref="true" />
+      </containers>
+      <file name="89149f00-3474-15b4-8177-fa054cbda86b" />
+    </api>
+    <api id="T:Q.X">
+      <topicdata group="api" allMembersTopicId="AllMembers.T:Q.X" />
+      <apidata name="X" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Object" ref="true" />
+        </ancestors>
+      </family>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="02bdfc22-5749-6c20-4956-6c00cd464b57" />
+    </api>
+    <api id="AllMembers.T:Q.X">
+      <topicdata name="X" group="list" subgroup="members" typeTopicId="T:Q.X" />
+      <apidata name="X" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Q.X.X">
+          <element api="M:Q.X.X" />
+          <element api="M:Q.X.X(System.Int32)" />
+        </element>
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.X" />
+      </containers>
+      <file name="04eed246-40c0-3d78-9d0d-8e641f2b4203" />
+    </api>
+    <api id="Methods.T:Q.X">
+      <topicdata name="X" group="list" subgroup="Methods" typeTopicId="T:Q.X" />
+      <apidata name="X" group="type" subgroup="class" />
+      <typedata visibility="public" serializable="false" />
+      <elements>
+        <element api="Overload:Q.X.X">
+          <element api="M:Q.X.X" />
+          <element api="M:Q.X.X(System.Int32)" />
+        </element>
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.X" />
+      </containers>
+      <file name="1f882d79-ad55-0ce7-cd0e-ee437af6f1b7" />
+    </api>
+    <api id="Overload:Q.X.X">
+      <topicdata name="X" group="list" subgroup="overload" memberSubgroup="method" pseudo="true" allMembersTopicId="AllMembers.T:Q.X" />
+      <apidata name="X" group="member" subgroup="method" />
+      <elements>
+        <element api="M:Q.X.X" />
+        <element api="M:Q.X.X(System.Int32)" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.X" ref="true" />
+      </containers>
+      <file name="21fc72d6-b5c1-3b8d-cb7c-d3bab18830ad" />
+    </api>
+    <api id="M:Q.X.X">
+      <topicdata group="api" />
+      <apidata name="X" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Q.X.X" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.X" ref="true" />
+      </containers>
+      <file name="5d29ce20-fa0b-26ff-9c62-d9fc0b88d4b3" />
+    </api>
+    <api id="M:Q.X.X(System.Int32)">
+      <topicdata group="api" />
+      <apidata name="X" group="member" subgroup="method" />
+      <memberdata visibility="public" overload="Overload:Q.X.X" />
+      <proceduredata />
+      <parameters>
+        <parameter name="n">
+          <type api="T:System.Int32" ref="true" />
+        </parameter>
+      </parameters>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.X" ref="true" />
+      </containers>
+      <file name="aff773ea-4ade-db38-6f7f-9d6f503fc2dc" />
+    </api>
+    <api id="T:Q.Dual">
+      <topicdata group="api" allMembersTopicId="AllMembers.T:Q.Dual" />
+      <apidata name="Dual" group="member" subgroup="class" />
+      <apidata name="Dual" group="type" subgroup="class" />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="7aa7dcdf-d3cf-4481-c6d9-6d278c09d2d2" />
+    </api>
+    <api id="AllMembers.T:Q.Dual">
+      <topicdata name="Dual" group="list" subgroup="members" typeTopicId="T:Q.Dual" />
+      <apidata name="Dual" group="member" subgroup="class" />
+      <apidata name="Dual" group="type" subgroup="class" />
+      <elements>
+        <element api="M:Q.Dual.Go" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.Dual" />
+      </containers>
+      <file name="c8b8bd09-0dc7-bec6-5292-48914a5c595f" />
+    </api>
+    <api id="Methods.T:Q.Dual">
+      <topicdata name="Dual" group="list" subgroup="Methods" typeTopicId="T:Q.Dual" />
+      <apidata name="Dual" group="member" subgroup="class" />
+      <apidata name="Dual" group="type" subgroup="class" />
+      <elements>
+        <element api="M:Q.Dual.Go" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.Dual" />
+      </containers>
+      <file name="553be57f-b525-6a3a-777c-3c6da81a4481" />
+    </api>
+    <api id="M:Q.Dual.Go">
+      <topicdata group="api" />
+      <apidata name="Go" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.Dual" ref="true" />
+      </containers>
+      <file name="7effceeb-a185-2ade-2683-99d1b46dfe5a" />
+    </api>
+    <api id="T:Q.Odd">
+      <topicdata group="api" allMembersTopicId="AllMembers.T:Q.Odd" />
+      <apidata name="Odd" group="type" subgroup="class" />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="50ba93db-c213-5574-b20a-18f9941b2d1a" />
+    </api>
+    <api id="AllMembers.T:Q.Odd">
+      <topicdata name="Odd" group="list" subgroup="members" typeTopicId="T:Q.Odd" />
+      <apidata name="Odd" group="type" subgroup="class" />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.Odd" />
+      </containers>
+      <file name="a9c451a9-5e80-2feb-b737-22a0a8a925a4" />
+    </api>
+    <api id="T:Q.NoKids">
+      <topicdata group="api" />
+      <apidata name="NoKids" group="type" subgroup="class" />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="57d5586a-cf30-3775-7e9b-4294fdc17d70" />
+    </api>
+    <api id="T:Q.E">
+      <topicdata group="api" />
+      <apidata name="E" group="type" subgroup="enumeration" />
+      <typedata visibility="public" serializable="false" />
+      <family>
+        <ancestors>
+          <type api="T:System.Enum" ref="true" />
+        </ancestors>
+        <descendents derivedTypes="DerivedTypes.T:Q.E">
+          <type api="DerivedTypes.T:Q.E" ref="true" />
+        </descendents>
+      </family>
+      <elements>
+        <element api="F:Q.E.One" />
+      </elements>
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="01d50327-6428-b174-aeff-dbd115ec70b8" />
+    </api>
+    <api id="F:Q.E.One">
+      <topicdata group="api" notopic="" />
+      <apidata name="One" group="member" subgroup="field" />
+      <memberdata visibility="public" />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+        <type api="T:Q.E" ref="true" />
+      </containers>
+      <file name="aca6c590-ad26-bfad-7aa9-f3eff80f6c79" />
+    </api>
+    <api id="M:Q.Orphan">
+      <topicdata group="api" />
+      <apidata name="Orphan" group="member" subgroup="method" />
+      <memberdata visibility="public" />
+      <proceduredata />
+      <containers>
+        <library assembly="Q.Lib" module="Q.Lib" kind="DynamicallyLinkedLibrary">
+          <assemblydata version="1.0.0.0 (1.0.0.1)" />
+          <assemblydata version="1.5.0.0" />
+          <noAptca />
+        </library>
+        <namespace api="N:Q" />
+      </containers>
+      <file name="15f82061-2f25-d74e-b904-7517e88eb562" />
+    </api>
+    <api id="R: P ">
+      <topicdata group="root" />
+      <elements>
+        <element api="N:Q" />
+      </elements>
+      <file name="4afe2495-dc72-a948-348d-5b4f663359eb" />
+    </api>
+  </apis>
+</reflection>

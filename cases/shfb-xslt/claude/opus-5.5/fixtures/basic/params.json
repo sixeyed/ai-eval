@@ -1,0 +1,160 @@
+{
+  "description": "Everyday shapes: overloads, inheritance, operators, attached members, extension methods, list topics, enum/interface/struct/delegate, assembly version data.",
+  "start": "ApplyVSDocModel",
+  "rules": [
+    "AVD-1",
+    "AVD-2",
+    "AVD-3",
+    "AVD-4",
+    "UAN-1",
+    "UAN-2",
+    "UAN-4",
+    "UAN-5",
+    "UAN-6",
+    "UAN-8",
+    "ALD-1",
+    "ALD-2",
+    "ALD-3",
+    "ALD-4",
+    "ALD-5",
+    "ALD-6",
+    "TT-1",
+    "TT-2",
+    "TT-3",
+    "TT-4",
+    "TT-5",
+    "TT-6",
+    "TT-7",
+    "TT-8",
+    "TT-9",
+    "TT-10",
+    "TT-11",
+    "TT-12",
+    "TT-13",
+    "AML-1",
+    "AML-2",
+    "AML-3",
+    "AML-4",
+    "AML-5",
+    "MLE-1",
+    "MLE-3",
+    "MLE-4",
+    "MLE-5",
+    "MLE-6",
+    "MLE-7",
+    "OT-1",
+    "OT-2",
+    "OT-3",
+    "OT-4",
+    "OT-5",
+    "OT-6",
+    "GSS-1",
+    "GSS-2",
+    "GSS-3",
+    "GSS-4",
+    "GSS-5",
+    "GSS-6",
+    "GSS-14",
+    "GSS-15",
+    "GSS-16",
+    "RTM-1",
+    "RTM-2",
+    "RTM-3",
+    "AF-1",
+    "AF-2",
+    "AF-4",
+    "AF-5",
+    "AF-6",
+    "AF-7",
+    "AF-8",
+    "AF-9",
+    "AF-10",
+    "AF-13",
+    "TOC-1",
+    "TOC-2",
+    "TOC-6",
+    "TOC-12",
+    "TOC-13",
+    "TOC-14",
+    "TOC-15",
+    "TOC-16",
+    "TOC-17",
+    "TOC-18",
+    "TOC-19",
+    "TOC-20",
+    "TOC-21",
+    "TOC-22",
+    "TOC-26",
+    "ENG-1",
+    "ENG-2",
+    "ENG-5",
+    "ENG-6"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {
+        "ApplyVSDocModel": {
+          "IncludeAllMembersTopic": "false",
+          "project": ""
+        },
+        "AddFilenames": {
+          "namingMethod": "Guid"
+        }
+      }
+    },
+    {
+      "name": "allmembers",
+      "args": {
+        "ApplyVSDocModel": {
+          "IncludeAllMembersTopic": "true",
+          "project": "MyProj",
+          "derivedTypesLimit": "1"
+        },
+        "AddFilenames": {
+          "namingMethod": "MemberName"
+        },
+        "CreateVSToc": {
+          "projectName": "MyProj"
+        }
+      }
+    },
+    {
+      "name": "capitalfalse",
+      "args": {
+        "ApplyVSDocModel": {
+          "IncludeAllMembersTopic": "False",
+          "project": "   ",
+          "derivedTypesLimit": "abc"
+        },
+        "AddFilenames": {
+          "namingMethod": "HashedMemberName"
+        },
+        "CreateVSToc": {
+          "projectName": "",
+          "maxProjectNameLength": "10"
+        }
+      }
+    },
+    {
+      "name": "noargs",
+      "args": {}
+    },
+    {
+      "name": "derived2",
+      "args": {
+        "ApplyVSDocModel": {
+          "derivedTypesLimit": "2",
+          "project": "P"
+        },
+        "AddFilenames": {
+          "namingMethod": "guid"
+        },
+        "CreateVSToc": {
+          "projectName": "Proj",
+          "maxProjectNameLength": "abc"
+        }
+      }
+    }
+  ]
+}

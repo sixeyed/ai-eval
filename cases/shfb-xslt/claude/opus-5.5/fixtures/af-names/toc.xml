@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<topics>
+  <topic id="E:A.B.With Space&lt;T&gt;*?|" project="" file="92e1ffd2-37a6-cc49-187a-b75ccedbed6c" />
+  <topic id="M:A.B.Broken(" project="" file="3d84b664-4d18-7998-cd9a-d3f9fd266c7a" />
+  <topic id="M:A.B.C" project="" file="78763605-b5f3-c5e2-d451-247b45c0b477" />
+  <topic id="M:A.B.C_1" project="" file="11279a7c-00c1-111c-ba74-a0a573e6f5e7" />
+  <topic id="M:A.B.C(System.Int32)" project="" file="a19c218e-3bb2-d725-71c5-d731731e8933" />
+  <topic id="M:A.B.C(System.String)" project="" file="c604b211-3ddd-b1e2-a74f-dc99132003f7" />
+  <topic id="M:A.B.Op``1(``0)" project="" file="d1585b3d-5d45-9360-87ce-4865a3c98918" />
+  <topic id="M:A.B.X#Y" project="" file="7f389e95-68d3-8b16-9a48-059b995ee45f" />
+  <topic id="N:A" project="" file="578cfc38-1ad9-251f-f578-b3506bbb3b5c" />
+  <topic id="N:A" project="" file="578cfc38-1ad9-251f-f578-b3506bbb3b5c" />
+  <topic id="Overload:A.B.C" project="" file="8a267369-369c-596a-a29f-976258552dfb" />
+  <topic id="Overload:A.B.C" project="" file="8a267369-369c-596a-a29f-976258552dfb" />
+  <topic id="Overload:A.B.Item" project="" file="8bbb868d-9d81-d8dd-907b-dcadc8d4bb76" />
+  <topic id="P:A.B.Item(System.Int32)" project="" file="7e60071e-ba43-3569-129f-2b286d810569" />
+  <topic id="P:A.B.Item(System.String)" project="" file="b928e4c5-47e1-b177-1887-5c2b316f52ad" />
+  <topic id="R:Project" project="" file="d4648875-d41a-783b-d5f4-638df39ee413" />
+  <topic id="T:A.b" project="" file="9275259a-4413-b38d-ed56-dd60242d9d30" />
+  <topic id="T:A.B" project="" file="2e31147f-6d6e-16ff-a32c-24d2afa9e90b" />
+  <topic id="T:A.B" project="" file="2e31147f-6d6e-16ff-a32c-24d2afa9e90b" />
+  <topic id="T:A.B`1" project="" file="7230896b-7af2-0849-2412-053ff7a3c59a" />
+  <topic id="T:A.Ünïcode" project="" file="4046cefb-8e9f-521a-68bf-c467bbdf6bb6" />
+  <topic id="T:Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Very.Long.Namespace.Type" project="" file="ddbd7212-7f0c-273b-f3bc-639a357ce52b" />
+</topics>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<reflection>
+  <assemblies>
+    <assembly name="A">
+      <assemblydata version="1.0.0.0" culture="" key="0024" hash="SHA1"/>
+    </assembly>
+  </assemblies>
+  <apis>
+    <api id="M:b.Z">
+      <topicdata group="api"/>
+      <apidata name="Z" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_b.Z"/>
+    </api>
+    <api id="M:b.A">
+      <topicdata group="api"/>
+      <apidata name="A" group="member" subgroup="method"/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_M_b.A"/>
+    </api>
+    <api id="X:b.Other">
+      <topicdata group="api"/>
+      <apidata name="Other" group="other"/>
+      <containers>
+        <library assembly="Lib">
+          <assemblydata version="1"/>
+        </library>
+        <namespace api="N:x"/>
+      </containers>
+      <file name="f_X_b.Other"/>
+    </api>
+  </apis>
+</reflection>

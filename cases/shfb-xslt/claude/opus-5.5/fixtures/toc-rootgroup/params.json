@@ -1,0 +1,19 @@
+{
+  "description": "topicdata/@group='rootGroup': no root topic, namespace groups sorted by name.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-5",
+    "TOC-10",
+    "TOC-11"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {
+        "CreateVSToc": {
+          "projectName": "X"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "topicdata/@group='root' (as ApplyVSDocModel's project topic emits it), two roots in document order.",
+  "start": "CreateVSToc",
+  "rules": [
+    "TOC-4",
+    "TOC-9"
+  ],
+  "cases": [
+    {
+      "name": "default",
+      "args": {}
+    }
+  ]
+}
