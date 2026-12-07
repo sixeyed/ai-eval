@@ -47,6 +47,7 @@ Gap that applies to every rule: the expected outputs come from `XslCompiledTrans
 | AF-11 | 85–86 | When idx ≠ 0, write `    Unique name {newName} generated for {id}` to stdout. |
 | AF-12 | 22, 88 | The set of names is **static**: it persists for the life of the process across transform calls. In `XslTransform.exe` that means one run. In the port, the state is per transform invocation. |
 | AF-13 | 104 | Names are generated in api doc order, which decides which duplicate gets which suffix. |
+| AF-14 | 2–6 | There is no `exclude-result-prefixes`, so the literal result elements carry the stylesheet's namespace nodes, and the output root declares `xmlns:msxsl="urn:schemas-microsoft-com:xslt"` and `xmlns:ddue="urn:ddue-extensions"`. They are significant under C14N. **quirk** (found by the oracle) |
 
 ## CreateVSToc.xsl (TOC)
 
@@ -88,6 +89,7 @@ Gap that applies to every rule: the expected outputs come from `XslCompiledTrans
 | AVD-1 | 19–28 | Output `<reflection>` (root attributes **not** copied) containing a verbatim copy of `/reflection/assemblies`, then `<apis>`. |
 | AVD-2 | 30–37 | Each api child of `<apis>` is processed in doc order. The project topic comes after all apis. |
 | AVD-3 | 33, 1127–1136 | When `normalize-space(project)` is non-empty, the output gets `<api id="R:{project}">`, built from the raw project value, `<topicdata group="root"/>`, and `<elements>` with an `<element api>` per `apidata/@group='namespace'` api in doc order. |
+| AVD-5 | 2–4 | `exclude-result-prefixes="ms"` excludes the namespace URI, and `msxsl` is bound to the same URI, so the output has no namespace declarations. (found by the oracle) |
 | AVD-4 | 41–47, 287 | Dispatch: type apis use the type template; every other api, member or namespace or unknown, uses `updateApiNode`. |
 
 ### updateApiNode (UAN)

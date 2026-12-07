@@ -16,4 +16,16 @@ public static class Transforms
         ArgumentNullException.ThrowIfNull(output);
         global::Sandcastle.ProductionTransforms.ReflectionToManifest.ReflectionToManifestTransform.Run(input, output);
     }
+
+    /// <summary>AddFilenames.xsl: adds a <c>&lt;file name="..."/&gt;</c> to every api.</summary>
+    /// <param name="input">The reflection data (normally reflection.nofilenames).</param>
+    /// <param name="output">Receives reflection.xml. Left open.</param>
+    /// <param name="options">The naming method and log.</param>
+    public static void AddFilenames(ReflectionSource input, Stream output, AddFilenamesOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(options);
+        global::Sandcastle.ProductionTransforms.AddFilenames.AddFilenamesTransform.Run(input, output, options);
+    }
 }
