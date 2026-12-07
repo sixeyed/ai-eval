@@ -40,4 +40,17 @@ public static class Transforms
         ArgumentNullException.ThrowIfNull(options);
         global::Sandcastle.ProductionTransforms.CreateVSToc.CreateVSTocTransform.Run(input, output, options);
     }
+
+    /// <summary>ApplyVSDocModel.xsl: applies the document model (overload, member list, derived type and all
+    /// members topics) to raw reflection data.</summary>
+    /// <param name="input">The raw reflection data (normally reflection.org). It is read twice.</param>
+    /// <param name="output">Receives the transformed data (reflection.ungrouped or reflection.xml). Left open.</param>
+    /// <param name="options">The project name, all members topic and derived types settings.</param>
+    public static void ApplyVSDocModel(ReflectionSource input, Stream output, ApplyVSDocModelOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(options);
+        global::Sandcastle.ProductionTransforms.ApplyVSDocModel.ApplyVSDocModelTransform.Run(input, output, options);
+    }
 }

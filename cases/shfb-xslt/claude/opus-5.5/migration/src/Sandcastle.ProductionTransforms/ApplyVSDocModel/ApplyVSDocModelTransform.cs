@@ -1,0 +1,322 @@
+using System.Xml;
+using System.Xml.Linq;
+using Sandcastle.ProductionTransforms.IO;
+using Sandcastle.ProductionTransforms.Xslt;
+
+namespace Sandcastle.ProductionTransforms.ApplyVSDocModel;
+
+/// <summary>
+/// Port of ApplyVSDocModel.xsl.
+/// <list type="number">
+/// <item>Pass 1 (<see cref="ApiIndex"/>) indexes every api, in place of <c>xsl:key</c>.</item>
+/// <item>Pass 2 (this class) streams the input again. For each api it writes what the matching template
+/// writes: <see cref="UpdateApiNode"/> for namespaces and members, and <see cref="TypeTemplate"/> for types,
+/// which adds the list, derived-types and overload topics after the type.</item>
+/// </list>
+/// The current api is a materialised <see cref="XElement"/>. Other apis are reached only through the index.
+/// </summary>
+internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
+{
+    private readonly ApiIndex index;
+    private readonly ApplyVSDocModelOptions options;
+    private readonly XmlWriter writer;
+    private int ordinal;
+
+    private ApplyVSDocModelTransform(ApiIndex index, ApplyVSDocModelOptions options, XmlWriter writer)
+    {
+        this.index = index;
+        this.options = options;
+        this.writer = writer;
+    }
+
+    public static void Run(ReflectionSource input, Stream output, ApplyVSDocModelOptions options)
+    {
+        var index = ApiIndex.Build(input);
+
+        using var writer = OutputWriter.Create(output);
+        var transform = new ApplyVSDocModelTransform(index, options, writer);
+
+        // <xsl:template match="/"><reflection> (AVD-1): root attributes aren't copied. AVD-5: no namespace declarations.
+        writer.WriteStartElement("reflection");
+
+        if(index.IsReflection)
+        {
+            // <xsl:apply-templates select="/reflection/assemblies"/> -> copy-of; all of them come before the apis
+            foreach(var assemblies in index.AssembliesElements)
+                assemblies.WriteTo(writer);
+
+            using var reader = input.OpenReader();
+            transform.Walk(reader);
+        }
+
+        writer.WriteEndElement();
+    }
+
+    /// <summary><c>&lt;xsl:template match="apis"&gt;</c> (AVD-2)</summary>
+    protected override void OnApisStart(int index) => writer.WriteStartElement("apis");
+
+    protected override void OnApisEnd(int apisIndex)
+    {
+        // AVD-3: the project topic, after this apis element's api nodes
+        if(XPath.NormalizeSpace(options.Project).Length != 0)
+            Write(new XElement("api", new XAttribute("id", "R:" + options.Project),
+                new XElement("topicdata", new XAttribute("group", "root")),
+                new XElement("elements", index.Apis.Where(a => a.Apidata.Any(d => d.Group == "namespace"))
+                    .Select(a => new XElement("element", new XAttribute("api", a.Id ?? String.Empty))))));
+
+        writer.WriteEndElement();
+    }
+
+    protected override void OnApi(XElement api)
+    {
+        var record = index.Apis[ordinal++];
+
+        // AVD-4: api[apidata/@group='type'] is declared after api[apidata/@group='member'] and api, so it wins
+        if(record.Apidata.Any(a => a.Group == "type"))
+            TypeTemplate(api, record);
+        else
+            Write(UpdateApiNode(api, record));
+    }
+
+    private void Write(XElement e) => e.WriteTo(writer);
+
+    /// <summary>updateApiNode (UAN-1 to UAN-10)</summary>
+    private XElement UpdateApiNode(XElement api, ApiRecord current)
+    {
+        var typeId = current.ContainingTypes;
+
+        // UAN-1
+        var result = new XElement("api", XmlCopy.Attributes(api).Select(a => new XAttribute(a)));
+        var topicdata = new XElement("topicdata", new XAttribute("group", "api"));
+
+        // UAN-2: enum members are marked notopic
+        if(index.Key(typeId).Any(t => t.HasSubgroup("enumeration")))
+            topicdata.SetAttributeValue("notopic", String.Empty);
+
+        // UAN-3: eiiName = interface name + '.' + member name
+        if(current.IsEii)
+            topicdata.SetAttributeValue("eiiName",
+                (index.Key(current.ImplementsTypes).SelectMany(r => r.Names).FirstOrDefault() ?? String.Empty) + "." + current.FirstName);
+
+        result.Add(topicdata);
+
+        foreach(var child in api.Elements())
+        {
+            switch(child.Name.LocalName)
+            {
+                case "containers":
+                    // UAN-4: libraries (with assembly data and noAptca), then namespaces, then types
+                    result.Add(new XElement("containers",
+                        child.Elements("library").Select(l => AddLibraryAssemblyData(l, addNoAptca: true)),
+                        child.Elements("namespace"),
+                        child.Elements("type")));
+                    break;
+
+                case "memberdata":
+                    // UAN-5 to UAN-8
+                    var memberdata = new XElement("memberdata", XmlCopy.Attributes(child).Select(a => new XAttribute(a)));
+
+                    if(OverloadAttribute(current) is { } overload)
+                        memberdata.SetAttributeValue("overload", overload);
+
+                    memberdata.Add(child.Elements());
+                    result.Add(memberdata);
+                    break;
+
+                default:
+                    result.Add(child);   // UAN-9
+                    break;
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>The <c>overload</c> attribute that updateApiNode adds to <c>memberdata</c>, or null.</summary>
+    private string? OverloadAttribute(ApiRecord current)
+    {
+        var typeId = current.ContainingTypes;
+
+        // UAN-6
+        if(current.HasSubgroup("field"))
+            return null;
+
+        // UAN-10: no containing type means no siblings, so the set is empty
+        var siblingApiInfo = Members(index.Key(typeId).SelectMany(t => t.ElementsNodes.SelectMany(n => n)));
+
+        if(current.IsEii)
+        {
+            // UAN-7
+            var overloadSet = EiiOverloadSet(siblingApiInfo, current);
+
+            if(GetSignatureSet(current, overloadSet, typeId).Count > 1)
+                return EiiOverloadId(First(typeId), RemoveParametersFromId(current), XPath.Substring(First(typeId), 3));
+        }
+        else
+        {
+            // UAN-8
+            var overloadSet = OverloadSet(siblingApiInfo, current, firstEiiOnly: false);
+
+            if(GetSignatureSet(current, overloadSet, typeId).Count > 1)
+                return OverloadId(First(typeId), current.FirstName, current.Subgroups, current.Subsubgroups);
+        }
+
+        return null;
+    }
+
+    /// <summary>addLibraryAssemblyData (ALD-1 to ALD-6)</summary>
+    private XElement AddLibraryAssemblyData(XElement library, bool addNoAptca)
+    {
+        const string InformationalVersion = "T:System.Reflection.AssemblyInformationalVersionAttribute",
+            FileVersion = "T:System.Reflection.AssemblyFileVersionAttribute",
+            Aptca = "T:System.Security.AllowPartiallyTrustedCallersAttribute";
+
+        static IEnumerable<string> AttributeValues(XElement assembly, string type) =>
+            assembly.Elements("attributes").Elements("attribute")
+                .Where(a => a.Elements("type").Any(t => (string?)t.Attribute("api") == type))
+                .Elements("argument").Elements("value").Select(v => v.Value);
+
+        string? name = (string?)library.Attribute("assembly");
+        var assemblies = index.Assemblies(name);
+        var result = new XElement("library", XmlCopy.Attributes(library).Select(a => new XAttribute(a)));
+
+        foreach(var assembly in assemblies)
+        {
+            string version = FirstAttribute(assembly.Elements("assemblydata"), "version");
+            string? informational = AttributeValues(assembly, InformationalVersion).Cast<string?>().FirstOrDefault();
+            string? file = AttributeValues(assembly, FileVersion).Cast<string?>().FirstOrDefault();
+
+            result.Add(new XElement("assemblydata", new XAttribute("version",
+                informational ?? (file != null ? version + " (" + file + ")" : version))));
+        }
+
+        bool hasAptca = assemblies.Any(a => a.Elements("attributes").Elements("attribute")
+            .Any(at => at.Elements("type").Any(t => (string?)t.Attribute("api") == Aptca)));
+
+        if(addNoAptca && !hasAptca)
+            result.Add(new XElement("noAptca"));
+
+        return result;
+    }
+
+    /// <summary>The type template <c>api[apidata/@group='type']</c> (TT-1 to TT-13)</summary>
+    private void TypeTemplate(XElement type, ApiRecord record)
+    {
+        string typeId = (string?)type.Attribute("id") ?? String.Empty;
+        bool isEnumeration = record.HasSubgroup("enumeration");
+
+        // TT-1
+        string allMembersTopicId = options.IncludeAllMembersTopic && type.Elements("elements").Elements().Any() &&
+            record.Apidata.Any(a => a.Subgroup != "enumeration") ? "AllMembers." + typeId : String.Empty;
+
+        // TT-2
+        string derivedTypesTopicId = XPath.GreaterThan(type.Elements("family").Elements("descendents").Elements().Count(),
+            options.DerivedTypesLimit) ? "DerivedTypes." + typeId : String.Empty;
+
+        Write(UpdateTypeApiNode(type, record, typeId, derivedTypesTopicId, allMembersTopicId));
+
+        // TT-10
+        if(isEnumeration)
+            return;
+
+        var apidata = type.Elements("apidata").ToList();
+        string name = FirstAttribute(apidata, "name");
+
+        // TT-11
+        if(derivedTypesTopicId.Length != 0)
+            Write(new XElement("api", new XAttribute("id", "DerivedTypes." + typeId),
+                new XElement("topicdata", new XAttribute("name", name), new XAttribute("group", "list"),
+                    new XAttribute("subgroup", "DerivedTypeList"), new XAttribute("typeTopicId", typeId),
+                    new XAttribute("allMembersTopicId", allMembersTopicId)),
+                apidata, type.Elements("typedata"), type.Elements("templates"),
+                new XElement("elements", type.Elements("family").Elements("descendents").Elements()
+                    .Select(d => new XElement("element", new XAttribute("api", (string?)d.Attribute("api") ?? String.Empty)))),
+                new XElement("containers",
+                    type.Elements("containers").Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
+                    type.Elements("containers").Elements("namespace"),
+                    type.Elements("containers").Elements("type"))));
+
+        // TT-12
+        if(allMembersTopicId.Length != 0)
+            Write(new XElement("api", new XAttribute("id", "AllMembers." + typeId),
+                new XElement("topicdata", new XAttribute("name", name), new XAttribute("group", "list"),
+                    new XAttribute("subgroup", "members"), new XAttribute("typeTopicId", typeId)),
+                apidata, type.Elements("typedata"), type.Elements("templates"),
+                record.ElementsNodes.Where(n => n.Any(e => e.IsElement)).Select(n => MemberListElements(Members(n), typeId)),
+                new XElement("containers",
+                    type.Elements("containers").Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
+                    type.Elements("containers").Elements("namespace"),
+                    new XElement("type", new XAttribute("api", typeId)))));
+
+        // TT-13 / AML-1: the method list includes extension methods but not operators
+        AddMemberlistApi(type, record, "method", "", "Methods",
+            n => n.Apidata.Any(a => a.Subgroup == "method" && a.Subsubgroup != "operator"));
+        AddMemberlistApi(type, record, "", "operator", "Operators");
+        AddMemberlistApi(type, record, "property", "", "Properties");
+        AddMemberlistApi(type, record, "event", "", "Events");
+        AddMemberlistApi(type, record, "field", "", "Fields");
+        AddMemberlistApi(type, record, "", "attachedProperty", "AttachedProperties");
+        AddMemberlistApi(type, record, "", "attachedEvent", "AttachedEvents");
+
+        OverloadTopics(type, record, allMembersTopicId);
+    }
+
+    /// <summary>UpdateTypeApiNode (TT-3 to TT-9)</summary>
+    private XElement UpdateTypeApiNode(XElement type, ApiRecord record, string typeId, string derivedTypesTopicId,
+      string allMembersTopicId)
+    {
+        var result = new XElement("api", XmlCopy.Attributes(type).Select(a => new XAttribute(a)));
+
+        // TT-3
+        var topicdata = new XElement("topicdata", new XAttribute("group", "api"));
+
+        if(XPath.NormalizeSpace(allMembersTopicId).Length != 0)
+            topicdata.SetAttributeValue("allMembersTopicId", allMembersTopicId);
+
+        result.Add(topicdata);
+
+        bool isEnumeration = record.HasSubgroup("enumeration");
+        int elementsIndex = 0;
+
+        foreach(var child in type.Elements())
+        {
+            switch(child.Name.LocalName)
+            {
+                case "elements":
+                    var entries = record.ElementsNodes[elementsIndex++];
+
+                    if(isEnumeration)
+                        result.Add(child);   // TT-4
+                    else if(XPath.NormalizeSpace(allMembersTopicId).Length == 0)
+                    {
+                        // TT-5. TT-6: dropped when there's an all members topic.
+                        if(entries.Any(e => e.IsElement))
+                            result.Add(MemberListElements(Members(entries), typeId));
+                    }
+                    break;
+
+                case "family" when derivedTypesTopicId.Length != 0:
+                    // TT-7
+                    result.Add(new XElement("family",
+                        child.Elements("ancestors"),
+                        new XElement("descendents", new XAttribute("derivedTypes", derivedTypesTopicId),
+                            new XElement("type", new XAttribute("api", derivedTypesTopicId), new XAttribute("ref", "true")))));
+                    break;
+
+                case "containers":
+                    // TT-8
+                    result.Add(new XElement("containers",
+                        child.Elements("library").Select(l => AddLibraryAssemblyData(l, false)),
+                        child.Elements("namespace"),
+                        child.Elements("type")));
+                    break;
+
+                default:
+                    result.Add(child);   // TT-9
+                    break;
+            }
+        }
+
+        return result;
+    }
+}
