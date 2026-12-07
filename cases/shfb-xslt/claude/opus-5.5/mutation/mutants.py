@@ -8,7 +8,7 @@ M = [
  ("GSS-13 ordinal compare", "ApplyVSDocModel/SignatureSets.cs", 'XPath.StringCompare(other.Version!, version!) == 1', 'string.CompareOrdinal(other.Version!, version!) > 0'),
  ("GSS-12 third group", "ApplyVSDocModel/SignatureSets.cs", 'if(context.VersionGroupCount > 2)', 'if(context.VersionGroupCount > 99)'),
  ("GSS-15 translate", "ApplyVSDocModel/SignatureSets.cs", 'XPath.Translate(name, ".", "#")', 'name'),
- ("MLE-4 any eii", "ApplyVSDocModel/MemberLists.cs", 'OverloadSet(members, member, firstEiiOnly: true)', 'OverloadSet(members, member, firstEiiOnly: false)'),
+ ("MLE-4 any eii", "ApplyVSDocModel/MemberLists.cs", 'OverloadSet(memberSet, member, firstEiiOnly: true)', 'OverloadSet(memberSet, member, firstEiiOnly: false)'),
  ("MLE-1 dedupe", "ApplyVSDocModel/MemberLists.cs", 'foreach(var member in members.Where(m => !(m is ElementEntry { RepeatsPrecedingSibling: true })))\n        {\n            if(member.IsEii)', 'foreach(var member in members)\n        {\n            if(member.IsEii)'),
  ("UAN-2 notopic", "ApplyVSDocModel/ApplyVSDocModelTransform.cs", 't.HasSubgroup("enumeration"))', 't.HasSubgroup("enumeration") && false)'),
  ("ALD-6 noAptca", "ApplyVSDocModel/ApplyVSDocModelTransform.cs", 'if(addNoAptca && !hasAptca)', 'if(addNoAptca)'),

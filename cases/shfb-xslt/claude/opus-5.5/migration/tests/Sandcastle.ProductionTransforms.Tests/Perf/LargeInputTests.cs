@@ -8,7 +8,7 @@ namespace Sandcastle.ProductionTransforms.Tests.Perf;
 /// <summary>
 /// Memory check: runs the full pipeline on a generated reflection.org. The default size is 25 MB so that
 /// <c>dotnet test</c> stays quick. Set <c>PT_PERF_MB=300</c> for the size the task names,
-/// <c>PT_PERF_STAGES=1</c> to report each stage, and <c>PT_PERF_KEEP=1</c> to keep the generated files.
+/// <c>PT_PERF_STAGES=1</c> to report each stage, <c>PT_PERF_BASE_MEMBERS=n</c> for n inherited members per type (default 200), and <c>PT_PERF_KEEP=1</c> to keep the generated files.
 /// </summary>
 [Trait("Category", "Perf")]
 public class LargeInputTests(ITestOutputHelper output)
@@ -22,7 +22,8 @@ public class LargeInputTests(ITestOutputHelper output)
         try
         {
             string input = Path.Combine(dir, "reflection.org");
-            var counts = LargeReflectionGenerator.Write(input, targetMb * 1024L * 1024L);
+            int baseMembers = int.TryParse(Environment.GetEnvironmentVariable("PT_PERF_BASE_MEMBERS"), out var bm) ? bm : 200;
+            var counts = LargeReflectionGenerator.Write(input, targetMb * 1024L * 1024L, baseMembers);
             long inputBytes = new FileInfo(input).Length;
 
             GC.Collect();
@@ -119,7 +120,10 @@ public class LargeInputTests(ITestOutputHelper output)
 /// overloaded methods, properties, fields and inherited members, each with containers and parameters.</summary>
 internal static class LargeReflectionGenerator
 {
-    public static (int Apis, int Types) Write(string path, long targetBytes)
+    /// <param name="baseMembers">Members (in overload pairs) declared by the first type of each namespace and
+    /// inherited by every other type in it, which lists them in its <c>elements</c>. Real reflection files have
+    /// types with hundreds of inherited members, which is the worst case for overload-set work.</param>
+    public static (int Apis, int Types) Write(string path, long targetBytes, int baseMembers = 0)
     {
         var settings = new XmlWriterSettings { Indent = true };
         using var stream = File.Create(path);
@@ -166,6 +170,13 @@ internal static class LargeReflectionGenerator
                     ($"M:{prefix}.#ctor(System.Int32)", ".ctor", "constructor", ["System.Int32"]),
                 };
 
+                if(t == 0)
+                    for(int b = 0; b < baseMembers / 2; b++)
+                    {
+                        members.Add(($"M:{prefix}.Base{b}", "Base" + b, "method", []));
+                        members.Add(($"M:{prefix}.Base{b}(System.String)", "Base" + b, "method", ["System.String"]));
+                    }
+
                 for(int m = 0; m < 12; m++)
                 {
                     members.Add(($"M:{prefix}.Do{m}", "Do" + m, "method", []));
@@ -189,6 +200,12 @@ internal static class LargeReflectionGenerator
                     Element(w, m.Id);
                 foreach(var i in inherited)
                     Element(w, i);
+                if(t != 0)
+                    for(int b = 0; b < baseMembers / 2; b++)
+                    {
+                        Element(w, $"M:{nsName}.C0.Base{b}");
+                        Element(w, $"M:{nsName}.C0.Base{b}(System.String)");
+                    }
                 w.WriteEndElement();
                 Containers(w, nsId, null);
                 w.WriteEndElement();

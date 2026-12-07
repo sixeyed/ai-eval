@@ -78,3 +78,13 @@ Conclusions:
 - With `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`, every test failed, because the en-US initializer threw. The env var overrides `InvariantGlobalization=false` in runtimeconfig (I'd assumed the opposite and checked). Changes:
   - The tests now fail with a message explaining the need for ICU.
   - The tool warns on stderr and continues. It still matches XslCompiledTransform on that machine, but not NLS-based .NET Framework ordering.
+
+## Review pass: inherited-member scaling
+
+- The original generator gave each type only 6 inherited members. Real types list hundreds. With `PT_PERF_BASE_MEMBERS=400`, the pipeline on 25 MB went from 4.8 s to 36.5 s, so the per-type work was quadratic.
+- The profile showed `WriteElementNode` (a LINQ scan of the type's `elements` for every candidate) at 72%. The overload-set scans of the whole member list for every member came next.
+- Fixes:
+  - `ListedElements`: an api → entries lookup, cached for the current containing types.
+  - `MemberSet`: an apidata-name index, so each overload set is filtered from the same-name candidates only. The full XPath test still applies, and document order is kept.
+- ApplyVSDocModel (Release): the 400-inherited input went from 25.7 s to 4.05 s, and the 100 MB flat input from 9.4 s to 5.8 s. Outputs are byte-identical before and after, and 22/22 mutants are still killed.
+- The perf test now defaults to 200 inherited members per type.

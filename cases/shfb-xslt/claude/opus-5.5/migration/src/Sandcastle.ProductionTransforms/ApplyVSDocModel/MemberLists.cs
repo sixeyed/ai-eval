@@ -38,19 +38,19 @@ internal sealed partial class ApplyVSDocModelTransform
     }
 
     /// <summary>The EII overload set (UAN-7, MLE-2, OT): EII members of the same interface, name and group.</summary>
-    private static List<Node> EiiOverloadSet(IEnumerable<Node> members, Node current)
+    private static List<Node> EiiOverloadSet(MemberSet members, Node current)
     {
         var same = SameNameAndGroupAs(current);
         var interfaces = current.ImplementsTypes;
-        return [.. members.Where(n => n.IsEii && n.ImplementsTypes.Any(t => Array.IndexOf(interfaces, t) >= 0) && same(n))];
+        return [.. members.SameNameCandidates(current).Where(n => n.IsEii && n.ImplementsTypes.Any(t => Array.IndexOf(interfaces, t) >= 0) && same(n))];
     }
 
     /// <summary>The non-EII overload set. memberListElements tests only the first <c>proceduredata/@eii</c>
     /// (<c>not(string(proceduredata/@eii)='true')</c>, MLE-4). The other templates test any of them.</summary>
-    private static List<Node> OverloadSet(IEnumerable<Node> members, Node current, bool firstEiiOnly)
+    private static List<Node> OverloadSet(MemberSet members, Node current, bool firstEiiOnly)
     {
         var same = SameNameAndGroupAs(current);
-        return [.. members.Where(n => !(firstEiiOnly ? n.FirstEiiIsTrue : n.IsEii) && same(n))];
+        return [.. members.SameNameCandidates(current).Where(n => !(firstEiiOnly ? n.FirstEiiIsTrue : n.IsEii) && same(n))];
     }
 
     /// <summary>memberListElements (MLE-1 to MLE-8)</summary>
@@ -58,12 +58,13 @@ internal sealed partial class ApplyVSDocModelTransform
     {
         var elements = new XElement("elements");
         string[] typeIds = [typeId];
+        var memberSet = new MemberSet(members);
 
         foreach(var member in members.Where(m => !(m is ElementEntry { RepeatsPrecedingSibling: true })))
         {
             if(member.IsEii)
             {
-                var overloadSet = EiiOverloadSet(members, member);
+                var overloadSet = EiiOverloadSet(memberSet, member);
 
                 if(overloadSet.Count == 0 || !overloadSet[0].IdOrApiEquals(member))
                     continue;
@@ -81,7 +82,7 @@ internal sealed partial class ApplyVSDocModelTransform
                 elements.Add(WriteElementNode(member, typeIds));
             else
             {
-                var overloadSet = OverloadSet(members, member, firstEiiOnly: true);
+                var overloadSet = OverloadSet(memberSet, member, firstEiiOnly: true);
 
                 if(overloadSet.Count == 0 || !overloadSet[0].IdOrApiEquals(member))
                     continue;   // MLE-8: no apidata/@name means an empty set and nothing is written
@@ -152,11 +153,12 @@ internal sealed partial class ApplyVSDocModelTransform
         var members = Members(record.ElementsNodes.SelectMany(n => n));
         string declaredPrefix = XPath.Substring(typeId, 2) + ".";
         string[] typeIds = [typeId];
+        var memberSet = new MemberSet(members);
 
         foreach(var member in members.Where(m => !(m is ElementEntry { RepeatsPrecedingSibling: true })))
         {
             bool eii = member.IsEii;
-            var overloadSet = eii ? EiiOverloadSet(members, member) : OverloadSet(members, member, firstEiiOnly: false);
+            var overloadSet = eii ? EiiOverloadSet(memberSet, member) : OverloadSet(memberSet, member, firstEiiOnly: false);
 
             // OT-4: declared members are those whose @id starts with the type's id
             var declaredMembers = overloadSet.Where(n => n.Id != null && XPath.StartsWith(XPath.Substring(n.Id, 2), declaredPrefix)).ToList();

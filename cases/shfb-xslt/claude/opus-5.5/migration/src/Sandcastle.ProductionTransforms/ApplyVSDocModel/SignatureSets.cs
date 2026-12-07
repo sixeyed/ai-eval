@@ -91,7 +91,7 @@ internal sealed partial class ApplyVSDocModelTransform
             if(nonPrimary.Count > 0)
                 element.SetAttributeValue("signatureset", String.Empty);
 
-            foreach(var source in index.Key(typeId).SelectMany(t => t.Elements).Where(e => e.Api == primaryMemberId))
+            foreach(var source in ListedElements(typeId, primaryMemberId))
                 foreach(var a in XmlCopy.Attributes(source.Element))
                     element.SetAttributeValue(a.Name, a.Value);
 
@@ -189,7 +189,34 @@ internal sealed partial class ApplyVSDocModelTransform
         if(node.Id == null)
             return [];
 
-        return [.. index.Key(typeId).SelectMany(t => t.Elements).Where(e => e.Api == node.Id).Select(e => e.Element)];
+        return [.. ListedElements(typeId, node.Id).Select(e => e.Element)];
+    }
+
+    private string[] listedTypeId = [];
+    private Dictionary<string, List<ElementEntry>>? listedByApi;
+
+    /// <summary><c>key('index', $typeId)/elements/element[@api=$api]</c>, in document order. It is a lookup
+    /// built once for the most recent containing types: a scan per call is quadratic in the size of a type,
+    /// and real types list hundreds of inherited members.</summary>
+    private IReadOnlyList<ElementEntry> ListedElements(IReadOnlyList<string> typeId, string api)
+    {
+        if(listedByApi == null || !listedTypeId.AsSpan().SequenceEqual([.. typeId]))
+        {
+            listedByApi = new Dictionary<string, List<ElementEntry>>(StringComparer.Ordinal);
+
+            foreach(var e in index.Key(typeId).SelectMany(t => t.Elements))
+                if(e.Api != null)
+                {
+                    if(!listedByApi.TryGetValue(e.Api, out var list))
+                        listedByApi[e.Api] = list = [];
+
+                    list.Add(e);
+                }
+
+            listedTypeId = [.. typeId];
+        }
+
+        return listedByApi.TryGetValue(api, out var found) ? found : [];
     }
 
     /// <summary>GetSignature (GSS-15)</summary>

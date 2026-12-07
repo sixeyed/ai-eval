@@ -165,15 +165,15 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
     }
 
     private string[]? siblingsTypeId;
-    private List<Node> siblings = [];
+    private MemberSet siblings = new([]);
 
     /// <summary><c>$siblingApiInfo</c>: the members listed by the containing types. The members of a type are
     /// usually next to each other in the file, so the last result is kept and reused.</summary>
-    private List<Node> SiblingApiInfo(string[] typeId)
+    private MemberSet SiblingApiInfo(string[] typeId)
     {
         if(siblingsTypeId == null || !siblingsTypeId.AsSpan().SequenceEqual(typeId))
         {
-            siblings = Members(index.Key(typeId).SelectMany(t => t.ElementsNodes.SelectMany(n => n)));
+            siblings = new MemberSet(Members(index.Key(typeId).SelectMany(t => t.ElementsNodes.SelectMany(n => n))));
             siblingsTypeId = typeId;
         }
 
