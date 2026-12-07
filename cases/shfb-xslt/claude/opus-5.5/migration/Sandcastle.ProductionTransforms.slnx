@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ProductionTransform/ProductionTransform.csproj" />
+    <Project Path="src/Sandcastle.ProductionTransforms/Sandcastle.ProductionTransforms.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Sandcastle.ProductionTransforms.Tests/Sandcastle.ProductionTransforms.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/XsltOracle/XsltOracle.csproj" />
+  </Folder>
+</Solution>
