@@ -1,0 +1,6 @@
+[submodule "cases/shfb-xslt/before"]
+	path = cases/shfb-xslt/before
+	url = https://github.com/EWSoftware/SHFB.git
+[submodule "cases/shfb-xslt/reference"]
+	path = cases/shfb-xslt/reference
+	url = https://github.com/EWSoftware/SHFB.git
