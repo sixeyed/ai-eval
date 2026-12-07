@@ -46,20 +46,27 @@ public static class Program
 
             return 0;
         }
-        catch(XmlException ex)
+        catch(StageFailedException ex)
         {
-            stderr.WriteLine($"The input file '{commandLine.Input}' is not well-formed. The error is: {ex.Message}");
+            stderr.WriteLine(ex.InnerException switch
+            {
+                XmlException xml => $"{ex.Stage}: the input file '{ex.Input}' is not well-formed. The error is: {xml.Message}",
+
+                // XslTransform printed this advice when the FIPS policy blocked MD5 for GUID file names
+                CryptographicException crypto => $"{ex.Stage}: the MD5 hashing algorithm could not be used to generate " +
+                    $"GUID topic filenames ({crypto.Message}). If the FIPS validated cryptographic algorithms policy is " +
+                    "enabled, change the project's Naming Method to Member Name or Hashed Member Name, which don't rely on MD5.",
+
+                IOException or UnauthorizedAccessException or InvalidDataException =>
+                    $"{ex.Stage}: an error occurred transforming '{ex.Input}'. The error message is: {ex.InnerException.Message}",
+
+                // Anything else is a bug in the port or unexpected input: say what and where, without a stack trace
+                var other => $"{ex.Stage}: an unexpected {other!.GetType().Name} occurred transforming '{ex.Input}': {other.Message}",
+            });
         }
-        catch(CryptographicException ex)
+        catch(Exception ex)
         {
-            // XslTransform printed this advice when the FIPS policy blocked MD5 for GUID file names
-            stderr.WriteLine("The MD5 hashing algorithm could not be used to generate GUID topic filenames " +
-                $"({ex.Message}). If the FIPS validated cryptographic algorithms policy is enabled, change the " +
-                "project's Naming Method to Member Name or Hashed Member Name, which don't rely on MD5.");
-        }
-        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException)
-        {
-            stderr.WriteLine($"An error occurred during the transformation. The error message is: {ex.Message}");
+            stderr.WriteLine($"An unexpected {ex.GetType().Name} occurred: {ex.Message}");
         }
 
         return 1;
@@ -70,8 +77,29 @@ public static class Program
     {
         var source = ReflectionSource.FromFile(input);
 
-        // Write to a temporary file and move it into place, so a failed run doesn't leave a partial output
+        // Write to a temporary file and move it into place, so a failed run leaves neither a partial output
+        // nor the temporary file
         string? temp = output == null ? null : output + ".tmp";
+
+        try
+        {
+            Transform(transform, source, temp, args, stdout);
+
+            if(temp != null)
+                File.Move(temp, output!, overwrite: true);
+        }
+        catch(Exception ex)
+        {
+            if(temp != null)
+                File.Delete(temp);
+
+            throw new StageFailedException(transform, input, ex);
+        }
+    }
+
+    private static void Transform(string transform, ReflectionSource source, string? temp,
+      IReadOnlyDictionary<string, string> args, TextWriter stdout)
+    {
         using(var stream = temp == null ? Console.OpenStandardOutput() : File.Create(temp))
         {
             switch(transform)
@@ -94,9 +122,6 @@ public static class Program
                     break;
             }
         }
-
-        if(temp != null)
-            File.Move(temp, output!, overwrite: true);
     }
 
     /// <summary>
@@ -127,4 +152,12 @@ public static class Program
         stdout.WriteLine("Creating the table of contents: CreateVSToc");
         RunSingle("CreateVSToc", reflection, Path.Combine(dir, "toc.xml"), args, stdout);
     }
+}
+
+/// <summary>A stage failed: carries which stage and which input file, for the error message.</summary>
+internal sealed class StageFailedException(string stage, string input, Exception inner) : Exception(inner.Message, inner)
+{
+    public string Stage { get; } = stage;
+
+    public string Input { get; } = input;
 }

@@ -319,6 +319,9 @@ internal sealed class IndexContext
 /// </summary>
 internal sealed class ApiIndex : ReflectionWalker
 {
+    /// <summary>This stage copies source nodes (see <see cref="ReflectionWalker"/>).</summary>
+    protected override bool RejectNamespaceDeclarations => true;
+
     private readonly List<ApiRecord> apis = [];
     private readonly IdLookup<ApiRecord> byId = new();
     private readonly Dictionary<string, List<XElement>> assembliesByName = new(StringComparer.Ordinal);

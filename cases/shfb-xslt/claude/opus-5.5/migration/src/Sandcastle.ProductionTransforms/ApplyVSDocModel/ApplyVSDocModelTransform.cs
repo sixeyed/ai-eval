@@ -17,6 +17,9 @@ namespace Sandcastle.ProductionTransforms.ApplyVSDocModel;
 /// </summary>
 internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
 {
+    /// <summary>This stage copies source nodes (see <see cref="ReflectionWalker"/>).</summary>
+    protected override bool RejectNamespaceDeclarations => true;
+
     private readonly ApiIndex index;
     private readonly ApplyVSDocModelOptions options;
     private readonly XmlWriter writer;
@@ -69,7 +72,12 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
 
     protected override void OnApi(XElement api)
     {
-        var record = index.Apis[ordinal++];
+        // Pass 2 must read the same document as pass 1 (a file changed in between, or a stream factory that
+        // doesn't return the same content, would pair apis with the wrong index records)
+        var record = ordinal < index.Apis.Count ? index.Apis[ordinal++] : null;
+
+        if(record == null || record.Id != (string?)api.Attribute("id"))
+            throw new InvalidDataException("The input changed between the two passes of ApplyVSDocModel.");
 
         // AVD-4: api[apidata/@group='type'] is declared after api[apidata/@group='member'] and api, so it wins
         if(record.Apidata.Any(a => a.Group == "type"))
@@ -298,7 +306,8 @@ internal sealed partial class ApplyVSDocModelTransform : ReflectionWalker
         {
             switch(child.Name.LocalName)
             {
-                case "elements":
+                // TT-4/5/6 test self::elements, so a namespaced *:elements is copied by 'otherwise'
+                case "elements" when child.Name.NamespaceName.Length == 0:
                     var entries = record.ElementsNodes[elementsIndex++];
 
                     if(isEnumeration)

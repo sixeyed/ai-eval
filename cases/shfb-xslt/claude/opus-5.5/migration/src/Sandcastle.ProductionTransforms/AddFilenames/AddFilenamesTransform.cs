@@ -14,6 +14,9 @@ namespace Sandcastle.ProductionTransforms.AddFilenames;
 /// </summary>
 internal sealed class AddFilenamesTransform(XmlWriter writer, FileNameGenerator names) : ReflectionWalker
 {
+    /// <summary>This stage copies source nodes (see <see cref="ReflectionWalker"/>).</summary>
+    protected override bool RejectNamespaceDeclarations => true;
+
     private bool apisStarted;
 
     public static void Run(ReflectionSource input, Stream output, AddFilenamesOptions options)

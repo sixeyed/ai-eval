@@ -57,7 +57,23 @@ public class CommandLineTests
 
         var stderr = new StringWriter();
         Assert.Equal(1, Program.Run(["ReflectionToManifest", input, "--out", output], TextWriter.Null, stderr));
+        Assert.Contains("ReflectionToManifest: the input file", stderr.ToString());
         Assert.Contains("not well-formed", stderr.ToString());
-        Assert.False(File.Exists(output));
+        Assert.Equal([input], Directory.GetFiles(dir));   // no output, no .tmp
+    }
+
+    [Fact]
+    public void NamespacedInput_Pipeline_FailsInFirstStage_AndLeavesNothing()
+    {
+        string dir = Directory.CreateTempSubdirectory().FullName;
+        string input = Path.Combine(dir, "ns.org"), outDir = Path.Combine(dir, "out");
+        File.WriteAllText(input, "<reflection xmlns:x='urn:x'><apis><api id='N:A'><apidata name='A' group='namespace'/></api></apis></reflection>");
+
+        var stderr = new StringWriter();
+        Assert.Equal(1, Program.Run(["pipeline", input, "--out", outDir], TextWriter.Null, stderr));
+        Assert.Contains("ApplyVSDocModel:", stderr.ToString());
+        Assert.Contains("namespace", stderr.ToString());
+        Assert.DoesNotContain("   at ", stderr.ToString());   // no stack trace
+        Assert.Empty(Directory.GetFiles(outDir));
     }
 }
